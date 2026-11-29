@@ -137,13 +137,10 @@ const DEFAULT_SITE_CONTENT = {
   },
   contacts: {
     tagline: 'Архитектурное проектирование и пространственное планирование — от концепции до рабочей документации.',
-    // Телефон/email/адрес — реальные реквизиты ООО «МППДА "ЕКА"» по открытым
-    // источникам (ЕГРЮЛ-агрегаторы). Сверьте с актуальной выпиской/визиткой
-    // перед запуском — индекс адреса в разных источниках указан по-разному
-    // (413093 / 413090).
+    // Адрес следует периодически сверять с актуальной выпиской ЕГРЮЛ.
     phone: '+7 965 885-27-95',
     email: 'eka-arxmaster@yandex.ru',
-    address: '413093, Саратовская область, Марксовский р-н, г. Маркс, ул. Счастливая, д. 15'
+    address: '413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15'
   },
   seo: {
     home: {
@@ -309,15 +306,26 @@ async function initDb() {
     );
   }
 
-  // Удаляем ранее сохранённый код внешней аналитики из настроек сайта.
+  // Обновляем устаревшие настройки сайта, не перезаписывая вручную изменённые значения.
   const savedContentRow = await get('SELECT data FROM site_content WHERE id = 1');
   try {
     const savedContent = JSON.parse(savedContentRow.data);
+    let contentChanged = false;
     const analytics = savedContent.analytics || {};
     if (analytics.yandexMetrikaCode || analytics.googleAnalyticsCode) {
       delete analytics.yandexMetrikaCode;
       delete analytics.googleAnalyticsCode;
       savedContent.analytics = analytics;
+      contentChanged = true;
+    }
+
+    const previousAddress = '413093, Саратовская область, Марксовский р-н, г. Маркс, ул. Счастливая, д. 15';
+    if (savedContent.contacts && savedContent.contacts.address === previousAddress) {
+      savedContent.contacts.address = DEFAULT_SITE_CONTENT.contacts.address;
+      contentChanged = true;
+    }
+
+    if (contentChanged) {
       await run(
         'UPDATE site_content SET data = ?, updated_at = ? WHERE id = 1',
         JSON.stringify(savedContent),

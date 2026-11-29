@@ -252,6 +252,10 @@ router.get('/', asyncHandler(async (req, res) => {
   });
 }));
 
+router.get('/privacy', (req, res) => {
+  renderStaticTemplate(req, res, path.join(__dirname, '../public/privacy.html'));
+});
+
 // Старый адрес /index.html постоянно перенаправляем на чистый '/'
 router.get('/index.html', (req, res) => res.redirect(301, '/'));
 
@@ -341,6 +345,7 @@ router.get('/sitemap.xml', asyncHandler(async (req, res) => {
 
   const urls = [
     { loc: `${base}/`, lastmod: latestDate, changefreq: 'monthly', priority: '1.0' },
+    { loc: `${base}/privacy`, changefreq: 'yearly', priority: '0.2' },
     { loc: `${base}/blog`, lastmod: latestDate, changefreq: 'weekly', priority: '0.8' },
     { loc: `${base}/portfolio`, changefreq: 'weekly', priority: '0.8' },
     ...projects.map((p) => ({
@@ -555,6 +560,8 @@ ${fontFacesCss ? `<style>${fontFacesCss}</style>` : ''}
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${SITE_NAME}</span>
       <span style="color:var(--text-faint)">ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
+      <span class="footer-legal-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
+      <a href="/privacy">Политика обработки персональных данных</a>
     </div>
   </div>
 </footer>
@@ -701,6 +708,8 @@ ${analyticsHeadHtml}
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${SITE_NAME}</span>
       <span style="color:var(--text-faint)">ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
+      <span class="footer-legal-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
+      <a href="/privacy">Политика обработки персональных данных</a>
     </div>
   </div>
 </footer>
@@ -862,6 +871,8 @@ ${analyticsHeadHtml}
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${SITE_NAME}</span>
       <span style="color:var(--text-faint)">ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
+      <span class="footer-legal-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
+      <a href="/privacy">Политика обработки персональных данных</a>
     </div>
   </div>
 </footer>
