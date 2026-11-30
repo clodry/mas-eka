@@ -107,6 +107,138 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
+// Replaces the browser's native select popup with a menu matching the admin UI.
+// The original select stays in the form as the source of truth for values.
+function enhanceAdminSelect(select) {
+  if (!select || select.dataset.adminSelectReady === 'true' || select.classList.contains('visually-hidden')) return;
+
+  const wrapper = document.createElement('div');
+  wrapper.className = `admin-select${select.classList.contains('rte-size-select') ? ' is-compact' : ''}`;
+  select.parentNode.insertBefore(wrapper, select);
+  wrapper.appendChild(select);
+  select.classList.add('admin-select-native');
+  select.tabIndex = -1;
+  select.setAttribute('aria-hidden', 'true');
+  select.dataset.adminSelectReady = 'true';
+
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'admin-select-trigger';
+  trigger.setAttribute('aria-haspopup', 'listbox');
+  trigger.setAttribute('aria-expanded', 'false');
+
+  const label = document.createElement('span');
+  label.className = 'admin-select-label';
+  const chevron = document.createElement('span');
+  chevron.className = 'admin-select-chevron';
+  chevron.setAttribute('aria-hidden', 'true');
+  chevron.textContent = '⌄';
+  trigger.append(label, chevron);
+
+  const menu = document.createElement('div');
+  menu.className = 'admin-select-menu';
+  menu.id = `admin-select-${Math.random().toString(36).slice(2, 10)}`;
+  menu.setAttribute('role', 'listbox');
+  menu.hidden = true;
+  trigger.setAttribute('aria-controls', menu.id);
+  wrapper.append(trigger, menu);
+
+  const setOpen = (open, focusSelected = false) => {
+    if (open) closeAdminSelectMenus(wrapper);
+    menu.hidden = !open;
+    wrapper.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    if (open && focusSelected) {
+      const option = menu.querySelector('[aria-selected="true"]') || menu.querySelector('[role="option"]');
+      if (option) option.focus();
+    }
+  };
+
+  const refresh = () => {
+    const options = [...select.options];
+    const selected = options.find((option) => option.value === select.value) || options[0];
+    label.textContent = selected ? selected.textContent.trim() : 'Нет вариантов';
+    const fieldLabel = [...(select.labels || [])].map((item) => item.textContent.trim()).filter(Boolean).join(' ');
+    trigger.setAttribute('aria-label', select.getAttribute('aria-label') || fieldLabel || selected?.textContent.trim() || 'Выбрать значение');
+    menu.innerHTML = options.map((option) => `
+      <button type="button" class="admin-select-option${option.value === select.value ? ' is-selected' : ''}"
+        role="option" aria-selected="${option.value === select.value}" data-value="${escapeHtml(option.value)}" ${option.disabled ? 'disabled' : ''}>
+        <span>${escapeHtml(option.textContent.trim())}</span>
+      </button>`).join('');
+
+    menu.querySelectorAll('.admin-select-option').forEach((button) => {
+      button.addEventListener('click', () => {
+        select.value = button.dataset.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        setOpen(false);
+        trigger.focus();
+      });
+      button.addEventListener('keydown', (event) => {
+        const buttons = [...menu.querySelectorAll('.admin-select-option:not(:disabled)')];
+        const index = buttons.indexOf(button);
+        let nextIndex = null;
+        if (event.key === 'ArrowDown') nextIndex = Math.min(index + 1, buttons.length - 1);
+        else if (event.key === 'ArrowUp') nextIndex = Math.max(index - 1, 0);
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = buttons.length - 1;
+        else if (event.key === 'Escape') {
+          event.preventDefault();
+          setOpen(false);
+          trigger.focus();
+        }
+        if (nextIndex !== null && buttons[nextIndex]) {
+          event.preventDefault();
+          buttons[nextIndex].focus();
+        }
+      });
+    });
+  };
+
+  trigger.addEventListener('click', () => setOpen(menu.hidden, menu.hidden));
+  trigger.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    setOpen(true, true);
+  });
+  select.addEventListener('change', refresh);
+  select.addEventListener('input', refresh);
+
+  const optionsObserver = new MutationObserver(refresh);
+  optionsObserver.observe(select, { childList: true, subtree: true, characterData: true, attributes: true });
+  select.__adminSelectRefresh = refresh;
+  refresh();
+}
+
+function enhanceAdminSelects(root = document) {
+  root.querySelectorAll('select:not(.visually-hidden)').forEach(enhanceAdminSelect);
+}
+
+function refreshAdminSelect(select) {
+  if (select && typeof select.__adminSelectRefresh === 'function') select.__adminSelectRefresh();
+}
+
+function closeAdminSelectMenus(except = null) {
+  document.querySelectorAll('.admin-select.is-open').forEach((wrapper) => {
+    if (wrapper === except) return;
+    const trigger = wrapper.querySelector('.admin-select-trigger');
+    const menu = wrapper.querySelector('.admin-select-menu');
+    menu.hidden = true;
+    wrapper.classList.remove('is-open');
+    trigger.setAttribute('aria-expanded', 'false');
+  });
+}
+
+enhanceAdminSelects();
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.admin-select')) closeAdminSelectMenus();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeAdminSelectMenus();
+});
+document.querySelectorAll('.admin-screen form').forEach((form) => {
+  form.addEventListener('reset', () => setTimeout(() => form.querySelectorAll('select:not(.visually-hidden)').forEach(refreshAdminSelect), 0));
+});
+
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
 }
@@ -184,6 +316,7 @@ function renderAuthorSelectOptions() {
   authorSelect.innerHTML = authorsState
     .map((a) => `<option value="${a.id}">${escapeHtml(a.name)}${a.role ? ` — ${escapeHtml(a.role)}` : ''}</option>`)
     .join('');
+  refreshAdminSelect(authorSelect);
 }
 
 function updateAuthorProfileLink() {
@@ -502,6 +635,7 @@ function renderBlocks() {
     })
     .join('');
 
+  enhanceAdminSelects(blocksEditor);
   wireBlockEvents();
 }
 
@@ -519,11 +653,16 @@ function wireBlockEvents() {
     btn.addEventListener('click', () => runRteCommand(btn.dataset.cmd, btn.dataset.id));
   });
 
+  blocksEditor.querySelectorAll('.admin-select-trigger').forEach((btn) => {
+    btn.addEventListener('mousedown', (event) => event.preventDefault());
+  });
+
   blocksEditor.querySelectorAll('.rte-size-select').forEach((select) => {
     select.addEventListener('change', () => {
       if (!select.value) return;
       applyInlineStyleToSelection(select.dataset.id, 'fontSize', select.value);
       select.value = '';
+      refreshAdminSelect(select);
     });
   });
 
@@ -1067,6 +1206,7 @@ function startEdit(id, { updateUrl = true } = {}) {
   } else if (authorsState.length) {
     authorSelect.value = authorsState[0].id;
   }
+  refreshAdminSelect(authorSelect);
   updateAuthorProfileLink();
 
   blocksState = (post.blocks || []).map((b) => {
@@ -1128,6 +1268,7 @@ function resetForm() {
   renderPreviewBox();
   publishedAtInput.value = '';
   if (authorsState.length) authorSelect.value = authorsState[0].id;
+  refreshAdminSelect(authorSelect);
   updateAuthorProfileLink();
   formTitle.textContent = 'Новый пост';
   resetFormBtn.hidden = true;
@@ -1831,6 +1972,7 @@ async function loadPortfolio() {
 function resetProjectForm() {
   projectForm.reset();
   projectForm.elements.id.value = '';
+  refreshAdminSelect(projectForm.elements.status);
   projectSlugTouchedByUser = false;
   projectCoverState = { file: null, existingSrc: null };
   projectCoverRemoved = false;
@@ -1856,6 +1998,7 @@ function startEditProject(id) {
   projectForm.elements.tags.value = (project.tags || []).join(', ');
   projectDescriptionInput.value = project.description || '';
   projectForm.elements.status.value = project.status || 'published';
+  refreshAdminSelect(projectForm.elements.status);
   projectForm.elements.seoTitle.value = project.seoTitle || '';
   projectForm.elements.seoDescription.value = project.seoDescription || '';
   projectForm.elements.h1.value = project.h1 || '';
