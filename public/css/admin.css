@@ -2,11 +2,11 @@
    Эти переменные переопределяют тёмную тему сайта (style.css) только для
    admin.html, так как admin.css подключается исключительно на этой странице. */
 :root {
-  --bg-primary: #f4f6f8;
+  --bg-primary: #f7f8fa;
   --bg-panel: #ffffff;
-  --bg-panel-raised: #eef1f4;
-  --line: rgba(20, 30, 25, 0.08);
-  --line-solid: #e2e6ea;
+  --bg-panel-raised: #f1f3f5;
+  --line: rgba(20, 30, 25, 0.07);
+  --line-solid: #e4e7eb;
   --accent: #1d4a98;
   --accent-bright: #3862b8;
   --accent-dim: #12336e;
@@ -1253,4 +1253,212 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ===== Упрощённая визуальная система админки ===== */
+.admin-body { background: var(--bg-primary); }
+.dash-layout { grid-template-columns: 232px minmax(0, 1fr); }
+.dash-sidebar {
+  background: var(--bg-panel);
+  border-right-color: var(--line-solid);
+}
+.dash-brand { gap: 10px; padding: 18px 18px; }
+.dash-brand-name { font-family: var(--font-body); font-size: 14px; font-weight: 600; }
+.dash-nav { padding: 18px 12px; }
+.dash-nav-label {
+  padding: 0 12px 8px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.dash-nav-children { gap: 2px; }
+.dash-nav-child {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.dash-sidebar-footer { padding: 12px; gap: 2px; }
+.dash-side-link { min-height: 40px; border-radius: 8px; }
+.dash-topbar { padding: 12px 28px; background: var(--bg-panel); }
+.dash-topbar-title { display: none; }
+.dash-user-badge {
+  border: 0;
+  padding: 6px 9px;
+  background: var(--bg-panel-raised);
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+.dash-content { max-width: 1320px; padding: 28px 32px 56px; }
+.dash-page-title {
+  margin-bottom: 18px;
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.dash-page-heading { margin-bottom: 18px; }
+.admin-panel,
+.admin-list {
+  padding: 22px;
+  border-color: var(--line-solid);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.admin-list { margin-top: 18px; }
+.panel-head { margin-bottom: 16px; }
+.admin-panel h2,
+.admin-list h2 { font-family: var(--font-body); font-size: 15px; font-weight: 600; }
+.stat-cards { gap: 12px; margin-bottom: 20px; }
+.stat-card {
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.stat-card-top { margin-bottom: 12px; }
+.stat-card-icon { width: 36px; height: 36px; border-radius: 9px; }
+.stat-card-value { font-size: 22px; }
+.stat-card-foot { padding-top: 10px; }
+.analytics-grid { gap: 12px; margin-bottom: 18px; }
+.analytics-chart-panel,
+.analytics-top-panel { min-width: 0; }
+.analytics-chart { height: 140px; gap: 8px; }
+.analytics-top-posts { gap: 8px; }
+.posts-list-toolbar { gap: 8px; margin: 0 0 14px; }
+.posts-list-toolbar .dash-search,
+.post-status-filter .status-filter-trigger { min-height: 40px; }
+.dash-search { border-radius: 8px; background: var(--bg-panel); }
+.posts-table { gap: 8px; }
+.post-row {
+  padding: 12px 14px;
+  border-radius: 10px;
+  gap: 12px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.post-row:hover { background: #fbfcfd; border-color: var(--line-strong); }
+.post-row .info h3 { font-family: var(--font-body); font-size: 14px; }
+.post-row .info .date,
+.status-badge { font-family: var(--font-body); }
+.status-badge { font-size: 11px; letter-spacing: 0; text-transform: none; }
+.status-badge.status-published { color: #176b33; }
+
+.post-form label {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.post-form input[type="text"],
+.post-form input[type="file"],
+.post-form textarea,
+.schedule-modal-field input,
+.block-paragraph-text,
+.block-image-caption {
+  border-radius: 8px;
+  background: #fbfcfd;
+  font-size: 14px;
+}
+.post-form input[type="text"],
+.post-form textarea { padding: 10px 12px; }
+.post-form input:focus,
+.post-form textarea:focus,
+.schedule-modal-field input:focus,
+.block-paragraph-text:focus,
+.block-image-caption:focus,
+.admin-select-trigger:focus-visible {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(56, 98, 184, 0.12);
+  outline: none;
+}
+.settings-subhead {
+  margin: 26px 0 12px;
+  padding-top: 16px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.settings-subhead-row {
+  margin: 26px 0 12px;
+  padding-top: 16px;
+}
+.form-grid-2,
+.form-grid-3 { gap: 12px; }
+.repeat-editor { gap: 8px; margin-bottom: 16px; }
+.repeat-row {
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+.preview-field { margin-bottom: 20px; }
+.preview-box {
+  padding: 12px;
+  border-radius: 10px;
+  background: #fbfcfd;
+}
+.blocks-field { margin-bottom: 18px; }
+.blocks-field-head { margin-bottom: 8px; }
+.blocks-field-head > span:first-child { color: var(--text-primary); font-size: 13px; font-weight: 600; }
+.blocks-hint { font-size: 12px; }
+.blocks-editor { gap: 8px; }
+.block-card { padding: 10px 12px 12px; border-radius: 10px; }
+.block-label { font-family: var(--font-body); font-size: 11px; letter-spacing: 0; }
+.icon-btn { width: 32px; height: 32px; border-radius: 8px; }
+.rte-btn { min-width: 32px; height: 32px; border-radius: 7px; }
+.blocks-add-row { gap: 8px; }
+.blocks-add-row .btn { min-height: 40px; }
+.form-actions {
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-solid);
+}
+.form-actions .btn,
+.post-row .actions button { min-height: 40px; border-radius: 8px; }
+.form-actions .blocks-add-row { margin-right: auto; }
+.btn-mini,
+.file-label { border-radius: 8px; }
+.modal-box { border-radius: 14px; box-shadow: 0 18px 48px rgba(15, 20, 18, 0.18); }
+.modal-head {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.modal-body { padding: 22px 24px 26px; }
+
+@media (min-width: 901px) {
+  .dash-topbar { display: none; }
+  .dash-content { padding-top: 36px; }
+}
+
+@media (max-width: 900px) {
+  .dash-layout { grid-template-columns: minmax(0, 1fr); }
+  .dash-topbar { padding: 10px 20px; }
+  .dash-topbar-title { display: block; color: var(--text-primary); font-size: 14px; }
+  .dash-content { padding: 22px 20px 40px; }
+}
+
+@media (max-width: 600px) {
+  .dash-content { padding: 18px 16px 32px; }
+  .dash-page-title { margin-bottom: 16px; font-size: 22px; }
+  .admin-panel,
+  .admin-list { padding: 16px; border-radius: 10px; }
+  .admin-list { margin-top: 14px; }
+  .stat-cards { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+  .stat-card { padding: 12px; }
+  .stat-card-top { gap: 8px; }
+  .stat-card-value { font-size: 19px; }
+  .form-actions { gap: 8px; }
+  .form-actions > .btn { min-height: 42px; }
+  .post-row { grid-template-columns: 48px minmax(0, 1fr); padding: 10px; }
+  .post-row .thumb-mini { width: 44px; height: 44px; }
+  .post-row .actions { gap: 6px; }
+  .post-row .actions button { padding: 7px 10px; }
+  .modal-overlay { padding: 12px; }
+  .modal-body { padding: 18px 16px 20px; }
 }
