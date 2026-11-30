@@ -515,7 +515,15 @@
 .status-filter-option:hover,
 .status-filter-option:focus-visible { background: var(--bg-panel-raised); color: var(--text-primary); outline: none; }
 .status-filter-option.is-selected { background: var(--accent-deep); color: var(--accent); font-weight: 600; }
-.status-filter-option.is-selected::after { content: '✓'; margin-left: auto; font-size: 13px; }
+.menu-check {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-left: auto;
+  color: currentColor;
+}
+.status-filter-option .menu-check { visibility: hidden; }
+.status-filter-option.is-selected .menu-check { visibility: visible; }
 
 @media (max-width: 900px) {
   .dash-layout { grid-template-columns: 1fr; }
@@ -770,7 +778,6 @@
 .admin-select-option:hover,
 .admin-select-option:focus-visible { outline: none; background: var(--bg-panel-raised); color: var(--text-primary); }
 .admin-select-option.is-selected { background: var(--accent-deep); color: var(--accent); font-weight: 600; }
-.admin-select-option.is-selected::after { content: '✓'; flex: 0 0 auto; font-size: 13px; }
 .admin-select-option:disabled { opacity: 0.45; cursor: not-allowed; }
 .admin-select.is-compact { width: auto; min-width: 96px; flex: 0 0 auto; }
 .admin-select.is-compact .admin-select-trigger {
