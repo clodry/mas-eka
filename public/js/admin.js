@@ -466,12 +466,15 @@ let savedSelection = null; // { blockId, range }
 
 document.addEventListener('selectionchange', () => {
   const sel = window.getSelection();
-  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+  if (!sel || sel.rangeCount === 0) return;
   const range = sel.getRangeAt(0);
   const node = range.commonAncestorContainer;
   const container = node.nodeType === 1 ? node : node.parentElement;
   const el = container ? container.closest('.rte-editable') : null;
-  if (el) savedSelection = { blockId: el.dataset.id, range: range.cloneRange() };
+  if (el) {
+    if (!sel.isCollapsed) savedSelection = { blockId: el.dataset.id, range: range.cloneRange() };
+    updateRteToolbarState(el.dataset.id);
+  }
 });
 
 function restoreSelectionIfNeeded(blockId) {
@@ -515,6 +518,7 @@ function applyInlineStyleToSelection(blockId, cssProp, cssValue) {
   savedSelection = null;
   const b = blocksState.find((x) => x.id === blockId);
   if (b) b.html = el.innerHTML;
+  scheduleDraftAutosave();
 }
 
 async function handleFontUpload(blockId, file) {
@@ -539,19 +543,33 @@ async function handleFontUpload(blockId, file) {
 // ===== Блоки статьи =====
 // ===== Rich-text тулбар для абзацев =====
 const RTE_BUTTONS = [
-  { cmd: 'bold', label: '<b>Ж</b>', title: 'Жирный' },
-  { cmd: 'italic', label: '<i>К</i>', title: 'Курсив' },
-  { cmd: 'underline', label: '<u>Ч</u>', title: 'Подчёркнутый' },
-  { cmd: 'strikeThrough', label: '<s>З</s>', title: 'Зачёркнутый' },
-  { cmd: 'insertUnorderedList', label: '•', title: 'Маркированный список' },
-  { cmd: 'insertOrderedList', label: '1.', title: 'Нумерованный список' },
-  { cmd: 'link', label: '🔗', title: 'Вставить ссылку' },
+  { cmd: 'bold', label: '<b>Ж</b>', title: 'Жирный', toggle: true },
+  { cmd: 'italic', label: '<i>К</i>', title: 'Курсив', toggle: true },
+  { cmd: 'underline', label: '<u>Ч</u>', title: 'Подчёркнутый', toggle: true },
+  { cmd: 'strikeThrough', label: '<s>З</s>', title: 'Зачёркнутый', toggle: true },
+  { cmd: 'insertUnorderedList', label: '•', title: 'Маркированный список', toggle: true },
+  { cmd: 'insertOrderedList', label: '1.', title: 'Нумерованный список', toggle: true },
+  { cmd: 'link', label: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"/></svg>', title: 'Вставить ссылку' },
 ];
+
+function updateRteToolbarState(blockId) {
+  const editor = blocksEditor.querySelector(`.rte-editable[data-id="${blockId}"]`);
+  const toolbar = editor?.previousElementSibling;
+  if (!toolbar?.classList.contains('rte-toolbar')) return;
+
+  toolbar.querySelectorAll('.rte-btn[data-toggle="true"]').forEach((button) => {
+    let active = false;
+    try { active = document.queryCommandState(button.dataset.cmd); } catch {}
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
 
 function runRteCommand(cmd, blockId) {
   const el = blocksEditor.querySelector(`.rte-editable[data-id="${blockId}"]`);
   if (!el) return;
   el.focus();
+  restoreSelectionIfNeeded(blockId);
 
   if (cmd === 'link') {
     const selection = window.getSelection();
@@ -568,6 +586,8 @@ function runRteCommand(cmd, blockId) {
 
   const b = blocksState.find((x) => x.id === blockId);
   if (b) b.html = el.innerHTML;
+  updateRteToolbarState(blockId);
+  scheduleDraftAutosave();
 }
 
 function renderBlocks() {
@@ -594,13 +614,22 @@ function renderBlocks() {
             <span class="block-label">Абзац текста</span>
             ${controls}
           </div>
-          <div class="rte-toolbar">
-            ${RTE_BUTTONS.map((b) => `<button type="button" class="rte-btn" data-tooltip="${b.title}" aria-label="${b.title}" data-cmd="${b.cmd}" data-id="${block.id}">${b.label}</button>`).join('')}
+          <div class="rte-toolbar" role="group" aria-label="Форматирование абзаца">
+            <div class="rte-tool-group" role="group" aria-label="Начертание">
+              ${RTE_BUTTONS.slice(0, 4).map((b) => `<button type="button" class="rte-btn" data-tooltip="${b.title}" aria-label="${b.title}" ${b.toggle ? 'aria-pressed="false" data-toggle="true"' : ''} data-cmd="${b.cmd}" data-id="${block.id}">${b.label}</button>`).join('')}
+            </div>
+            <span class="rte-toolbar-divider" aria-hidden="true"></span>
+            <div class="rte-tool-group" role="group" aria-label="Списки">
+              ${RTE_BUTTONS.slice(4, 6).map((b) => `<button type="button" class="rte-btn" data-tooltip="${b.title}" aria-label="${b.title}" ${b.toggle ? 'aria-pressed="false" data-toggle="true"' : ''} data-cmd="${b.cmd}" data-id="${block.id}">${b.label}</button>`).join('')}
+            </div>
+            <span class="rte-toolbar-divider" aria-hidden="true"></span>
+            <button type="button" class="rte-btn" data-tooltip="${RTE_BUTTONS[6].title}" aria-label="${RTE_BUTTONS[6].title}" data-cmd="${RTE_BUTTONS[6].cmd}" data-id="${block.id}">${RTE_BUTTONS[6].label}</button>
+            <span class="rte-toolbar-divider" aria-hidden="true"></span>
             <select class="rte-size-select" data-tooltip="Размер текста" aria-label="Размер текста" data-id="${block.id}">
               <option value="">Размер…</option>
               ${FONT_SIZE_OPTIONS.map((s) => `<option value="${s}px">${s}px</option>`).join('')}
             </select>
-            <label class="rte-font-upload" data-tooltip="Загрузить свой шрифт и применить к выделению">
+            <label class="rte-font-upload" role="button" tabindex="0" aria-label="Загрузить свой шрифт и применить к выделенному тексту" data-tooltip="Загрузить свой шрифт и применить к выделению">
               + Шрифт
               <input type="file" accept=".ttf,.otf,.woff,.woff2" class="rte-font-input" data-id="${block.id}">
             </label>
@@ -643,9 +672,11 @@ function renderBlocks() {
 
 function wireBlockEvents() {
   blocksEditor.querySelectorAll('.rte-editable').forEach((el) => {
+    ['keyup', 'mouseup', 'focus'].forEach((eventName) => el.addEventListener(eventName, () => updateRteToolbarState(el.dataset.id)));
     el.addEventListener('input', () => {
       const b = blocksState.find((x) => x.id === el.dataset.id);
       if (b) b.html = el.innerHTML;
+      updateRteToolbarState(el.dataset.id);
     });
   });
 
@@ -665,6 +696,7 @@ function wireBlockEvents() {
       applyInlineStyleToSelection(select.dataset.id, 'fontSize', select.value);
       select.value = '';
       refreshAdminSelect(select);
+      scheduleDraftAutosave();
     });
   });
 
@@ -674,6 +706,14 @@ function wireBlockEvents() {
       const file = input.files[0];
       if (!file) return;
       handleFontUpload(input.dataset.id, file).finally(() => { input.value = ''; });
+    });
+  });
+
+  blocksEditor.querySelectorAll('.rte-font-upload').forEach((button) => {
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      button.querySelector('input[type="file"]')?.click();
     });
   });
 
