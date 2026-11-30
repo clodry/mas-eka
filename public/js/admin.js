@@ -107,7 +107,6 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-const adminCheckIcon = '<svg class="menu-check" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false"><path d="M40 105 L82 147 L160 55" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Replaces the browser's native select popup with a menu matching the admin UI.
 // The original select stays in the form as the source of truth for values.
@@ -165,7 +164,7 @@ function enhanceAdminSelect(select) {
     menu.innerHTML = options.map((option) => `
       <button type="button" class="admin-select-option${option.value === select.value ? ' is-selected' : ''}"
         role="option" aria-selected="${option.value === select.value}" data-value="${escapeHtml(option.value)}" ${option.disabled ? 'disabled' : ''}>
-        <span>${escapeHtml(option.textContent.trim())}</span>${option.value === select.value ? adminCheckIcon : ''}
+        <span>${escapeHtml(option.textContent.trim())}</span>
       </button>`).join('');
 
     menu.querySelectorAll('.admin-select-option').forEach((button) => {
@@ -846,7 +845,7 @@ function goToPage(page, { updateUrl = true, url } = {}) {
   dashSidebar.classList.remove('open');
   sidebarToggle.setAttribute('aria-expanded', 'false');
   const pageLabels = {
-    posts: 'Посты',
+    posts: 'Главная',
     'new-post': 'Новый пост',
     authors: 'Авторы',
     portfolio: 'Портфолио',

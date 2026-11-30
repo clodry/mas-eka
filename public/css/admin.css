@@ -515,16 +515,6 @@
 .status-filter-option:hover,
 .status-filter-option:focus-visible { background: var(--bg-panel-raised); color: var(--text-primary); outline: none; }
 .status-filter-option.is-selected { background: var(--accent-deep); color: var(--accent); font-weight: 600; }
-.menu-check {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
-  margin-left: auto;
-  color: currentColor;
-}
-.status-filter-option .menu-check { visibility: hidden; }
-.status-filter-option.is-selected .menu-check { visibility: visible; }
-
 @media (max-width: 900px) {
   .dash-layout { grid-template-columns: 1fr; }
   .dash-sidebar {
@@ -550,6 +540,8 @@
   margin-bottom: 16px;
 }
 .post-form input[type="text"],
+.post-form input[type="url"],
+.post-form input[type="email"],
 .post-form input[type="file"],
 .post-form textarea {
   display: block;
@@ -1357,6 +1349,8 @@
   font-size: 12.5px;
 }
 .post-form input[type="text"],
+.post-form input[type="url"],
+.post-form input[type="email"],
 .post-form input[type="file"],
 .post-form textarea,
 .schedule-modal-field input,
@@ -1367,6 +1361,8 @@
   font-size: 14px;
 }
 .post-form input[type="text"],
+.post-form input[type="url"],
+.post-form input[type="email"],
 .post-form textarea { padding: 10px 12px; }
 .post-form input:focus,
 .post-form textarea:focus,
