@@ -23,11 +23,11 @@
       <nav class="dash-nav" aria-label="Разделы админ-панели">
         <div class="dash-nav-label">Разделы</div>
         <div class="dash-nav-children">
-          <button type="button" class="dash-nav-child" data-page="new-post">
-            <span class="dash-dot"></span><span>Новый пост</span>
-          </button>
           <button type="button" class="dash-nav-child active" data-page="posts">
             <span class="dash-dot"></span><span>Главная</span>
+          </button>
+          <button type="button" class="dash-nav-child" data-page="new-post">
+            <span class="dash-dot"></span><span>Новый пост</span>
           </button>
           <button type="button" class="dash-nav-child" data-page="authors">
             <span class="dash-dot"></span><span>Авторы</span>
@@ -88,7 +88,7 @@
             <div class="posts-list-toolbar">
               <label class="dash-search" for="postSearch">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="search" id="postSearch" aria-label="Поиск по заголовку и анонсу" placeholder="Поиск по постам…">
+                <input type="search" id="postSearch" aria-label="Поиск по заголовку и анонсу" placeholder="Поиск по статьям…">
               </label>
               <div class="post-status-filter" id="postStatusDropdown">
                 <select id="postStatusFilter" class="visually-hidden" tabindex="-1" aria-hidden="true">
@@ -123,23 +123,23 @@
             <form id="postForm" class="post-form">
               <input type="hidden" name="id" value="">
               <label>Заголовок
-                <input type="text" name="title" required maxlength="180" placeholder="Например: Как мы выбираем материалы для фундамента">
+                <input type="text" name="title" required maxlength="180" placeholder="Например: Как формируется концепция общественного пространства">
               </label>
 
               <label>
                 Адрес страницы (ЧПУ)
                 <div class="slug-field">
                   <span class="slug-prefix" id="slugPrefix">/blog/</span>
-                  <input type="text" name="slug" id="slugInput" maxlength="200" placeholder="avtomaticheski-iz-zagolovka">
+                  <input type="text" name="slug" id="slugInput" maxlength="200" placeholder="kontseptsiya-obshchestvennogo-prostranstva">
                 </div>
                 <span class="blocks-hint">Формируется автоматически из заголовка. Можно изменить вручную — сохранятся только латиница, цифры и дефис.</span>
               </label>
 
               <label>Анонс (кратко для карточки блога)
-                <textarea name="excerpt" rows="2" required maxlength="240" placeholder="1-2 предложения для превью"></textarea>
+                <textarea name="excerpt" rows="2" required maxlength="240" placeholder="Кратко о теме статьи и её пользе для читателя"></textarea>
               </label>
               <label>Теги (через запятую)
-                <input type="text" name="tags" list="tagSuggestions" maxlength="200" placeholder="Кровля, Фундамент, Чек-листы">
+                <input type="text" name="tags" list="tagSuggestions" maxlength="200" placeholder="Архитектура, Городская среда, Планирование">
                 <datalist id="tagSuggestions"></datalist>
               </label>
 
@@ -206,23 +206,23 @@
             <form id="authorForm" class="post-form">
               <input type="hidden" name="id" value="">
               <label>Имя автора
-                <input type="text" name="name" id="authorNameInput" required maxlength="120" placeholder="Например: Иван Петров">
+                <input type="text" name="name" id="authorNameInput" required maxlength="120" placeholder="Например: Елена Смирнова">
               </label>
               <label>
                 Адрес мини-профиля
                 <div class="slug-field">
                   <span class="slug-prefix">/author/</span>
-                  <input type="text" name="slug" id="authorSlugInput" maxlength="200" placeholder="avtomaticheski-iz-imeni">
+                  <input type="text" name="slug" id="authorSlugInput" maxlength="200" placeholder="imya-familiya">
                 </div>
               </label>
               <label>Роль / квалификация
-                <input type="text" name="role" maxlength="120" placeholder="Например: Прораб, 12 лет в профессии">
+                <input type="text" name="role" maxlength="120" placeholder="Например: Архитектор, градостроитель">
               </label>
               <label>О себе (для мини-профиля)
-                <textarea name="bio" rows="3" maxlength="600" placeholder="Опыт, специализация, за что отвечает на объекте"></textarea>
+                <textarea name="bio" rows="3" maxlength="600" placeholder="Специализация, подход к проектированию, профессиональный опыт"></textarea>
               </label>
               <label>Ссылка-подтверждение (соцсеть, профиль на профильном ресурсе)
-                <input type="url" name="socialUrl" maxlength="300" placeholder="https://...">
+                <input type="url" name="socialUrl" maxlength="300" placeholder="https://профиль-архитектора.рф">
                 <span class="blocks-hint">Необязательно, но повышает доверие поисковиков: реальная ссылка на автора вне сайта.</span>
               </label>
               <div class="preview-field">
@@ -255,36 +255,36 @@
             <form id="projectForm" class="post-form">
               <input type="hidden" name="id" value="">
               <label>Название проекта
-                <input type="text" name="title" id="projectTitleInput" required maxlength="180" placeholder="Например: Дом на склоне">
+                <input type="text" name="title" id="projectTitleInput" required maxlength="180" placeholder="Например: Общественный центр у набережной">
               </label>
               <label>
                 Адрес страницы (ЧПУ)
                 <div class="slug-field">
                   <span class="slug-prefix">/portfolio/</span>
-                  <input type="text" name="slug" id="projectSlugInput" maxlength="200" placeholder="avtomaticheski-iz-nazvaniya">
+                  <input type="text" name="slug" id="projectSlugInput" maxlength="200" placeholder="obshchestvennyy-tsentr-u-naberezhnoy">
                 </div>
                 <span class="blocks-hint">Формируется автоматически из названия. Можно изменить вручную.</span>
               </label>
               <label>Анонс (кратко для карточки)
-                <textarea name="excerpt" rows="2" required maxlength="240" placeholder="1-2 предложения для превью"></textarea>
+                <textarea name="excerpt" rows="2" required maxlength="240" placeholder="Кратко о замысле, контексте и решении проекта"></textarea>
               </label>
               <div class="form-grid-3">
                 <label>Категория
-                  <input type="text" name="category" maxlength="80" placeholder="Жилой дом">
+                  <input type="text" name="category" maxlength="80" placeholder="Общественное пространство">
                 </label>
                 <label>Локация
-                  <input type="text" name="location" maxlength="120" placeholder="г. Маркс">
+                  <input type="text" name="location" maxlength="120" placeholder="Город или район проекта">
                 </label>
                 <label>Год
                   <input type="text" name="year" maxlength="20" placeholder="2025">
                 </label>
               </div>
               <label>Теги (через запятую)
-                <input type="text" name="tags" list="projectTagSuggestions" maxlength="200" placeholder="Реконструкция, Интерьер">
+                <input type="text" name="tags" list="projectTagSuggestions" maxlength="200" placeholder="Архитектура, Интерьер, Городская среда">
                 <datalist id="projectTagSuggestions"></datalist>
               </label>
               <label>Описание проекта
-                <textarea name="description" id="projectDescriptionInput" rows="8" maxlength="6000" placeholder="Текст о проекте. Абзацы — через пустую строку."></textarea>
+                <textarea name="description" id="projectDescriptionInput" rows="8" maxlength="6000" placeholder="Исходные условия, концепция и ключевые пространственные решения."></textarea>
               </label>
 
               <div class="preview-field">

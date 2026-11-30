@@ -633,7 +633,7 @@ function renderBlocks() {
               <input type="file" accept=".ttf,.otf,.woff,.woff2" class="rte-font-input" data-id="${block.id}">
             </label>
           </div>
-          <div class="rte-editable" contenteditable="true" data-id="${block.id}" data-placeholder="Текст абзаца...">${block.html}</div>
+          <div class="rte-editable" contenteditable="true" data-id="${block.id}" data-placeholder="Опишите контекст, замысел или пространственное решение…">${block.html}</div>
         </div>`;
       }
 
@@ -655,7 +655,7 @@ function renderBlocks() {
                 ${hasImage ? 'Заменить фото' : 'Выбрать фото'}
                 <input type="file" accept="image/*" class="block-image-file" data-id="${block.id}">
               </label>
-              <input type="text" class="block-image-caption" data-id="${block.id}" placeholder="Подпись под фото (необязательно)" value="${escapeHtml(block.caption)}">
+              <input type="text" class="block-image-caption" data-id="${block.id}" placeholder="Например: Вид на площадь со стороны главного входа" value="${escapeHtml(block.caption)}">
               <button type="button" class="btn-mini set-preview-btn ${isPreview ? 'is-active' : ''}" data-id="${block.id}" ${hasImage ? '' : 'disabled'}>
                 ${isPreview ? 'Это превью карточки' : 'Добавить как превью'}
               </button>
@@ -2137,7 +2137,7 @@ function renderStatsEditor() {
     <div class="repeat-row" data-i="${i}">
       <input type="text" inputmode="decimal" class="stat-value-input" data-i="${i}" placeholder="Число, напр. 12" value="${escapeHtml(s.value)}">
       <input type="text" class="stat-suffix-input" data-i="${i}" placeholder="Суффикс, напр. %" value="${escapeHtml(s.suffix || '')}">
-      <input type="text" class="stat-label-input" data-i="${i}" placeholder="Подпись, напр. лет на рынке" value="${escapeHtml(s.label || '')}">
+      <input type="text" class="stat-label-input" data-i="${i}" placeholder="Подпись, напр. реализованных проектов" value="${escapeHtml(s.label || '')}">
       <button type="button" class="icon-btn remove-stat" data-i="${i}" title="Удалить">✕</button>
     </div>`
     )
