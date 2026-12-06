@@ -30,14 +30,14 @@
 </script>
 {{VERIFICATION_META_HTML}}
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/home.css">
 {{ANALYTICS_HEAD_HTML}}
 </head>
-<body>
-
-<header class="navbar">
-  <div class="wrap">
-    <a href="/" class="brand" aria-label="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА» — на главную">
-      <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»" width="89" height="34">
+<body class="home-page">
+<header class="navbar home-navbar">
+  <div class="wrap home-wrap">
+    <a href="/" class="brand home-brand" aria-label="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА» — на главную">
+      <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="ЕКА" width="89" height="34">
       <span class="brand-tagline">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-navigation">
@@ -51,100 +51,146 @@
     </nav>
   </div>
 </header>
-<!-- ОСНОВА -->
+
 <main>
-  <section class="hero" id="home">
-    <div class="hero-bg">
-      <canvas id="heroIsolines" aria-hidden="true"></canvas>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-
-    <div class="wrap">
-      <div class="hero-copy">
-        <div class="hero-eyebrow">{{HERO_EYEBROW}}</div>
-        <h1>
-          <span class="line line-intro"><span style="--d:0.05s">{{HERO_LINE1}}</span></span>
-          <span class="line"><span style="--d:0.18s"><em>{{HERO_LINE2}}</em></span></span>
-          <span class="line"><span style="--d:0.31s">{{HERO_LINE3}}</span></span>
+  <section class="home-hero" id="home">
+    <div class="home-hero-lines" aria-hidden="true"><canvas id="heroIsolines"></canvas></div>
+    <div class="wrap home-wrap">
+      <div class="home-hero-content">
+        <p class="home-eyebrow">{{HERO_EYEBROW}}</p>
+        <h1 class="home-title">
+          <span class="home-title-line home-title-intro"><span>{{HERO_LINE1}}</span></span>
+          <span class="home-title-line"><span class="home-title-accent">{{HERO_LINE2}}</span></span>
+          <span class="home-title-line"><span>{{HERO_LINE3}}</span></span>
         </h1>
-        <p class="lead">{{HERO_LEAD}}</p>
-        <div class="hero-actions">
-          <a href="#about" class="btn btn-primary">Обсудить проект</a>
-          <a href="/blog" class="btn btn-ghost">Читать блог</a>
+        <p class="home-lead">{{HERO_LEAD}}</p>
+        <div class="home-hero-actions">
+          <a href="#contact-footer" class="home-button home-button-primary">Обсудить проект</a>
+          <a href="/blog" class="home-button home-button-outline">Читать блог</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap">
-      <div class="section-head about-section-head reveal">
-        <div class="eyebrow about-eyebrow">{{ABOUT_EYEBROW}}</div>
-        <h2 class="section-title">{{ABOUT_TITLE}}</h2>
-        <p class="section-desc">{{ABOUT_DESC}}</p>
+  <section class="home-section home-about" id="about">
+    <div class="wrap home-wrap">
+      <div class="home-section-head home-centered reveal">
+        <p class="home-section-label">{{ABOUT_EYEBROW}}</p>
+        <h2 class="home-section-title">{{ABOUT_TITLE}}</h2>
+        <p class="home-section-description">{{ABOUT_DESC}}</p>
       </div>
+      <div class="home-about-copy reveal">
+        <p>{{ABOUT_P1}}</p>
+        <p class="home-about-proof">{{ABOUT_P2}}</p>
+      </div>
+      <div class="home-stats">{{STATS_HTML}}</div>
+    </div>
+  </section>
 
-      <div class="about-grid about-grid-copy-only">
-        <div class="about-copy reveal">
-          <p>{{ABOUT_P1}}</p>
-          <p class="about-proof">{{ABOUT_P2}}</p>
-
-          <div class="stat-grid">
-{{STATS_HTML}}
-          </div>
-        </div>
-
+  <section class="home-section home-process" id="approach">
+    <div class="wrap home-wrap home-process-layout">
+      <div class="home-process-copy reveal">
+        <p class="home-section-label">Подход мастерской</p>
+        <h2 class="home-process-title">От анализа —<br>к пространственному решению</h2>
+        <p class="home-section-description">Изучаем территорию и задачу, определяем функциональные сценарии, затем развиваем концепцию до проектной документации.</p>
+      </div>
+      <div class="home-process-flow reveal" aria-label="Этапы работы над проектом">
+        <div class="home-process-step"><span>01</span><strong>Контекст</strong></div>
+        <span class="home-process-connector" aria-hidden="true"></span>
+        <div class="home-process-step"><span>02</span><strong>Концепция</strong></div>
+        <span class="home-process-connector" aria-hidden="true"></span>
+        <div class="home-process-step"><span>03</span><strong>Проект</strong></div>
       </div>
     </div>
   </section>
 
-  <section id="blog-teaser">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow">Из мастерской</div>
-        <h2 class="section-title">Заметки мастерской без глянца</h2>
-        <p class="section-desc">Разбираем реальные решения с проектов: подходы, инструменты и типичные ошибки заказчиков.</p>
+  <section class="home-section home-services" id="services">
+    <div class="wrap home-wrap">
+      <div class="home-section-head home-centered reveal">
+        <p class="home-section-label">Направления работы</p>
+        <h2 class="home-section-title">Архитектура, пространство и дизайн</h2>
       </div>
-
-      <div class="blog-teaser-grid" id="blogTeaserGrid">
-        <p style="color:var(--text-muted)">Загружаем статьи…</p>
+      <div class="home-services-grid">
+        <article class="home-service-card reveal">
+          <span class="home-card-index">01 / Архитектура</span>
+          <h3>Архитектурное проектирование</h3>
+          <p>Создаём архитектурные решения с учётом места, функции и сценариев использования.</p>
+        </article>
+        <article class="home-service-card reveal">
+          <span class="home-card-index">02 / Территория</span>
+          <h3>Пространственное планирование</h3>
+          <p>Связываем задачи территории, градостроительные ограничения и потребности людей.</p>
+        </article>
+        <article class="home-service-card reveal">
+          <span class="home-card-index">03 / Среда</span>
+          <h3>Дизайн пространства</h3>
+          <p>Продумываем целостный образ среды — от общей композиции до деталей.</p>
+        </article>
       </div>
+    </div>
+  </section>
 
-      <div class="section-cta reveal">
-        <a href="/blog" class="btn btn-ghost">Все статьи блога</a>
+  <section class="home-section home-projects" id="projects">
+    <div class="home-projects-panel reveal">
+      <div class="wrap home-wrap">
+        <div class="home-section-head home-centered">
+          <p class="home-section-label">Из практики мастерской</p>
+          <h2 class="home-section-title">Избранные проекты</h2>
+        </div>
+        <div class="home-projects-grid" id="portfolioTeaserGrid" aria-live="polite">
+          <p class="home-empty-state">Загружаем проекты…</p>
+        </div>
+        <div class="home-section-cta">
+          <a href="/portfolio" class="home-button home-button-light">Все проекты</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-blog" id="blog-teaser">
+    <div class="wrap home-wrap">
+      <div class="home-section-head home-centered reveal">
+        <p class="home-section-label">Из мастерской</p>
+        <h2 class="home-section-title">Заметки мастерской без глянца</h2>
+        <p class="home-section-description">Разбираем реальные решения с проектов: подходы, инструменты и типичные ошибки заказчиков.</p>
+      </div>
+      <div class="home-insights-grid blog-teaser-grid" id="blogTeaserGrid" aria-live="polite">
+        <p class="home-empty-state">Загружаем статьи…</p>
+      </div>
+      <div class="home-section-cta reveal">
+        <a href="/blog" class="home-button home-button-outline">Все статьи блога</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
+<footer class="home-footer" id="contact-footer">
+  <div class="wrap home-wrap">
+    <h2 class="home-footer-heading">Обсудим ваш проект?</h2>
+    <div class="home-footer-main">
+      <div class="home-footer-brand">
+        <a href="/" class="brand home-brand" aria-label="Мастерская ЕКА — на главную">
           <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="ЕКА" width="89" height="34">
-          <div class="brand-name">Мастерская ЕКА</div>
-        </div>
-        <p class="brand-descriptor">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</p>
+          <span class="brand-tagline">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</span>
+        </a>
         <p>{{FOOTER_TAGLINE}}</p>
       </div>
-      <div class="footer-col">
-        <h4>Контакты</h4>
+      <div class="home-footer-column">
+        <h3>Контакты</h3>
         <a href="tel:{{FOOTER_PHONE_HREF}}">{{FOOTER_PHONE}}</a>
         <a href="mailto:{{FOOTER_EMAIL}}">{{FOOTER_EMAIL}}</a>
       </div>
-      <div class="footer-col">
-        <h4>Разделы</h4>
-        <a href="#home">Главная</a>
+      <div class="home-footer-column">
+        <h3>Разделы</h3>
         <a href="#about">О нас</a>
         <a href="/portfolio">Портфолио</a>
         <a href="/blog">Блог</a>
       </div>
     </div>
-    <div class="footer-bottom">
+    <div class="home-footer-legal">
       <span>© {{COPYRIGHT_YEAR}} Мастерская ЕКА</span>
-      <span style="color:var(--text-faint)">ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
-      <span class="footer-legal-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
+      <span>ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
+      <span class="home-footer-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
       <a href="/privacy">Политика обработки персональных данных</a>
     </div>
   </div>

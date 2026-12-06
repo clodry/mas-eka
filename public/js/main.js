@@ -34,21 +34,27 @@ onScroll();
 
 // ===== Reveal-анимации при скролле =====
 const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-);
-revealEls.forEach((el, i) => {
-  el.style.setProperty('--delay', `${Math.min(i % 4, 3) * 0.12}s`);
-  revealObserver.observe(el);
-});
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let revealObserver = null;
+if (reducedMotion || !('IntersectionObserver' in window)) {
+  revealEls.forEach((el) => el.classList.add('visible'));
+} else {
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+  );
+  revealEls.forEach((el, i) => {
+    el.style.setProperty('--delay', `${Math.min(i % 4, 3) * 0.12}s`);
+    revealObserver.observe(el);
+  });
+}
 
 // ===== Анимированные счётчики (секция «О нас») =====
 function animateCounter(el) {
@@ -68,18 +74,22 @@ function animateCounter(el) {
 }
 
 const counters = document.querySelectorAll('[data-count]');
-const counterObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.5 }
-);
-counters.forEach((el) => counterObserver.observe(el));
+if (reducedMotion || !('IntersectionObserver' in window)) {
+  counters.forEach((el) => { el.textContent = `${el.dataset.count}${el.dataset.suffix || ''}`; });
+} else {
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+  counters.forEach((el) => counterObserver.observe(el));
+}
 
 // ===== Тизер блога на главной =====
 const teaserGrid = document.getElementById('blogTeaserGrid');
@@ -121,21 +131,23 @@ async function loadTeaserPosts() {
     teaserGrid.innerHTML = posts
       .map(
         (post, i) => `
-      <article class="post-card reveal" style="--delay:${i * 0.12}s">
-        <a href="/blog/${encodeURIComponent(post.slug)}">
-          <div class="thumb">${post.previewImage ? `<img src="${post.previewImage}" alt="" style="width:100%;height:100%;object-fit:cover">` : placeholderThumb(i)}</div>
-          <div class="body">
-            <span class="date">${formatDate(post.created_at)}</span>
-            <h3>${escapeHtml(post.title)}</h3>
-            <p>${escapeHtml(post.excerpt)}</p>
-            <span class="read-more">Читать далее →</span>
-          </div>
-        </a>
-      </article>`
+      <a class="home-insight-card reveal" href="/blog/${encodeURIComponent(post.slug)}" style="--delay:${i * 0.12}s">
+        <div class="home-insight-meta">
+          <span>${formatDate(post.created_at)}</span>
+          <span class="home-insight-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div>
+          <h3>${escapeHtml(post.title)}</h3>
+          <p>${escapeHtml(post.excerpt)}</p>
+        </div>
+      </a>`
       )
       .join('');
 
-    teaserGrid.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    teaserGrid.querySelectorAll('.reveal').forEach((el) => {
+      if (revealObserver) revealObserver.observe(el);
+      else el.classList.add('visible');
+    });
   } catch (err) {
     teaserGrid.innerHTML = '<p style="color:var(--text-muted)">Не удалось загрузить статьи блога.</p>';
   }
@@ -148,6 +160,42 @@ function escapeHtml(str) {
 }
 
 loadTeaserPosts();
+
+// Избранные проекты главной: берём только опубликованные карточки из портфолио.
+const portfolioTeaserGrid = document.getElementById('portfolioTeaserGrid');
+
+async function loadTeaserProjects() {
+  if (!portfolioTeaserGrid) return;
+  try {
+    const res = await fetch('/api/portfolio?limit=4');
+    if (!res.ok) throw new Error('Не удалось загрузить проекты');
+    const projects = await res.json();
+    if (!Array.isArray(projects) || projects.length === 0) {
+      portfolioTeaserGrid.innerHTML = '<p class="home-empty-state">Опубликованные проекты скоро появятся в этом разделе.</p>';
+      return;
+    }
+    portfolioTeaserGrid.innerHTML = projects.map((project, i) => `
+      <a class="home-project-card reveal" href="/portfolio/${encodeURIComponent(project.slug)}" style="--delay:${i * 0.08}s">
+        ${project.coverImage ? `<img src="${escapeHtml(project.coverImage)}" alt="" loading="lazy">` : ''}
+        <div class="home-project-meta">
+          ${[project.category, project.location, project.year].filter(Boolean).map((value) => `<span>${escapeHtml(value)}</span>`).join('')}
+        </div>
+        <div>
+          <h3>${escapeHtml(project.title)}</h3>
+          ${project.excerpt ? `<p>${escapeHtml(project.excerpt)}</p>` : ''}
+        </div>
+      </a>`).join('');
+
+    portfolioTeaserGrid.querySelectorAll('.reveal').forEach((el) => {
+      if (revealObserver) revealObserver.observe(el);
+      else el.classList.add('visible');
+    });
+  } catch (err) {
+    portfolioTeaserGrid.innerHTML = '<p class="home-empty-state">Не удалось загрузить проекты. Откройте портфолио.</p>';
+  }
+}
+
+loadTeaserProjects();
 
 // Кастомный курсор, параллакс водяных знаков, 3D-наклон карточек и
 // «магнитные» кнопки убраны вместе со сменой стиля: в спокойной
