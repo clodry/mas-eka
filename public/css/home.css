@@ -195,9 +195,9 @@
 
 /* Избранные проекты */
 .home-projects { padding-top: 0; padding-bottom: 0; }
-.home-projects-panel { max-width: 1440px; margin: 0 auto; padding: 74px 0 68px; border-radius: 24px; background: linear-gradient(135deg, #1555b8 0%, #1768d7 55%, #2b79df 100%); color: #fff; }
+.home-projects-panel { max-width: 1440px; margin: 0 auto; padding: 74px 0 68px; border-radius: 24px; background: var(--home-dark); color: #fff; }
 .home-projects .home-section-head { margin-bottom: 42px; }
-.home-projects .home-section-label { color: #d3e4ff; }
+.home-projects .home-section-label { color: #a6aeb8; }
 .home-projects .home-section-title { color: #fff; }
 .home-projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .home-project-card {
@@ -209,18 +209,18 @@
   overflow: hidden;
   padding: 24px;
   border-radius: 13px;
-  background: #17488f;
+  background: #292d33;
   color: #fff !important;
   isolation: isolate;
 }
-.home-project-card::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(10,34,72,.08) 8%, rgba(8,31,69,.82) 100%); content: ''; }
+.home-project-card::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(10,13,18,.05) 8%, rgba(10,13,18,.76) 100%); content: ''; }
 .home-project-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 450ms ease; }
 .home-project-card:hover img { transform: scale(1.035); }
-.home-project-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; color: #e2edff; font-size: 12px; }
-.home-project-meta span + span::before { margin-right: 8px; color: #b7d1f6; content: '·'; }
+.home-project-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; color: #e2e6eb; font-size: 12px; }
+.home-project-meta span + span::before { margin-right: 8px; color: #aeb8c3; content: '·'; }
 .home-project-card h3 { max-width: 25ch; margin: 0; font: 600 clamp(21px, 2.4vw, 28px)/1.18 var(--font-display, Inter, sans-serif); letter-spacing: -.025em; }
-.home-project-card p { max-width: 55ch; margin: 10px 0 0; color: #e0ebfb; font-size: 14px; line-height: 1.5; }
-.home-projects-grid .home-empty-state { grid-column: 1 / -1; color: #e0ebfb; }
+.home-project-card p { max-width: 55ch; margin: 10px 0 0; color: #d3d8df; font-size: 14px; line-height: 1.5; }
+.home-projects-grid .home-empty-state { grid-column: 1 / -1; color: #c5cbd3; }
 .home-section-cta { display: flex; justify-content: center; margin-top: 34px; }
 
 /* Блог */
