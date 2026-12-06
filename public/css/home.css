@@ -220,11 +220,12 @@
 .home-project-meta span + span::before { margin-right: 8px; color: #aeb8c3; content: '·'; }
 .home-project-card h3 { max-width: 25ch; margin: 0; font: 600 clamp(21px, 2.4vw, 28px)/1.18 var(--font-display, Inter, sans-serif); letter-spacing: -.025em; }
 .home-project-card p { max-width: 55ch; margin: 10px 0 0; color: #d3d8df; font-size: 14px; line-height: 1.5; }
-.home-projects-grid .home-empty-state { grid-column: 1 / -1; color: #c5cbd3; }
+.home-projects-grid .home-empty-state { grid-column: 1 / -1; color: #c5cbd3; text-align: center; }
 .home-section-cta { display: flex; justify-content: center; margin-top: 34px; }
 
 /* Блог */
 .home-blog { background: #fff; }
+.home-page #blog-teaser { border-top: 0; }
 .home-blog .home-section-head { margin-bottom: 42px; }
 .home-insights-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .home-insight-card {
