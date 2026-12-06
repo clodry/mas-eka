@@ -247,7 +247,7 @@
 .home-empty-state { margin: 0; color: var(--home-muted); font-size: 14px; }
 
 /* Подвал */
-.home-footer { margin-top: 0; padding: 72px 0 24px; border-radius: 23px 23px 0 0; background: var(--home-dark); color: #fff; }
+.home-footer { margin-top: 0; padding: 36px 0 24px; border-radius: 23px 23px 0 0; background: var(--home-dark); color: #fff; }
 .home-footer-heading { margin: 0; color: #f2f3f5; font: 700 clamp(24px, 3vw, 32px)/1.2 var(--font-display, Inter, sans-serif); text-align: center; letter-spacing: -.03em; }
 .home-footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 42px; margin-top: 52px; padding-bottom: 44px; }
 .home-footer .brand-tagline { color: #b2b8c2; }
@@ -347,7 +347,7 @@
   .home-project-card { min-height: 300px; padding: 20px; }
   .home-insight-card { min-height: 230px; padding: 20px; }
   .home-section-cta { margin-top: 24px; }
-  .home-footer { padding: 54px 0 20px; border-radius: 18px 18px 0 0; }
+  .home-footer { padding: 32px 0 20px; border-radius: 18px 18px 0 0; }
   .home-footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 36px; padding-bottom: 30px; }
   .home-footer-brand { grid-column: 1 / -1; }
   .home-footer-legal { align-items: flex-start; flex-direction: column; font-size: 10.5px; }
