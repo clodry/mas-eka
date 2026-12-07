@@ -136,7 +136,7 @@ const DEFAULT_SITE_CONTENT = {
     stats: [],
   },
   contacts: {
-    tagline: 'Архитектурное проектирование и пространственное планирование — от концепции до рабочей документации.',
+    tagline: 'Архитектурное проектирование и пространственное планирование — от концепции до реализации.',
     // Адрес следует периодически сверять с актуальной выпиской ЕГРЮЛ.
     phone: '+7 965 885-27-95',
     email: 'eka-arxmaster@yandex.ru',
@@ -146,7 +146,7 @@ const DEFAULT_SITE_CONTENT = {
     home: {
       title: 'Мастерская ЕКА — архитектурная студия',
       description:
-        'Мастерская ЕКА — архитектурное проектирование и пространственное планирование: от идеи до рабочей документации.'
+        'Мастерская ЕКА — архитектурное проектирование и пространственное планирование: от концепции до реализации.'
     },
     blog: {
       title: 'Блог — Мастерская ЕКА',
@@ -416,6 +416,16 @@ async function getSiteContent() {
     ]
   };
   let migrated = false;
+  const legacyTagline = 'Архитектурное проектирование и пространственное планирование — от концепции до рабочей документации.';
+  const legacyHomeDescription = 'Мастерская ЕКА — архитектурное проектирование и пространственное планирование: от идеи до рабочей документации.';
+  if (saved.contacts?.tagline === legacyTagline) {
+    saved.contacts.tagline = DEFAULT_SITE_CONTENT.contacts.tagline;
+    migrated = true;
+  }
+  if (saved.seo?.home?.description === legacyHomeDescription) {
+    saved.seo.home.description = DEFAULT_SITE_CONTENT.seo.home.description;
+    migrated = true;
+  }
   if (saved.about && typeof saved.about === 'object') {
     for (const [key, [previous, current]] of Object.entries(legacyAboutCopy)) {
       if (saved.about[key] === previous) {
