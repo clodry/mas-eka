@@ -2086,3 +2086,41 @@
   .admin-screen #page-portfolio .entity-page-heading .dash-page-title,
   .admin-screen #page-site-settings .settings-page-heading .dash-page-title { font-size: 24px; }
 }
+
+/* Компактная раскладка текстовых блоков статьи */
+.admin-screen #page-new-post .post-editor-main .blocks-field > .blocks-field-head { margin: 0 0 10px; }
+.admin-screen #page-new-post .post-editor-main .blocks-field > .blocks-field-head .blocks-hint { display: none; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] { padding: 14px 16px 16px; border: 1px solid #e1e4e8; border-radius: 7px; background: #fff; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-card-head { gap: 8px; margin: 0 0 12px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-label { color: #1d5db6; font-size: 10px; font-weight: 600; letter-spacing: .04em; }
+.admin-screen #page-new-post .block-index { margin-left: auto; color: #8b929b; font-size: 11px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-controls { margin-left: 2px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-controls .move-up,
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-controls .move-down { display: none; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-controls .remove-block { width: 24px; height: 24px; border: 0; border-radius: 4px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-toolbar { min-height: 36px; gap: 4px; padding: 4px 6px; border: 0; border-radius: 5px; background: #f5f6f7; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-btn { min-width: 30px; height: 30px; padding: 0 8px; border: 0; border-radius: 4px; background: transparent; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-btn:hover,
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-btn.is-active { border: 1px solid #d5dce5; background: #fff; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-toolbar-divider { height: 20px; margin: 0 4px; background: #dfe2e6; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-toolbar .admin-select.is-compact .admin-select-trigger,
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-font-upload { min-height: 30px; height: 30px; border: 1px solid #dfe2e6; border-radius: 5px; background: #fff; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-editable { min-height: 130px; margin-top: 12px; padding: 12px; border: 1px solid #dfe2e6; border-radius: 5px; background: #fff; }
+.admin-screen #page-new-post .editor-add-blocks { gap: 8px; margin: 12px 0 0; }
+.admin-screen #page-new-post .editor-add-blocks .btn { min-height: 32px; padding: 6px 12px; border: 1px solid #d9dde2; border-radius: 6px; background: #fff; color: #315d96; font-size: 12px; }
+.admin-screen #page-new-post .editor-add-blocks .btn:hover { border-color: #9bb9e3; background: #f8fbff; }
+
+/* Превью статьи в панели обложки */
+.admin-screen #page-new-post .editor-inspector-card .preview-field { margin-top: 16px; }
+.admin-screen #page-new-post #previewBox { min-height: 56px; padding: 10px 12px; border: 1px solid #dfe2e6; border-radius: 6px; background: #f7f8f9; }
+.admin-screen #page-new-post #previewBox .preview-box-empty { justify-content: flex-start; gap: 12px; }
+.admin-screen #page-new-post #previewBox .preview-box-empty > span { flex: 1 1 auto; }
+.admin-screen #page-new-post #previewBox .file-label { min-height: 32px; padding: 7px 11px; border: 1px solid #d5d9de; border-radius: 6px; background: #fff; color: #242a31; font-size: 11px; }
+.admin-screen #page-new-post .post-card-preview { margin-top: 12px; overflow: hidden; border-radius: 5px; background: #e7eaf0; }
+.admin-screen #page-new-post .post-card-preview-image { position: relative; display: flex; align-items: flex-end; min-height: 120px; aspect-ratio: 2.15 / 1; padding: 10px; overflow: hidden; background-color: #69798d; color: #fff; }
+.admin-screen #page-new-post .post-card-preview-image.is-empty { background: linear-gradient(135deg, #71839b, #34465f); }
+.admin-screen #page-new-post .post-card-preview-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.admin-screen #page-new-post .post-card-preview-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 17, 26, .04) 20%, rgba(10, 17, 26, .72) 100%); }
+.admin-screen #page-new-post .post-card-preview-content { position: relative; z-index: 1; width: 100%; }
+.admin-screen #page-new-post .post-card-preview-content strong { display: -webkit-box; overflow: hidden; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.15; text-shadow: 0 1px 3px rgba(0,0,0,.35); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.admin-screen #page-new-post .post-card-preview-content > div { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; color: rgba(255,255,255,.95); font-size: 9px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.6); }

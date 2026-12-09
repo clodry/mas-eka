@@ -41,6 +41,7 @@ const blocksEditor = document.getElementById('blocksEditor');
 const addParagraphBtn = document.getElementById('addParagraphBtn');
 const addImageBtn = document.getElementById('addImageBtn');
 const previewBox = document.getElementById('previewBox');
+const postCardPreview = document.getElementById('postCardPreview');
 const statCards = document.getElementById('statCards');
 const analyticsChart = document.getElementById('analyticsChart');
 const analyticsTopPosts = document.getElementById('analyticsTopPosts');
@@ -329,6 +330,7 @@ function updateAuthorProfileLink() {
 }
 
 authorSelect.addEventListener('change', updateAuthorProfileLink);
+authorSelect.addEventListener('change', () => renderPostCardPreview(activePreviewCardUrl));
 
 async function loadAuthorsForSelect() {
   try {
@@ -348,6 +350,7 @@ let blocksState = [];
 // ===== Состояние превью карточки =====
 // mode: 'auto' (первое фото статьи), 'own' (загружено отдельно), 'block' (скопировано с фото из статьи)
 let previewState = { mode: 'auto', file: null, existingSrc: null, blockId: null };
+let activePreviewCardUrl = null;
 
 function newParagraphBlock(html) {
   return { id: genId(), type: 'paragraph', html: html || '' };
@@ -361,7 +364,9 @@ function renderPreviewBox() {
   let url = null;
 
   if (previewState.mode === 'own') {
-    url = previewState.file ? URL.createObjectURL(previewState.file) : previewState.existingSrc;
+    url = previewState.file
+      ? (previewState.objectUrl || (previewState.objectUrl = URL.createObjectURL(previewState.file)))
+      : previewState.existingSrc;
   } else if (previewState.mode === 'block') {
     const block = blocksState.find((b) => b.id === previewState.blockId);
     if (block && block.previewUrl) {
@@ -370,11 +375,16 @@ function renderPreviewBox() {
       previewState = { mode: 'auto', file: null, existingSrc: null, blockId: null };
     }
   }
+  if (!url && previewState.mode === 'auto') {
+    url = blocksState.find((block) => block.type === 'image' && block.previewUrl)?.previewUrl || null;
+  }
 
-  if (!url) {
+  activePreviewCardUrl = url;
+  const controlImageUrl = previewState.mode === 'own' || previewState.mode === 'block' ? url : null;
+  if (!controlImageUrl) {
     previewBox.innerHTML = `
       <div class="preview-box-empty">
-        <span>Фото не выбрано — будет использовано первое фото статьи</span>
+        <span>Обложка не выбрана</span>
         <label class="file-label">
           Выбрать фото
           <input type="file" accept="image/*" id="previewOwnFile">
@@ -384,7 +394,7 @@ function renderPreviewBox() {
     const sourceTag = previewState.mode === 'block' ? 'Скопировано из фото в статье' : 'Загружено отдельно';
     previewBox.innerHTML = `
       <div class="preview-box-filled">
-        <div class="preview-thumb"><img src="${url}" alt=""></div>
+        <div class="preview-thumb"><img src="${controlImageUrl}" alt=""></div>
         <div class="preview-actions">
           <span class="preview-source-tag">${sourceTag}</span>
           <label class="file-label">
@@ -396,12 +406,14 @@ function renderPreviewBox() {
       </div>`;
   }
 
+  renderPostCardPreview(url);
+
   const fileInput = document.getElementById('previewOwnFile');
   if (fileInput) {
     fileInput.addEventListener('change', () => {
       const file = fileInput.files[0];
       if (!file) return;
-      previewState = { mode: 'own', file, existingSrc: null, blockId: null };
+      previewState = { mode: 'own', file, existingSrc: null, blockId: null, objectUrl: URL.createObjectURL(file) };
       renderPreviewBox();
       renderBlocks();
     });
@@ -414,6 +426,31 @@ function renderPreviewBox() {
       renderBlocks();
     });
   }
+}
+
+function renderPostCardPreview(imageUrl) {
+  if (!postCardPreview) return;
+  const title = postForm.elements.title.value.trim() || 'Заголовок статьи';
+  const author = authorSelect.selectedOptions[0]?.textContent.trim() || 'Автор статьи';
+  const text = blocksState
+    .filter((block) => block.type === 'paragraph')
+    .map((block) => {
+      const node = document.createElement('div');
+      node.innerHTML = block.html || '';
+      return node.textContent || '';
+    })
+    .join(' ');
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const minutes = Math.max(1, Math.ceil(words / 180));
+  postCardPreview.innerHTML = `
+    <div class="post-card-preview-image${imageUrl ? '' : ' is-empty'}">
+      ${imageUrl ? `<img class="post-card-preview-photo" src="${escapeHtml(imageUrl)}" alt="">` : ''}
+      <div class="post-card-preview-shade"></div>
+      <div class="post-card-preview-content">
+        <strong>${escapeHtml(title)}</strong>
+        <div><span>${escapeHtml(author)}</span><span>${minutes} мин</span></div>
+      </div>
+    </div>`;
 }
 
 function setPreviewFromBlock(blockId) {
@@ -609,6 +646,7 @@ function renderBlocks() {
         <div class="block-card" data-id="${block.id}" data-type="paragraph">
           <div class="block-card-head">
             <span class="block-label">Абзац текста</span>
+            <span class="block-index">${i + 1}.</span>
             ${controls}
           </div>
           <div class="rte-toolbar" role="group" aria-label="Форматирование абзаца">
@@ -674,6 +712,7 @@ function wireBlockEvents() {
       const b = blocksState.find((x) => x.id === el.dataset.id);
       if (b) b.html = el.innerHTML;
       updateRteToolbarState(el.dataset.id);
+      renderPostCardPreview(activePreviewCardUrl);
     });
   });
 
@@ -1618,6 +1657,7 @@ async function savePost(status, { autosave = false, version = draftChangeVersion
 
 postForm.addEventListener('input', scheduleDraftAutosave);
 postForm.addEventListener('change', scheduleDraftAutosave);
+postForm.elements.title.addEventListener('input', () => renderPostCardPreview(activePreviewCardUrl));
 postForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   manualPostSaveInProgress = true;
