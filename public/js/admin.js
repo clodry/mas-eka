@@ -861,11 +861,24 @@ function viewUrlForPost(id) {
   return `${ADMIN_BASE}/posts/${encodeURIComponent(id)}`;
 }
 
+let sidebarScrollY = 0;
+
 function setSidebarOpen(isOpen) {
+  const wasOpen = dashSidebar.classList.contains('open');
+  if (isOpen && !wasOpen) {
+    sidebarScrollY = window.scrollY;
+    document.documentElement.classList.add('admin-menu-open');
+    document.body.classList.add('admin-menu-open');
+    document.body.style.top = `-${sidebarScrollY}px`;
+  } else if (!isOpen && wasOpen) {
+    document.documentElement.classList.remove('admin-menu-open');
+    document.body.classList.remove('admin-menu-open');
+    document.body.style.top = '';
+    window.scrollTo(0, sidebarScrollY);
+  }
   dashSidebar.classList.toggle('open', isOpen);
   sidebarToggle.setAttribute('aria-expanded', String(isOpen));
   sidebarBackdrop.hidden = !isOpen;
-  document.body.classList.toggle('admin-menu-open', isOpen);
 }
 
 function pageFromUrl() {

@@ -2235,3 +2235,14 @@
 @media (max-width: 350px) {
   .admin-screen .stat-cards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Надёжная блокировка фона при открытом мобильном меню */
+@media (max-width: 900px) {
+  html.admin-menu-open { overflow: hidden; overscroll-behavior: none; }
+  body.admin-menu-open { position: fixed; inset: 0 0 auto; width: 100%; overflow: hidden; overscroll-behavior: none; }
+  .admin-screen .dash-sidebar-close { width: 44px; height: 44px; border-color: #d9e2ef; border-radius: 10px; background: #f6f9fd; color: #1d4a98; }
+  .admin-screen .dash-sidebar-close:hover { border-color: #a9bfdf; background: #edf3fc; }
+  .admin-screen .dash-sidebar-close svg { width: 20px; height: 20px; }
+  .admin-screen .dash-nav { overscroll-behavior: contain; touch-action: pan-y; }
+  .admin-screen .dash-sidebar-backdrop { touch-action: none; }
+}
