@@ -53,6 +53,8 @@ const postStatusLabel = document.getElementById('postStatusLabel');
 const postStatusMenu = document.getElementById('postStatusMenu');
 const dashSidebar = document.getElementById('dashSidebar');
 const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebarClose = document.getElementById('sidebarClose');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
 const dashTopbarTitle = document.getElementById('dashTopbarTitle');
 const previewPostBtn = document.getElementById('previewPostBtn');
 const previewModal = document.getElementById('previewModal');
@@ -859,6 +861,13 @@ function viewUrlForPost(id) {
   return `${ADMIN_BASE}/posts/${encodeURIComponent(id)}`;
 }
 
+function setSidebarOpen(isOpen) {
+  dashSidebar.classList.toggle('open', isOpen);
+  sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+  sidebarBackdrop.hidden = !isOpen;
+  document.body.classList.toggle('admin-menu-open', isOpen);
+}
+
 function pageFromUrl() {
   if (EDIT_URL_RE.test(window.location.pathname)) return 'new-post';
   return URL_TO_PAGE[window.location.pathname] || 'posts';
@@ -871,8 +880,7 @@ function goToPage(page, { updateUrl = true, url } = {}) {
   document.querySelectorAll('.dash-nav-child').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.page === page);
   });
-  dashSidebar.classList.remove('open');
-  sidebarToggle.setAttribute('aria-expanded', 'false');
+  setSidebarOpen(false);
   const pageLabels = {
     posts: 'Главная',
     'new-post': 'Новый пост',
@@ -923,13 +931,15 @@ window.addEventListener('popstate', () => {
 });
 
 sidebarToggle.addEventListener('click', () => {
-  const isOpen = dashSidebar.classList.toggle('open');
-  sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+  setSidebarOpen(!dashSidebar.classList.contains('open'));
 });
+sidebarClose.addEventListener('click', () => setSidebarOpen(false));
+sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  dashSidebar.classList.remove('open');
-  sidebarToggle.setAttribute('aria-expanded', 'false');
+  if (!dashSidebar.classList.contains('open')) return;
+  setSidebarOpen(false);
+  sidebarToggle.focus();
 });
 
 // ===== Проверка сессии при загрузке =====
