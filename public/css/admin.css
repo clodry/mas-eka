@@ -1838,9 +1838,7 @@
 .admin-screen .stat-card:nth-child(2n) { border-right: 0; }
 .admin-screen .stat-card:nth-child(n+3) { border-bottom: 0; }
 .admin-screen .stat-card-top { display: block; margin: 0; }
-.admin-screen .stat-card-icon { position: absolute; top: 18px; right: 18px; width: 26px; height: 26px; border-radius: 6px; background: #f7f9fb; color: #64707c; }
-.admin-screen .stat-card-icon svg { width: 14px; height: 14px; }
-.admin-screen .stat-card-label { max-width: calc(100% - 32px); margin: 2px 0 12px; color: #888; font-size: 11.5px; }
+.admin-screen .stat-card-label { max-width: 100%; margin: 2px 0 12px; color: #888; font-size: 11.5px; }
 .admin-screen .stat-card-value { overflow: hidden; color: #111; font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -.035em; text-overflow: ellipsis; white-space: nowrap; }
 .admin-screen .stat-card-foot { margin-top: 7px; padding: 0; border: 0; color: #999; font-size: 11px; }
 .admin-screen .dashboard-bento-bottom { align-items: start; }
@@ -1851,6 +1849,7 @@
 .admin-screen .dashboard-add-post { min-height: 34px; padding: 7px 12px; font-size: 11.5px; }
 .admin-screen .posts-list-toolbar { margin: 0 0 14px; gap: 8px; }
 .admin-screen .posts-list-toolbar .dash-search { min-height: 38px; max-width: 420px; padding: 8px 11px; background: #f8f8f8; }
+.admin-screen .posts-list-toolbar .dashboard-add-post { flex: 0 0 auto; align-self: stretch; margin-left: auto; }
 .admin-screen .post-status-filter { flex-basis: auto; min-width: 190px; }
 .admin-screen .status-filter-trigger { min-height: 38px; padding: 7px 10px; background: #f8f8f8; font-size: 12px; }
 .admin-screen .dashboard-posts-panel .posts-table { gap: 8px; }
@@ -2064,6 +2063,7 @@
   .admin-screen .dashboard-posts-panel .panel-head { align-items: center; }
   .admin-screen .posts-list-toolbar { align-items: stretch; }
   .admin-screen .posts-list-toolbar .dash-search { max-width: none; }
+  .admin-screen .posts-list-toolbar .dashboard-add-post { width: 100%; margin-left: 0; }
   .admin-screen .post-editor-inspector { grid-template-columns: minmax(0, 1fr); }
   .admin-screen #page-portfolio .project-editor-inspector { grid-template-columns: minmax(0, 1fr); }
   .admin-screen #page-new-post > .admin-panel { padding: 16px; }
@@ -2109,6 +2109,10 @@
 .admin-screen #page-new-post .editor-add-blocks { gap: 8px; margin: 12px 0 0; }
 .admin-screen #page-new-post .editor-add-blocks .btn { min-height: 32px; padding: 6px 12px; border: 1px solid #d9dde2; border-radius: 6px; background: #fff; color: #315d96; font-size: 12px; }
 .admin-screen #page-new-post .editor-add-blocks .btn:hover { border-color: #9bb9e3; background: #f8fbff; }
+.admin-screen #page-portfolio { display: flex; flex-direction: column; gap: 16px; }
+.admin-screen #page-portfolio > .entity-page-heading { order: 0; }
+.admin-screen #page-portfolio > .admin-list { order: 1; position: static; width: 100%; margin: 0; }
+.admin-screen #page-portfolio > .admin-panel { order: 2; width: 100%; margin: 0; }
 
 /* Превью статьи в панели обложки */
 .admin-screen #page-new-post .editor-inspector-card .preview-field { margin-top: 16px; }

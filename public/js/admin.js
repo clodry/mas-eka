@@ -958,14 +958,6 @@ logoutBtn.addEventListener('click', async () => {
 });
 
 // ===== Список постов =====
-// Иконки для карточек статистики: посты — как раньше, а посещения/просмотры —
-// свои значки, чтобы визуально отличать трафик от контентных метрик.
-const STAT_ICONS = {
-  default: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>',
-  visits: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
-  views: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg>'
-};
-
 // analytics — сводка трекера посещений (см. loadAnalytics), необязательна:
 // пока она не загрузилась, карточки 2 и 3 показывают прочерк.
 function renderStats(posts, analytics) {
@@ -977,20 +969,18 @@ function renderStats(posts, analytics) {
   const visitsToday = analytics ? analytics.visitsToday : null;
 
   const cards = [
-    { label: 'Всего постов', value: total, foot: 'Опубликовано на сайте', icon: 'default' },
+    { label: 'Всего постов', value: total, foot: 'Опубликовано на сайте' },
     {
       label: 'Просмотры страниц',
       value: totalVisits === null ? '—' : totalVisits,
-      foot: visitsToday === null ? 'Всего просмотров' : `Сегодня: ${visitsToday}`,
-      icon: 'visits'
+      foot: visitsToday === null ? 'Всего просмотров' : `Сегодня: ${visitsToday}`
     },
     {
       label: 'Просмотры постов',
       value: totalPostViews === null ? '—' : totalPostViews,
-      foot: 'Суммарно по всем постам',
-      icon: 'views'
+      foot: 'Суммарно по всем постам'
     },
-    { label: 'Последний пост', value: latest, foot: total ? 'Дата публикации' : 'Постов пока нет', icon: 'default' }
+    { label: 'Последний пост', value: latest, foot: total ? 'Дата публикации' : 'Постов пока нет' }
   ];
 
   statCards.innerHTML = cards
@@ -998,13 +988,8 @@ function renderStats(posts, analytics) {
       (c) => `
     <div class="stat-card">
       <div class="stat-card-top">
-        <div class="stat-card-icon">
-          ${STAT_ICONS[c.icon] || STAT_ICONS.default}
-        </div>
-        <div>
-          <div class="stat-card-label">${c.label}</div>
-          <div class="stat-card-value">${c.value}</div>
-        </div>
+        <div class="stat-card-label">${c.label}</div>
+        <div class="stat-card-value">${c.value}</div>
       </div>
       <div class="stat-card-foot"><span>${c.foot}</span></div>
     </div>`
