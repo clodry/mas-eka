@@ -113,7 +113,7 @@ function enhanceAdminSelect(select) {
   if (!select || select.dataset.adminSelectReady === 'true' || select.classList.contains('visually-hidden')) return;
 
   const wrapper = document.createElement('div');
-  wrapper.className = `admin-select${select.classList.contains('rte-size-select') ? ' is-compact' : ''}`;
+  wrapper.className = `admin-select${select.classList.contains('rte-size-select') || select.classList.contains('rte-block-style-select') ? ' is-compact' : ''}`;
   select.parentNode.insertBefore(wrapper, select);
   wrapper.appendChild(select);
   select.classList.add('admin-select-native');
@@ -485,7 +485,7 @@ document.addEventListener('selectionchange', () => {
   const container = node.nodeType === 1 ? node : node.parentElement;
   const el = container ? container.closest('.rte-editable') : null;
   if (el) {
-    if (!sel.isCollapsed) savedSelection = { blockId: el.dataset.id, range: range.cloneRange() };
+    savedSelection = { blockId: el.dataset.id, range: range.cloneRange() };
     updateRteToolbarState(el.dataset.id);
   }
 });
@@ -630,25 +630,20 @@ function renderBlocks() {
           </div>
           <div class="rte-toolbar" role="group" aria-label="Форматирование абзаца">
             <div class="rte-tool-group" role="group" aria-label="Начертание">
-              ${RTE_BUTTONS.slice(0, 4).map((b) => `<button type="button" class="rte-btn" data-tooltip="${b.title}" aria-label="${b.title}" ${b.toggle ? 'aria-pressed="false" data-toggle="true"' : ''} data-cmd="${b.cmd}" data-id="${block.id}">${b.label}</button>`).join('')}
+              ${RTE_BUTTONS.slice(0, 3).map((b) => `<button type="button" class="rte-btn" data-tooltip="${b.title}" aria-label="${b.title}" aria-pressed="false" data-toggle="true" data-cmd="${b.cmd}" data-id="${block.id}">${b.label}</button>`).join('')}
             </div>
             <span class="rte-toolbar-divider" aria-hidden="true"></span>
-            <div class="rte-tool-group" role="group" aria-label="Списки">
-              ${RTE_BUTTONS.slice(4, 6).map((b) => `<button type="button" class="rte-btn" data-tooltip="${b.title}" aria-label="${b.title}" ${b.toggle ? 'aria-pressed="false" data-toggle="true"' : ''} data-cmd="${b.cmd}" data-id="${block.id}">${b.label}</button>`).join('')}
-            </div>
-            <span class="rte-toolbar-divider" aria-hidden="true"></span>
+            <button type="button" class="rte-btn rte-list-btn" data-tooltip="Маркированный список" aria-label="Маркированный список" aria-pressed="false" data-toggle="true" data-cmd="insertUnorderedList" data-id="${block.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".7"/><circle cx="3.5" cy="12" r=".7"/><circle cx="3.5" cy="18" r=".7"/></svg></button>
             <button type="button" class="rte-btn" data-tooltip="${RTE_BUTTONS[6].title}" aria-label="${RTE_BUTTONS[6].title}" data-cmd="${RTE_BUTTONS[6].cmd}" data-id="${block.id}">${RTE_BUTTONS[6].label}</button>
             <span class="rte-toolbar-divider" aria-hidden="true"></span>
-            <select class="rte-size-select" data-tooltip="Размер текста" aria-label="Размер текста" data-id="${block.id}">
-              <option value="">Размер…</option>
-              ${FONT_SIZE_OPTIONS.map((s) => `<option value="${s}px">${s}px</option>`).join('')}
+            <select class="rte-block-style-select" data-id="${block.id}" aria-label="Стиль абзаца">
+              <option value="p">Обычный</option>
+              <option value="h2">Подзаголовок H2</option>
+              <option value="h3">Подзаголовок H3</option>
+              <option value="blockquote">Цитата</option>
             </select>
-            <label class="rte-font-upload" role="button" tabindex="0" aria-label="Загрузить свой шрифт и применить к выделенному тексту" data-tooltip="Загрузить свой шрифт и применить к выделению">
-              + Шрифт
-              <input type="file" accept=".ttf,.otf,.woff,.woff2" class="rte-font-input" data-id="${block.id}">
-            </label>
           </div>
-          <div class="rte-editable" contenteditable="true" data-id="${block.id}" data-placeholder="Опишите контекст, замысел или пространственное решение…">${block.html}</div>
+          <div class="rte-editable" contenteditable="true" data-id="${block.id}" data-placeholder="Текст абзаца...">${block.html}</div>
         </div>`;
       }
 
@@ -713,6 +708,24 @@ function wireBlockEvents() {
       refreshAdminSelect(select);
       scheduleDraftAutosave();
     });
+  });
+
+  blocksEditor.querySelectorAll('.rte-block-style-select').forEach((select) => {
+    select.addEventListener('change', () => {
+      const editor = blocksEditor.querySelector(`.rte-editable[data-id="${select.dataset.id}"]`);
+      if (!editor) return;
+      editor.focus();
+      restoreSelectionIfNeeded(select.dataset.id);
+      document.execCommand('formatBlock', false, `<${select.value}>`);
+      const block = blocksState.find((item) => item.id === select.dataset.id);
+      if (block) block.html = editor.innerHTML;
+      savedSelection = null;
+      scheduleDraftAutosave();
+    });
+  });
+
+  blocksEditor.querySelectorAll('.rte-toolbar .admin-select-option').forEach((option) => {
+    option.addEventListener('mousedown', (event) => event.preventDefault());
   });
 
   blocksEditor.querySelectorAll('.rte-font-input').forEach((input) => {
@@ -1336,7 +1349,7 @@ function buildPreviewArticleHtml() {
     .map((b) => {
       if (b.type === 'paragraph') {
         const html = (b.html || '').trim();
-        return html ? `<p>${html}</p>` : '';
+        return html ? `<div class="post-richtext-block">${html}</div>` : '';
       }
       if (b.type === 'image' && b.previewUrl) {
         return `
@@ -1380,7 +1393,7 @@ function buildArticleHtmlFromPost(post) {
     .map((b) => {
       if (b.type === 'paragraph') {
         const html = (b.html !== undefined ? b.html : escapeHtml(b.text || '')).trim();
-        return html ? `<p>${html}</p>` : '';
+        return html ? `<div class="post-richtext-block">${html}</div>` : '';
       }
       if (b.type === 'image' && b.src) {
         return `

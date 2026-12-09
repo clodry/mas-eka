@@ -20,14 +20,12 @@ const {
 
 const router = express.Router();
 
-// Разрешённая разметка для абзацев rich-text редактора: жирный, курсив,
-// подчёркивание, зачёркивание, ссылки, списки, а также span с ограниченным
-// набором инлайн-стилей — только размер и семейство шрифта (для выбора
-// размера текста и применения загруженного пользователем шрифта). Всё
+// Разрешённая разметка редактора: заголовки, цитаты, начертания, ссылки,
+// списки, а также span с ограниченным набором инлайн-стилей. Всё
 // остальное (script, style, on*-атрибуты, произвольные теги/CSS-свойства)
 // вырезается.
 const SANITIZE_OPTIONS = {
-  allowedTags: ['b', 'strong', 'i', 'em', 'u', 's', 'strike', 'a', 'br', 'ul', 'ol', 'li', 'span'],
+  allowedTags: ['p', 'div', 'h2', 'h3', 'blockquote', 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'a', 'br', 'ul', 'ol', 'li', 'span'],
   allowedAttributes: { a: ['href', 'target', 'rel'], span: ['style'] },
   allowedSchemes: ['http', 'https', 'mailto'],
   allowedStyles: {

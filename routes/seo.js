@@ -62,7 +62,7 @@ function renderBlocksHtml(blocks) {
       }
       if (b.type === 'paragraph' && (b.html || b.text)) {
         const content = b.html !== undefined ? b.html : escapeHtml(b.text);
-        return `<p>${content}</p>`;
+        return `<div class="post-richtext-block">${content}</div>`;
       }
       return '';
     })

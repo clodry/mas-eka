@@ -1603,17 +1603,9 @@
     background: var(--bg-panel);
   }
   .admin-screen .dash-brand {
-    gap: 10px;
+    gap: 0;
     padding: 14px 0;
     border: 0;
-  }
-  .admin-screen .dash-brand-name { font-size: 13px; }
-  .admin-screen .dash-brand::after {
-    width: 1px;
-    height: 28px;
-    margin-left: 8px;
-    background: #e6e9ec;
-    content: '';
   }
   .admin-screen .dash-nav {
     min-width: 0;
@@ -1764,7 +1756,6 @@
   }
   .admin-screen .dash-sidebar.open { transform: translateX(0); }
   .admin-screen .dash-brand { padding: 18px 20px; border-bottom: 1px solid var(--line-solid); }
-  .admin-screen .dash-brand::after { display: none; }
   .admin-screen .dash-nav { flex: 1; padding: 18px 14px; overflow-y: auto; }
   .admin-screen .dash-nav-label { display: block; padding: 0 10px 10px; color: var(--text-faint); font-size: 11px; }
   .admin-screen .dash-nav-children {
@@ -1801,8 +1792,6 @@
 /* Компоновка дашборда по актуальному макету */
 @media (min-width: 901px) {
   .admin-screen .dash-content { max-width: 1240px; padding: 26px 28px 44px; }
-  .admin-screen .dash-brand-divider { width: 1px; height: 24px; flex: 0 0 1px; background: #e6e9ec; }
-  .admin-screen .dash-brand::after { display: none; }
 }
 .dashboard-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .dashboard-page-kicker { margin: 0 0 3px; color: #777d86; font-size: 11px; line-height: 15px; }
@@ -2133,3 +2122,25 @@
 .admin-screen #page-new-post .post-card-preview-content { position: relative; z-index: 1; width: 100%; }
 .admin-screen #page-new-post .post-card-preview-content strong { display: -webkit-box; overflow: hidden; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.15; text-shadow: 0 1px 3px rgba(0,0,0,.35); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .admin-screen #page-new-post .post-card-preview-content > div { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; color: rgba(255,255,255,.95); font-size: 9px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+
+/* Редактор абзацев по предоставленному макету */
+.admin-screen #page-new-post .block-card[data-type="paragraph"] { padding: 14px 16px 16px; border-radius: 6px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-card-head { margin-bottom: 12px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-label { font-size: 11px; font-weight: 700; letter-spacing: .3px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-index { color: #999; font-size: 12px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .block-controls .remove-block { width: auto; height: auto; padding: 2px; color: #777; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-toolbar { min-height: 36px; gap: 4px; margin: 0 0 12px; padding: 4px 6px; border: 0; border-radius: 4px; background: #f7f7f8; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-tool-group { gap: 0; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-btn { width: 28px; min-width: 28px; height: 28px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #222; font-size: 13px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-btn:hover { border: 0; background: #ebebed; color: #080808; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-btn.is-active { border: 0; background: #3274b5; color: #fff; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-list-btn svg { width: 14px; height: 14px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-toolbar-divider { width: 1px; height: 16px; margin: 0 4px; background: #e5e5e5; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-toolbar .admin-select.is-compact { width: 142px; min-width: 142px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-toolbar .admin-select.is-compact .admin-select-trigger { width: 142px; min-width: 142px; min-height: 28px; height: 28px; padding: 0 8px; border: 1px solid #e5e5e5; border-radius: 4px; background: #fff; color: #222; font-size: 12px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-toolbar .admin-select.is-compact .admin-select-menu { min-width: 142px; }
+.admin-screen #page-new-post .block-card[data-type="paragraph"] .rte-editable { min-height: 130px; margin-top: 0; padding: 10px 12px; border: 1px solid #e5e5e5; border-radius: 4px; background: #fff; font-size: 13px; line-height: 19px; }
+.admin-screen #page-new-post .rte-editable h2 { margin: 12px 0 8px; font-size: 20px; line-height: 1.3; }
+.admin-screen #page-new-post .rte-editable h3 { margin: 10px 0 6px; font-size: 17px; line-height: 1.35; }
+.admin-screen #page-new-post .rte-editable blockquote { margin: 8px 0; padding-left: 12px; border-left: 2px solid #3274b5; color: #666; }
+.admin-screen #page-new-post .editor-add-blocks .btn { min-height: 30px; padding: 5px 12px; border-radius: 6px; font-size: 12px; }
