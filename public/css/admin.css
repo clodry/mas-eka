@@ -1876,6 +1876,94 @@
 .admin-screen .admin-panel,
 .admin-screen .admin-list { border-radius: 10px; }
 
+@media (min-width: 981px) {
+  .admin-screen #page-authors,
+  .admin-screen #page-portfolio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, .9fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .admin-screen #page-authors > .dash-page-title,
+  .admin-screen #page-portfolio > .dash-page-title { grid-column: 1 / -1; margin-bottom: 0; }
+  .admin-screen #page-authors > .admin-panel,
+  .admin-screen #page-portfolio > .admin-panel,
+  .admin-screen #page-authors > .admin-list,
+  .admin-screen #page-portfolio > .admin-list { min-width: 0; margin: 0; }
+  .admin-screen #page-authors > .admin-list,
+  .admin-screen #page-portfolio > .admin-list { position: sticky; top: 82px; }
+}
+.admin-screen .dash-page:not(#page-posts) > .dash-page-title {
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.admin-screen .dash-page[hidden] { display: none !important; }
+.admin-screen #page-authors .panel-head,
+.admin-screen #page-portfolio .panel-head { min-height: 28px; }
+.admin-screen #page-authors .post-form,
+.admin-screen #page-portfolio .post-form { gap: 12px; }
+.admin-screen #page-authors .post-form label,
+.admin-screen #page-portfolio .post-form label { margin-bottom: 2px; }
+.admin-screen #page-authors .settings-subhead,
+.admin-screen #page-portfolio .settings-subhead { margin: 18px 0 2px; padding-top: 14px; border-top: 1px solid #eceef1; }
+.admin-screen #page-authors .settings-subhead:first-of-type,
+.admin-screen #page-portfolio .settings-subhead:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.admin-screen #page-authors .preview-box,
+.admin-screen #page-portfolio .preview-box { border-radius: 8px; background: #f8f8f8; }
+.admin-screen #page-authors .admin-list .panel-head,
+.admin-screen #page-portfolio .admin-list .panel-head { margin-bottom: 14px; }
+.admin-screen #page-authors .posts-table,
+.admin-screen #page-portfolio .posts-table { gap: 8px; }
+.admin-screen #page-site-settings > .admin-panel { max-width: 100%; padding: 24px; }
+.admin-screen #page-site-settings .post-form { gap: 12px; }
+.admin-screen #page-site-settings .post-form > .settings-subhead,
+.admin-screen #page-site-settings .settings-subhead-row { margin-top: 20px; padding-top: 15px; border-top: 1px solid #eceef1; }
+.admin-screen #page-site-settings .post-form > .settings-subhead:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.admin-screen #page-site-settings .settings-subhead-row { align-items: center; }
+.admin-screen #page-site-settings .post-form > label { margin-bottom: 2px; }
+.admin-screen #page-site-settings .blocks-hint { color: #777d86; font-size: 11px; line-height: 1.5; }
+.admin-screen #page-site-settings .mono-textarea { border-radius: 8px; background: #f8f8f8; }
+.admin-screen #page-site-settings .form-actions { margin-top: 20px; padding-top: 16px; border-top: 1px solid #eceef1; }
+.admin-screen .post-form input[type="text"],
+.admin-screen .post-form input[type="url"],
+.admin-screen .post-form input[type="email"],
+.admin-screen .post-form input[type="file"],
+.admin-screen .post-form textarea,
+.admin-screen .post-form select { min-height: 38px; border-color: #e5e5e5; border-radius: 6px; background: #fff; font-size: 13px; }
+.admin-screen .post-form textarea { min-height: 72px; }
+.admin-screen .post-form input::placeholder,
+.admin-screen .post-form textarea::placeholder { color: #888; }
+.admin-screen .slug-field { min-height: 38px; border-color: #e5e5e5; border-radius: 6px; background: #fff; }
+.admin-screen .slug-prefix { border-color: #eee; border-radius: 4px; background: #fcfcfc; }
+.admin-screen .post-form .blocks-hint { color: #777; font-size: 11px; line-height: 1.5; }
+.admin-screen #page-authors .thumb-mini,
+.admin-screen #page-portfolio .thumb-mini { width: 40px; height: 40px; border-radius: 5px; }
+.admin-screen #page-authors .post-row,
+.admin-screen #page-portfolio .post-row { grid-template-columns: 44px minmax(0, 1fr); gap: 10px 12px; padding: 11px 12px; border-radius: 7px; }
+.admin-screen #page-authors .post-row .info h3,
+.admin-screen #page-portfolio .post-row .info h3 { margin-bottom: 3px; font-size: 13px; font-weight: 600; }
+.admin-screen #page-authors .post-row .info .date,
+.admin-screen #page-portfolio .post-row .info .date { color: #777; font-family: var(--font-body); font-size: 11px; }
+.admin-screen #page-authors .post-row .actions,
+.admin-screen #page-portfolio .post-row .actions { grid-column: 2; justify-content: flex-start; flex-wrap: wrap; gap: 6px; }
+.admin-screen #page-authors .post-row .actions button,
+.admin-screen #page-portfolio .post-row .actions button,
+.admin-screen #page-authors .btn-mini,
+.admin-screen #page-portfolio .btn-mini { min-height: 28px; padding: 5px 8px; border-radius: 5px; font-size: 11px; }
+.admin-screen .rte-toolbar { gap: 4px; padding: 5px 6px; border-radius: 5px 5px 0 0; }
+.admin-screen .rte-btn { min-width: 28px; height: 28px; padding: 0 7px; border-radius: 4px; font-size: 12px; }
+.admin-screen .rte-toolbar .admin-select.is-compact .admin-select-trigger,
+.admin-screen .rte-font-upload { min-height: 28px; height: 28px; border-radius: 4px; font-size: 11px; }
+.admin-screen .rte-editable { border-radius: 0 0 5px 5px; }
+.admin-screen .preview-box { padding: 12px; border-color: #e5e5e5; border-radius: 6px; background: #f7f7f8; }
+.admin-screen .preview-thumb { width: 76px; height: 76px; border-radius: 5px; }
+.admin-screen .repeat-row { padding: 10px; border-color: #e5e5e5; border-radius: 6px; background: #fcfcfc; }
+.admin-screen .form-grid-2,
+.admin-screen .form-grid-3 { gap: 12px; }
+.admin-screen .form-actions .btn { min-height: 38px; border-radius: 6px; font-size: 12px; }
+
 .admin-screen #page-new-post > .admin-panel { padding: 22px 24px; }
 .admin-screen #postForm { display: block; }
 .admin-screen .post-editor-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(290px, .85fr); align-items: start; gap: 16px; }
@@ -1908,12 +1996,48 @@
 .admin-screen .post-editor-main .blocks-field-head .blocks-hint { margin-left: 10px; }
 .admin-screen #formError { margin: 0 0 16px; }
 
+/* Компоновка страниц проектов и настроек по макету админки */
+.admin-screen #page-portfolio > .admin-panel { padding: 20px; }
+.admin-screen #page-portfolio .project-editor-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, .8fr); gap: 16px; align-items: start; }
+.admin-screen #page-portfolio .project-editor-main { display: flex; flex-direction: column; gap: 13px; min-width: 0; }
+.admin-screen #page-portfolio .project-editor-inspector { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.admin-screen #page-portfolio .project-inspector-card { padding: 16px; border: 1px solid #eceef1; border-radius: 9px; background: #fff; }
+.admin-screen #page-portfolio .project-inspector-card > label { display: block; margin: 0 0 12px; color: #74777e; font-size: 11.5px; }
+.admin-screen #page-portfolio .project-inspector-card > label:last-child { margin-bottom: 0; }
+.admin-screen #page-portfolio .project-inspector-card input,
+.admin-screen #page-portfolio .project-inspector-card select,
+.admin-screen #page-portfolio .project-inspector-card textarea { margin-top: 6px; }
+.admin-screen #page-portfolio .project-inspector-card .preview-field { margin: 14px 0 0; }
+.admin-screen #page-portfolio .project-editor-layout .settings-subhead { margin: 0 0 12px; padding: 0; border: 0; }
+.admin-screen #page-portfolio #projectFormError,
+.admin-screen #page-portfolio #projectForm > .form-actions { grid-column: 1 / -1; }
+.admin-screen #page-site-settings > .admin-panel { padding: 20px; }
+.admin-screen #page-site-settings .settings-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.admin-screen #page-site-settings .settings-card { min-width: 0; padding: 17px; border: 1px solid #eceef1; border-radius: 9px; background: #fff; }
+.admin-screen #page-site-settings .settings-card-feature { grid-column: 1 / -1; }
+.admin-screen #page-site-settings .settings-card-wide { grid-column: 1 / -1; }
+.admin-screen #page-site-settings .settings-card .settings-subhead,
+.admin-screen #page-site-settings .settings-card .settings-subhead-row { margin: 0 0 14px; padding: 0 0 11px; border: 0; border-bottom: 1px solid #eceef1; }
+.admin-screen #page-site-settings .settings-card > label { display: block; margin: 0 0 12px; }
+.admin-screen #page-site-settings .settings-card > label:last-child { margin-bottom: 0; }
+.admin-screen #page-site-settings .settings-card .form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.admin-screen #page-site-settings .settings-card .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.admin-screen #page-site-settings .settings-card .blocks-hint { display: block; margin: 8px 0 0; }
+.admin-screen #page-site-settings #statsEditor { display: grid; gap: 8px; }
+.admin-screen #page-site-settings > .admin-panel > #siteContentForm > .form-actions { margin-top: 14px; }
+
 @media (max-width: 980px) {
   .admin-screen .dashboard-bento-top,
   .admin-screen .dashboard-bento-bottom { grid-template-columns: minmax(0, 1fr); }
   .admin-screen .dashboard-side-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-screen .post-editor-layout { grid-template-columns: minmax(0, 1fr); }
   .admin-screen .post-editor-inspector { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .admin-screen #page-portfolio .project-editor-layout { grid-template-columns: minmax(0, 1fr); }
+  .admin-screen #page-portfolio .project-editor-inspector { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-screen #page-authors,
+  .admin-screen #page-portfolio { display: block; }
+  .admin-screen #page-authors > .admin-list,
+  .admin-screen #page-portfolio > .admin-list { position: static; margin-top: 16px; }
 }
 @media (max-width: 600px) {
   .admin-screen .dashboard-page-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
@@ -1930,7 +2054,14 @@
   .admin-screen .posts-list-toolbar { align-items: stretch; }
   .admin-screen .posts-list-toolbar .dash-search { max-width: none; }
   .admin-screen .post-editor-inspector { grid-template-columns: minmax(0, 1fr); }
+  .admin-screen #page-portfolio .project-editor-inspector { grid-template-columns: minmax(0, 1fr); }
   .admin-screen #page-new-post > .admin-panel { padding: 16px; }
   .admin-screen .post-editor-inspector { gap: 10px; }
   .admin-screen .dash-header-post-btn { width: 100%; min-height: 40px; }
+  .admin-screen #page-site-settings > .admin-panel { padding: 16px; }
+  .admin-screen #page-site-settings .settings-layout { grid-template-columns: minmax(0, 1fr); }
+  .admin-screen #page-site-settings .settings-card-feature,
+  .admin-screen #page-site-settings .settings-card-wide { grid-column: auto; }
+  .admin-screen #page-site-settings .settings-card .form-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .admin-screen .dash-page:not(#page-posts) > .dash-page-title { font-size: 24px; }
 }

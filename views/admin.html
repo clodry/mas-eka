@@ -286,6 +286,8 @@
             </div>
             <form id="projectForm" class="post-form">
               <input type="hidden" name="id" value="">
+              <div class="project-editor-layout">
+                <div class="project-editor-main">
               <label>Название проекта
                 <input type="text" name="title" id="projectTitleInput" required maxlength="180" placeholder="Например: Общественный центр у набережной">
               </label>
@@ -319,18 +321,10 @@
                 <textarea name="description" id="projectDescriptionInput" rows="8" maxlength="6000" placeholder="Исходные условия, концепция и ключевые пространственные решения."></textarea>
               </label>
 
-              <div class="preview-field">
-                <div class="blocks-field-head">
-                  <span>Обложка</span>
-                  <span class="blocks-hint">Показывается в карточке списка и как первое фото на странице проекта.</span>
-                </div>
-                <div id="projectCoverBox" class="preview-box"></div>
-              </div>
-
               <div class="blocks-field">
                 <div class="blocks-field-head">
-                  <span>Галерея</span>
-                  <span class="blocks-hint">Дополнительные фото проекта — выводятся на странице проекта после описания.</span>
+                  <span>Галерея проекта</span>
+                  <span class="blocks-hint">Дополнительные изображения проекта.</span>
                 </div>
                 <div id="projectGalleryBox" class="project-gallery-box"></div>
                 <label class="file-label project-gallery-upload">
@@ -338,24 +332,36 @@
                   <input type="file" accept="image/*" id="projectGalleryFileInput" multiple>
                 </label>
               </div>
+                </div>
 
-              <label>Статус
-                <select name="status">
-                  <option value="published">Опубликован</option>
-                  <option value="draft">Черновик</option>
-                </select>
-              </label>
-
-              <h2 class="settings-subhead">SEO страницы</h2>
-              <label>Title
-                <input type="text" name="seoTitle" maxlength="70" placeholder="Если не заполнено — используется название проекта">
-              </label>
-              <label>Description
-                <textarea name="seoDescription" rows="2" maxlength="200" placeholder="Если не заполнено — используется анонс"></textarea>
-              </label>
-              <label>H1
-                <input type="text" name="h1" maxlength="150" placeholder="Если не заполнено — используется название проекта">
-              </label>
+                <aside class="project-editor-inspector">
+                  <div class="project-inspector-card">
+                    <h2 class="editor-section-heading">Публикация</h2>
+                    <label>Статус
+                      <select name="status">
+                        <option value="published">Опубликован</option>
+                        <option value="draft">Черновик</option>
+                      </select>
+                    </label>
+                    <div class="preview-field">
+                      <div class="blocks-field-head"><span>Обложка</span></div>
+                      <div id="projectCoverBox" class="preview-box"></div>
+                    </div>
+                  </div>
+                  <div class="project-inspector-card">
+                    <h2 class="editor-section-heading">SEO страницы</h2>
+                    <label>Title
+                      <input type="text" name="seoTitle" maxlength="70" placeholder="Если не заполнено — используется название проекта">
+                    </label>
+                    <label>Description
+                      <textarea name="seoDescription" rows="3" maxlength="200" placeholder="Если не заполнено — используется анонс"></textarea>
+                    </label>
+                    <label>H1
+                      <input type="text" name="h1" maxlength="150" placeholder="Если не заполнено — используется название проекта">
+                    </label>
+                  </div>
+                </aside>
+              </div>
 
               <div id="projectFormError" class="error-msg" hidden></div>
               <div class="form-actions">
@@ -375,7 +381,8 @@
 
           <div class="admin-panel">
             <form id="siteContentForm" class="post-form">
-
+              <div class="settings-layout">
+                <section class="settings-card settings-card-feature">
               <h2 class="settings-subhead">Герой (первый экран)</h2>
               <label>Надпись над заголовком
                 <input type="text" name="heroEyebrow" maxlength="80">
@@ -394,6 +401,8 @@
               <label>Подзаголовок
                 <textarea name="heroLead" rows="2" maxlength="300"></textarea>
               </label>
+                </section>
+                <section class="settings-card">
               <h2 class="settings-subhead">О нас</h2>
               <label>Надпись-метка
                 <input type="text" name="aboutEyebrow" maxlength="60">
@@ -410,13 +419,15 @@
               <label>Абзац 2
                 <textarea name="aboutP2" rows="3" maxlength="400"></textarea>
               </label>
-
+                </section>
+                <section class="settings-card">
               <div class="settings-subhead-row">
                 <h2 class="settings-subhead">Статистика (плитки с цифрами)</h2>
                 <button type="button" id="addStatBtn" class="btn-mini">+ Добавить</button>
               </div>
               <div id="statsEditor" class="repeat-editor"></div>
-
+                </section>
+                <section class="settings-card">
               <h2 class="settings-subhead">Контакты (футер)</h2>
               <label>Короткое описание компании
                 <input type="text" name="contactsTagline" maxlength="200">
@@ -432,7 +443,8 @@
               <label>Адрес
                 <input type="text" name="contactsAddress" maxlength="200">
               </label>
-
+                </section>
+                <section class="settings-card">
               <h2 class="settings-subhead">SEO — главная страница</h2>
               <label>Title
                 <input type="text" name="seoHomeTitle" maxlength="70">
@@ -440,7 +452,8 @@
               <label>Description
                 <textarea name="seoHomeDescription" rows="2" maxlength="200"></textarea>
               </label>
-
+                </section>
+                <section class="settings-card">
               <h2 class="settings-subhead">SEO — страница блога</h2>
               <label>Title
                 <input type="text" name="seoBlogTitle" maxlength="70">
@@ -451,7 +464,8 @@
               <label>H1
                 <input type="text" name="seoBlogH1" maxlength="150">
               </label>
-
+                </section>
+                <section class="settings-card">
               <h2 class="settings-subhead">SEO — страница портфолио</h2>
               <label>Title
                 <input type="text" name="seoPortfolioTitle" maxlength="70">
@@ -462,7 +476,8 @@
               <label>H1
                 <input type="text" name="seoPortfolioH1" maxlength="150">
               </label>
-
+                </section>
+                <section class="settings-card settings-card-wide">
               <h2 class="settings-subhead">Подтверждение сайта в вебмастерах</h2>
               <div class="form-grid-2">
                 <label>
@@ -475,7 +490,8 @@
                 </label>
               </div>
               <span class="blocks-hint">В Яндекс.Вебмастере/Google Search Console выберите способ подтверждения «HTML-тег» и скопируйте сюда только значение атрибута content из выданного мета-тега (не весь тег) — он подставится в &lt;head&gt; всех страниц автоматически.</span>
-
+                </section>
+                <section class="settings-card settings-card-wide">
               <h2 class="settings-subhead">Служебные файлы</h2>
               <label>
                 sitemap.xml
@@ -485,7 +501,8 @@
                 <textarea name="seoRobotsTxt" id="robotsTxtInput" rows="6" maxlength="4000" spellcheck="false" class="mono-textarea"></textarea>
                 <span class="blocks-hint">Строка Sitemap добавляется в конец файла автоматически — её можно не писать здесь. Файл доступен по адресу <a href="/robots.txt" target="_blank" rel="noopener">/robots.txt</a>.</span>
               </label>
-
+                </section>
+              </div>
               <div id="siteContentError" class="error-msg" hidden></div>
               <div id="siteContentSuccess" class="success-msg" hidden>Настройки сохранены</div>
               <div class="form-actions">
