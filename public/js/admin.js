@@ -861,13 +861,19 @@ function goToPage(page, { updateUrl = true, url } = {}) {
   }
 }
 
+function navigateDashboardTo(page) {
+  if (!page) return;
+  if (page === 'new-post') resetForm();
+  if (page === 'authors') loadAuthors();
+  if (page === 'portfolio') loadPortfolio();
+  goToPage(page);
+}
+
 document.querySelectorAll('.dash-nav-child').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    if (btn.dataset.page === 'new-post') resetForm();
-    if (btn.dataset.page === 'authors') loadAuthors();
-    if (btn.dataset.page === 'portfolio') loadPortfolio();
-    goToPage(btn.dataset.page);
-  });
+  btn.addEventListener('click', () => navigateDashboardTo(btn.dataset.page));
+});
+document.querySelectorAll('[data-dashboard-page]').forEach((btn) => {
+  btn.addEventListener('click', () => navigateDashboardTo(btn.dataset.dashboardPage));
 });
 
 // Кнопки «назад»/«вперёд» браузера переключают раздел без перезагрузки страницы.
@@ -999,6 +1005,10 @@ async function loadAnalytics(posts) {
     if (!res.ok) throw new Error('analytics request failed');
     const analytics = await res.json();
     renderStats(posts, analytics);
+    const todayViews = document.getElementById('dashboardTodayViews');
+    if (todayViews) todayViews.textContent = typeof analytics.visitsToday === 'number' && Number.isFinite(analytics.visitsToday)
+      ? analytics.visitsToday.toLocaleString('ru-RU')
+      : '—';
     renderAnalyticsChart(analytics.last7Days || []);
     renderAnalyticsTopPosts(analytics.topPosts || []);
   } catch (err) {

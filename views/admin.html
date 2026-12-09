@@ -17,6 +17,7 @@
     <aside class="dash-sidebar" id="dashSidebar">
       <div class="dash-brand">
         <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="ЕКА" width="73" height="28">
+        <span class="dash-brand-divider" aria-hidden="true"></span>
         <span class="dash-brand-name">Мастерская ЕКА</span>
       </div>
 
@@ -45,7 +46,8 @@
         <a href="/blog" class="dash-side-link" target="_blank" title="Открыть блог">
           <span>Открыть блог</span>
         </a>
-        <button id="logoutBtn" class="dash-side-link dash-side-link-danger" type="button">
+        <button type="button" class="dash-header-post-btn" data-dashboard-page="new-post">+ Пост</button>
+        <button id="logoutBtn" class="dash-side-link dash-side-link-danger" type="button" title="Выйти" aria-label="Выйти">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           <span>Выйти</span>
         </button>
@@ -66,50 +68,71 @@
       <div class="dash-content">
 
         <section id="page-posts" class="dash-page">
-          <h1 class="dash-page-title">Главная</h1>
+          <div class="dashboard-page-heading">
+            <div>
+              <p class="dashboard-page-kicker">Панель управления блогом</p>
+              <h1 class="dash-page-title">Главная</h1>
+            </div>
+            <div class="dashboard-live-pill"><span class="dashboard-live-dot" aria-hidden="true"></span>Сегодня: <span id="dashboardTodayViews">—</span> просмотров</div>
+          </div>
 
-          <div class="stat-cards" id="statCards"></div>
-
-          <div class="analytics-grid">
+          <div class="dashboard-bento-top">
             <div class="admin-panel analytics-chart-panel">
               <div class="panel-head">
                 <h2>Просмотры страниц за 7 дней</h2>
               </div>
               <div id="analyticsChart" class="analytics-chart"></div>
             </div>
-            <div class="admin-panel analytics-top-panel">
-              <div class="panel-head"><h2>Популярные посты</h2></div>
-              <div id="analyticsTopPosts" class="analytics-top-posts"></div>
-            </div>
+            <div class="stat-cards" id="statCards"></div>
           </div>
 
-          <div class="admin-list">
-            <div class="panel-head"><h2>Все посты</h2></div>
-            <div class="posts-list-toolbar">
-              <label class="dash-search" for="postSearch">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="search" id="postSearch" aria-label="Поиск по заголовку и анонсу" placeholder="Поиск по статьям…">
-              </label>
-              <div class="post-status-filter" id="postStatusDropdown">
-                <select id="postStatusFilter" class="visually-hidden" tabindex="-1" aria-hidden="true">
-                  <option value="all">Все статусы</option>
-                  <option value="published">Опубликованные</option>
-                  <option value="draft">Черновики</option>
-                  <option value="scheduled">Отложенные</option>
-                </select>
-                <button type="button" class="status-filter-trigger" id="postStatusTrigger" aria-label="Фильтр постов по статусу" aria-haspopup="listbox" aria-expanded="false" aria-controls="postStatusMenu">
-                  <span id="postStatusLabel">Все статусы</span>
-                  <svg class="status-filter-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div class="status-filter-menu" id="postStatusMenu" role="listbox" aria-label="Статус поста" hidden>
-                  <button type="button" class="status-filter-option is-selected" role="option" aria-selected="true" data-value="all">Все статусы</button>
-                  <button type="button" class="status-filter-option" role="option" aria-selected="false" data-value="published">Опубликованные</button>
-                  <button type="button" class="status-filter-option" role="option" aria-selected="false" data-value="draft">Черновики</button>
-                  <button type="button" class="status-filter-option" role="option" aria-selected="false" data-value="scheduled">Отложенные</button>
+          <div class="dashboard-bento-bottom">
+            <div class="admin-list dashboard-posts-panel">
+              <div class="panel-head">
+                <h2>Все посты</h2>
+                <button type="button" class="btn btn-outline dashboard-add-post" data-dashboard-page="new-post">Создать запись</button>
+              </div>
+              <div class="posts-list-toolbar">
+                <label class="dash-search" for="postSearch">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="search" id="postSearch" aria-label="Поиск по заголовку и анонсу" placeholder="Поиск по статьям…">
+                </label>
+                <div class="post-status-filter" id="postStatusDropdown">
+                  <select id="postStatusFilter" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                    <option value="all">Все статусы</option>
+                    <option value="published">Опубликованные</option>
+                    <option value="draft">Черновики</option>
+                    <option value="scheduled">Отложенные</option>
+                  </select>
+                  <button type="button" class="status-filter-trigger" id="postStatusTrigger" aria-label="Фильтр постов по статусу" aria-haspopup="listbox" aria-expanded="false" aria-controls="postStatusMenu">
+                    <span id="postStatusLabel">Все статусы</span>
+                    <svg class="status-filter-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="status-filter-menu" id="postStatusMenu" role="listbox" aria-label="Статус поста" hidden>
+                    <button type="button" class="status-filter-option is-selected" role="option" aria-selected="true" data-value="all">Все статусы</button>
+                    <button type="button" class="status-filter-option" role="option" aria-selected="false" data-value="published">Опубликованные</button>
+                    <button type="button" class="status-filter-option" role="option" aria-selected="false" data-value="draft">Черновики</button>
+                    <button type="button" class="status-filter-option" role="option" aria-selected="false" data-value="scheduled">Отложенные</button>
+                  </div>
                 </div>
               </div>
+              <div id="postsList" class="posts-table"></div>
             </div>
-            <div id="postsList" class="posts-table"></div>
+
+            <aside class="dashboard-side-rail">
+              <div class="admin-panel analytics-top-panel">
+                <div class="panel-head"><h2>Популярные посты</h2></div>
+                <div id="analyticsTopPosts" class="analytics-top-posts"></div>
+              </div>
+              <div class="admin-panel quick-nav-panel">
+                <div class="panel-head"><h2>Быстрые разделы</h2></div>
+                <div class="dashboard-quick-links">
+                  <button type="button" class="dashboard-quick-link" data-dashboard-page="authors"><span><i class="quick-link-dot" aria-hidden="true"></i>Авторы</span><span class="quick-link-arrow" aria-hidden="true">›</span></button>
+                  <button type="button" class="dashboard-quick-link" data-dashboard-page="portfolio"><span><i class="quick-link-dot" aria-hidden="true"></i>Портфолио</span><span class="quick-link-arrow" aria-hidden="true">›</span></button>
+                  <button type="button" class="dashboard-quick-link" data-dashboard-page="site-settings"><span><i class="quick-link-dot" aria-hidden="true"></i>Настройки сайта</span><span class="quick-link-arrow" aria-hidden="true">›</span></button>
+                </div>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -122,74 +145,83 @@
           <div class="admin-panel">
             <form id="postForm" class="post-form">
               <input type="hidden" name="id" value="">
-              <label>Заголовок
-                <input type="text" name="title" required maxlength="180" placeholder="Например: Как формируется концепция общественного пространства">
-              </label>
-
-              <label>
-                Адрес страницы (ЧПУ)
-                <div class="slug-field">
-                  <span class="slug-prefix" id="slugPrefix">/blog/</span>
-                  <input type="text" name="slug" id="slugInput" maxlength="200" placeholder="kontseptsiya-obshchestvennogo-prostranstva">
-                </div>
-                <span class="blocks-hint">Формируется автоматически из заголовка. Можно изменить вручную — сохранятся только латиница, цифры и дефис.</span>
-              </label>
-
-              <label>Анонс (кратко для карточки блога)
-                <textarea name="excerpt" rows="2" required maxlength="240" placeholder="Кратко о теме статьи и её пользе для читателя"></textarea>
-              </label>
-              <label>Теги (через запятую)
-                <input type="text" name="tags" list="tagSuggestions" maxlength="200" placeholder="Архитектура, Городская среда, Планирование">
-                <datalist id="tagSuggestions"></datalist>
-              </label>
-
-              <h2 class="settings-subhead">Автор статьи</h2>
-              <div class="author-field">
-                <label>Автор статьи
-                  <select name="authorId" id="authorSelect"></select>
-                </label>
-                <a href="#" id="authorProfileLink" class="author-profile-link" target="_blank" rel="noopener" hidden>Мини-профиль автора ↗</a>
-                <span class="blocks-hint">Выберите автора. Описание и фото профиля редактируются в разделе «Авторы».</span>
-              </div>
-
-              <h2 class="settings-subhead">SEO страницы</h2>
-              <label>Title (заголовок в поисковой выдаче и вкладке браузера)
-                <input type="text" name="seoTitle" maxlength="70" placeholder="Если не заполнено — используется заголовок статьи">
-              </label>
-              <label>Description (описание для поисковиков и соцсетей)
-                <textarea name="seoDescription" rows="2" maxlength="200" placeholder="Если не заполнено — используется анонс статьи"></textarea>
-              </label>
-              <label>H1 (заголовок на самой странице)
-                <input type="text" name="h1" maxlength="150" placeholder="Если не заполнено — используется заголовок статьи">
-              </label>
-
-              <div class="preview-field">
-                <div class="blocks-field-head">
-                  <span>Превью карточки</span>
-                  <span class="blocks-hint">Необязательно. Если не выбрать фото здесь, будет использовано первое фото из статьи — либо нажмите «Добавить как превью» на любом фото ниже, и оно скопируется сюда.</span>
-                </div>
-                <div id="previewBox" class="preview-box"></div>
-              </div>
-
-              <div class="blocks-field">
-                <div class="blocks-field-head">
-                  <span>Текст статьи</span>
-                  <span class="blocks-hint">Стройте статью из абзацев и фото в любом порядке.</span>
-                </div>
-                <div id="blocksEditor" class="blocks-editor"></div>
-              </div>
-
               <div id="formError" class="error-msg" hidden></div>
-              <div class="form-actions">
-                <span id="postAutosaveStatus" class="post-autosave-status" role="status" aria-live="polite" hidden></span>
-                <div class="blocks-add-row">
-                  <button type="button" id="addParagraphBtn" class="btn btn-ghost">+ Абзац текста</button>
-                  <button type="button" id="addImageBtn" class="btn btn-ghost">+ Фото</button>
+              <div class="post-editor-layout">
+                <div class="post-editor-main">
+                  <label>Заголовок
+                    <input type="text" name="title" required maxlength="180" placeholder="Например: Как формируется концепция общественного пространства">
+                  </label>
+                  <label>
+                    Адрес страницы (ЧПУ)
+                    <div class="slug-field">
+                      <span class="slug-prefix" id="slugPrefix">/blog/</span>
+                      <input type="text" name="slug" id="slugInput" maxlength="200" placeholder="kontseptsiya-obshchestvennogo-prostranstva">
+                    </div>
+                    <span class="blocks-hint">Формируется автоматически из заголовка. Можно изменить вручную — сохранятся только латиница, цифры и дефис.</span>
+                  </label>
+                  <label>Анонс (кратко для карточки блога)
+                    <textarea name="excerpt" rows="2" required maxlength="240" placeholder="Кратко о теме статьи и её пользе для читателя"></textarea>
+                  </label>
+                  <div class="blocks-field">
+                    <div class="blocks-field-head">
+                      <span>Текст статьи</span>
+                      <span class="blocks-hint">Стройте статью из абзацев и фото в любом порядке.</span>
+                    </div>
+                    <div id="blocksEditor" class="blocks-editor"></div>
+                  </div>
+                  <div class="editor-add-blocks">
+                    <button type="button" id="addParagraphBtn" class="btn btn-ghost">+ Абзац текста</button>
+                    <button type="button" id="addImageBtn" class="btn btn-ghost">+ Фото</button>
+                  </div>
                 </div>
-                <button type="button" id="previewPostBtn" class="btn btn-ghost">Превью поста</button>
-                <button type="submit" name="statusAction" value="draft" class="btn btn-ghost">Черновик</button>
-                <button type="button" id="openScheduleModalBtn" class="btn btn-ghost">Отложенная публикация</button>
-                <button type="submit" name="statusAction" value="published" class="btn btn-primary">Опубликовать</button>
+
+                <aside class="post-editor-inspector">
+                  <section class="editor-inspector-card">
+                    <h2 class="editor-section-heading">Публикация</h2>
+                    <div class="editor-publication-actions">
+                      <button type="submit" name="statusAction" value="published" class="btn btn-primary">Опубликовать</button>
+                      <button type="submit" name="statusAction" value="draft" class="btn btn-ghost">Сохранить черновик</button>
+                      <button type="button" id="openScheduleModalBtn" class="btn btn-ghost">Отложенная публикация</button>
+                      <button type="button" id="previewPostBtn" class="btn btn-ghost">Превью поста</button>
+                    </div>
+                    <span id="postAutosaveStatus" class="post-autosave-status" role="status" aria-live="polite" hidden></span>
+                  </section>
+
+                  <section class="editor-inspector-card">
+                    <h2 class="editor-section-heading">Параметры и обложка</h2>
+                    <label>Теги (через запятую)
+                      <input type="text" name="tags" list="tagSuggestions" maxlength="200" placeholder="Архитектура, Городская среда, Планирование">
+                      <datalist id="tagSuggestions"></datalist>
+                    </label>
+                    <div class="author-field">
+                      <label>Автор статьи
+                        <select name="authorId" id="authorSelect"></select>
+                      </label>
+                      <a href="#" id="authorProfileLink" class="author-profile-link" target="_blank" rel="noopener" hidden>Мини-профиль автора ↗</a>
+                      <span class="blocks-hint">Описание и фото профиля редактируются в разделе «Авторы».</span>
+                    </div>
+                    <div class="preview-field">
+                      <div class="blocks-field-head">
+                        <span>Превью карточки</span>
+                        <span class="blocks-hint">Если фото не выбрано, используется первое изображение статьи.</span>
+                      </div>
+                      <div id="previewBox" class="preview-box"></div>
+                    </div>
+                  </section>
+
+                  <section class="editor-inspector-card">
+                    <h2 class="editor-section-heading">SEO страницы</h2>
+                    <label>Title
+                      <input type="text" name="seoTitle" maxlength="70" placeholder="Если не заполнено — используется заголовок статьи">
+                    </label>
+                    <label>Description
+                      <textarea name="seoDescription" rows="2" maxlength="200" placeholder="Если не заполнено — используется анонс статьи"></textarea>
+                    </label>
+                    <label>H1
+                      <input type="text" name="h1" maxlength="150" placeholder="Если не заполнено — используется заголовок статьи">
+                    </label>
+                  </section>
+                </aside>
               </div>
             </form>
           </div>
