@@ -132,7 +132,7 @@ function enhanceAdminSelect(select) {
   const chevron = document.createElement('span');
   chevron.className = 'admin-select-chevron';
   chevron.setAttribute('aria-hidden', 'true');
-  chevron.textContent = '⌄';
+  chevron.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
   trigger.append(label, chevron);
 
   const menu = document.createElement('div');

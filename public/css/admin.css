@@ -727,13 +727,18 @@
 }
 .admin-select-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-select-chevron {
+  width: 14px;
+  height: 14px;
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--text-muted);
-  font-size: 18px;
-  line-height: 1;
-  transform: translateY(-2px);
+  line-height: 0;
   transition: transform 0.16s ease;
 }
+.admin-select-chevron svg,
+.status-filter-chevron { display: block; width: 14px; height: 14px; }
 .admin-select.is-open .admin-select-chevron { transform: rotate(180deg); }
 .admin-select-menu {
   position: absolute;
