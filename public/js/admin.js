@@ -381,30 +381,17 @@ function renderPreviewBox() {
 
   activePreviewCardUrl = url;
   const controlImageUrl = previewState.mode === 'own' || previewState.mode === 'block' ? url : null;
-  if (!controlImageUrl) {
-    previewBox.innerHTML = `
-      <div class="preview-box-empty">
-        <span>Обложка не выбрана</span>
-        <label class="file-label">
-          Выбрать фото
-          <input type="file" accept="image/*" id="previewOwnFile">
-        </label>
-      </div>`;
-  } else {
-    const sourceTag = previewState.mode === 'block' ? 'Скопировано из фото в статье' : 'Загружено отдельно';
-    previewBox.innerHTML = `
-      <div class="preview-box-filled">
-        <div class="preview-thumb"><img src="${controlImageUrl}" alt=""></div>
-        <div class="preview-actions">
-          <span class="preview-source-tag">${sourceTag}</span>
-          <label class="file-label">
-            Заменить фото
-            <input type="file" accept="image/*" id="previewOwnFile">
-          </label>
-          <button type="button" id="clearPreviewBtn" class="icon-btn" title="Убрать превью">Убрать превью</button>
-        </div>
-      </div>`;
-  }
+  const coverStatus = !controlImageUrl
+    ? 'Обложка не выбрана'
+    : previewState.mode === 'block' ? 'Фото из статьи выбрано' : 'Обложка загружена';
+  previewBox.innerHTML = `
+    <div class="preview-box-empty">
+      <span>${coverStatus}</span>
+      <label class="file-label">
+        ${controlImageUrl ? 'Заменить фото' : 'Выбрать фото'}
+        <input type="file" accept="image/*" id="previewOwnFile">
+      </label>
+    </div>`;
 
   renderPostCardPreview(url);
 
@@ -414,14 +401,6 @@ function renderPreviewBox() {
       const file = fileInput.files[0];
       if (!file) return;
       previewState = { mode: 'own', file, existingSrc: null, blockId: null, objectUrl: URL.createObjectURL(file) };
-      renderPreviewBox();
-      renderBlocks();
-    });
-  }
-  const clearBtn = document.getElementById('clearPreviewBtn');
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      previewState = { mode: 'auto', file: null, existingSrc: null, blockId: null };
       renderPreviewBox();
       renderBlocks();
     });
