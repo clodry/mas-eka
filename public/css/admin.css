@@ -1886,6 +1886,8 @@
   }
   .admin-screen #page-authors > .dash-page-title,
   .admin-screen #page-portfolio > .dash-page-title { grid-column: 1 / -1; margin-bottom: 0; }
+  .admin-screen #page-authors > .entity-page-heading,
+  .admin-screen #page-portfolio > .entity-page-heading { grid-column: 1 / -1; }
   .admin-screen #page-authors > .admin-panel,
   .admin-screen #page-portfolio > .admin-panel,
   .admin-screen #page-authors > .admin-list,
@@ -2012,6 +2014,15 @@
 .admin-screen #page-portfolio #projectFormError,
 .admin-screen #page-portfolio #projectForm > .form-actions { grid-column: 1 / -1; }
 .admin-screen #page-site-settings > .admin-panel { padding: 20px; }
+.admin-screen #page-site-settings .settings-page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 20px; }
+.admin-screen #page-site-settings .settings-page-heading .dash-page-title { margin: 0; }
+.admin-screen #page-site-settings .settings-page-heading .btn { flex: 0 0 auto; min-height: 38px; }
+.admin-screen #page-authors .entity-page-heading,
+.admin-screen #page-portfolio .entity-page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; }
+.admin-screen #page-authors .entity-page-heading .dash-page-title,
+.admin-screen #page-portfolio .entity-page-heading .dash-page-title { margin: 0; }
+.admin-screen #page-authors .entity-page-heading .btn,
+.admin-screen #page-portfolio .entity-page-heading .btn { flex: 0 0 auto; min-height: 38px; }
 .admin-screen #page-site-settings .settings-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .admin-screen #page-site-settings .settings-card { min-width: 0; padding: 17px; border: 1px solid #eceef1; border-radius: 9px; background: #fff; }
 .admin-screen #page-site-settings .settings-card-feature { grid-column: 1 / -1; }
@@ -2059,9 +2070,19 @@
   .admin-screen .post-editor-inspector { gap: 10px; }
   .admin-screen .dash-header-post-btn { width: 100%; min-height: 40px; }
   .admin-screen #page-site-settings > .admin-panel { padding: 16px; }
+  .admin-screen #page-site-settings .settings-page-heading { align-items: flex-start; }
   .admin-screen #page-site-settings .settings-layout { grid-template-columns: minmax(0, 1fr); }
   .admin-screen #page-site-settings .settings-card-feature,
   .admin-screen #page-site-settings .settings-card-wide { grid-column: auto; }
   .admin-screen #page-site-settings .settings-card .form-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .admin-screen #page-site-settings .settings-page-heading { flex-direction: column; }
+  .admin-screen #page-site-settings .settings-page-heading .btn { width: 100%; }
+  .admin-screen #page-authors .entity-page-heading,
+  .admin-screen #page-portfolio .entity-page-heading { align-items: stretch; flex-direction: column; }
+  .admin-screen #page-authors .entity-page-heading .btn,
+  .admin-screen #page-portfolio .entity-page-heading .btn { width: 100%; }
   .admin-screen .dash-page:not(#page-posts) > .dash-page-title { font-size: 24px; }
+  .admin-screen #page-authors .entity-page-heading .dash-page-title,
+  .admin-screen #page-portfolio .entity-page-heading .dash-page-title,
+  .admin-screen #page-site-settings .settings-page-heading .dash-page-title { font-size: 24px; }
 }

@@ -228,7 +228,10 @@
         </section>
 
         <section id="page-authors" class="dash-page" hidden>
-          <h1 class="dash-page-title">Авторы</h1>
+          <div class="entity-page-heading">
+            <h1 class="dash-page-title">Авторы</h1>
+            <button type="submit" form="authorForm" class="btn btn-primary">Сохранить автора</button>
+          </div>
 
           <div class="admin-panel">
             <div class="panel-head">
@@ -264,9 +267,6 @@
                 <div id="authorPhotoBox" class="preview-box"></div>
               </div>
               <div id="authorFormError" class="error-msg" hidden></div>
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Сохранить автора</button>
-              </div>
             </form>
           </div>
 
@@ -277,7 +277,10 @@
         </section>
 
         <section id="page-portfolio" class="dash-page" hidden>
-          <h1 class="dash-page-title">Портфолио</h1>
+          <div class="entity-page-heading">
+            <h1 class="dash-page-title">Портфолио</h1>
+            <button type="submit" form="projectForm" class="btn btn-primary">Сохранить проект</button>
+          </div>
 
           <div class="admin-panel">
             <div class="panel-head">
@@ -364,9 +367,6 @@
               </div>
 
               <div id="projectFormError" class="error-msg" hidden></div>
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Сохранить проект</button>
-              </div>
             </form>
           </div>
 
@@ -377,7 +377,10 @@
         </section>
 
         <section id="page-site-settings" class="dash-page" hidden>
-          <h1 class="dash-page-title">Настройки сайта</h1>
+          <div class="settings-page-heading">
+            <h1 class="dash-page-title">Настройки сайта</h1>
+            <button type="submit" form="siteContentForm" class="btn btn-primary">Сохранить настройки</button>
+          </div>
 
           <div class="admin-panel">
             <form id="siteContentForm" class="post-form">
@@ -419,13 +422,6 @@
               <label>Абзац 2
                 <textarea name="aboutP2" rows="3" maxlength="400"></textarea>
               </label>
-                </section>
-                <section class="settings-card">
-              <div class="settings-subhead-row">
-                <h2 class="settings-subhead">Статистика (плитки с цифрами)</h2>
-                <button type="button" id="addStatBtn" class="btn-mini">+ Добавить</button>
-              </div>
-              <div id="statsEditor" class="repeat-editor"></div>
                 </section>
                 <section class="settings-card">
               <h2 class="settings-subhead">Контакты (футер)</h2>
@@ -505,9 +501,6 @@
               </div>
               <div id="siteContentError" class="error-msg" hidden></div>
               <div id="siteContentSuccess" class="success-msg" hidden>Настройки сохранены</div>
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Сохранить настройки</button>
-              </div>
             </form>
           </div>
         </section>

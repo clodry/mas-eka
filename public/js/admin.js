@@ -98,8 +98,6 @@ const projectTagSuggestions = document.getElementById('projectTagSuggestions');
 const siteContentForm = document.getElementById('siteContentForm');
 const siteContentError = document.getElementById('siteContentError');
 const siteContentSuccess = document.getElementById('siteContentSuccess');
-const statsEditor = document.getElementById('statsEditor');
-const addStatBtn = document.getElementById('addStatBtn');
 
 function escapeHtml(str) {
   const div = document.createElement('div');
@@ -2134,38 +2132,6 @@ renderProjectGalleryBox();
 
 // ===== Настройки сайта (герой / о нас / контакты) =====
 let siteContentState = null;
-let statsState = [];
-
-function renderStatsEditor() {
-  if (!statsState.length) {
-    statsEditor.innerHTML = '<p class="blocks-empty">Пока нет ни одной плитки статистики.</p>';
-    return;
-  }
-  statsEditor.innerHTML = statsState
-    .map(
-      (s, i) => `
-    <div class="repeat-row" data-i="${i}">
-      <input type="text" inputmode="decimal" class="stat-value-input" data-i="${i}" placeholder="Число, напр. 12" value="${escapeHtml(s.value)}">
-      <input type="text" class="stat-suffix-input" data-i="${i}" placeholder="Суффикс, напр. %" value="${escapeHtml(s.suffix || '')}">
-      <input type="text" class="stat-label-input" data-i="${i}" placeholder="Подпись, напр. реализованных проектов" value="${escapeHtml(s.label || '')}">
-      <button type="button" class="icon-btn remove-stat" data-i="${i}" title="Удалить">✕</button>
-    </div>`
-    )
-    .join('');
-
-  statsEditor.querySelectorAll('.stat-value-input').forEach((el) => el.addEventListener('input', () => { statsState[Number(el.dataset.i)].value = el.value; }));
-  statsEditor.querySelectorAll('.stat-suffix-input').forEach((el) => el.addEventListener('input', () => { statsState[Number(el.dataset.i)].suffix = el.value; }));
-  statsEditor.querySelectorAll('.stat-label-input').forEach((el) => el.addEventListener('input', () => { statsState[Number(el.dataset.i)].label = el.value; }));
-  statsEditor.querySelectorAll('.remove-stat').forEach((el) => el.addEventListener('click', () => {
-    statsState.splice(Number(el.dataset.i), 1);
-    renderStatsEditor();
-  }));
-}
-
-addStatBtn.addEventListener('click', () => {
-  statsState.push({ value: 0, suffix: '', label: '' });
-  renderStatsEditor();
-});
 
 async function loadSiteContent() {
   try {
@@ -2204,8 +2170,6 @@ async function loadSiteContent() {
       if (siteContentForm.elements[name]) siteContentForm.elements[name].value = value || '';
     });
 
-    statsState = (content.about.stats || []).map((s) => ({ ...s }));
-    renderStatsEditor();
   } catch (err) {
     siteContentError.textContent = 'Не удалось загрузить настройки сайта';
     siteContentError.hidden = false;
@@ -2226,7 +2190,6 @@ siteContentForm.addEventListener('submit', async (e) => {
     'seoPortfolioTitle', 'seoPortfolioDescription', 'seoPortfolioH1', 'seoRobotsTxt',
     'analyticsYandexVerification', 'analyticsGoogleVerification'
   ].forEach((name) => fd.append(name, siteContentForm.elements[name].value));
-  fd.append('stats', JSON.stringify(statsState));
 
   try {
     const res = await fetch('/api/site-content', { method: 'PUT', body: fd });
@@ -2237,8 +2200,6 @@ siteContentForm.addEventListener('submit', async (e) => {
       return;
     }
     siteContentState = data;
-    statsState = (data.about.stats || []).map((s) => ({ ...s }));
-    renderStatsEditor();
     siteContentSuccess.hidden = false;
     setTimeout(() => { siteContentSuccess.hidden = true; }, 3000);
   } catch (err) {
