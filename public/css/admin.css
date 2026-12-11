@@ -2016,6 +2016,7 @@
 .admin-screen #page-portfolio .entity-page-heading .dash-page-title { margin: 0; }
 .admin-screen #page-authors .entity-page-heading .btn,
 .admin-screen #page-portfolio .entity-page-heading .btn { flex: 0 0 auto; min-height: 38px; }
+.admin-screen #page-portfolio .entity-page-heading .btn { margin-left: auto; }
 .admin-screen #page-site-settings .settings-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .admin-screen #page-site-settings .settings-card { min-width: 0; padding: 17px; border: 1px solid #eceef1; border-radius: 9px; background: #fff; }
 .admin-screen #page-site-settings .settings-card-feature { grid-column: 1 / -1; }
@@ -2115,13 +2116,13 @@
 .admin-screen #page-new-post #previewBox .preview-box-empty > span { flex: 1 1 auto; }
 .admin-screen #page-new-post #previewBox .file-label { min-height: 32px; padding: 7px 11px; border: 1px solid #d5d9de; border-radius: 6px; background: #fff; color: #242a31; font-size: 11px; }
 .admin-screen #page-new-post .post-card-preview { margin-top: 12px; overflow: hidden; border-radius: 5px; background: #e7eaf0; }
-.admin-screen #page-new-post .post-card-preview-image { position: relative; display: flex; align-items: flex-end; min-height: 120px; aspect-ratio: 2.15 / 1; padding: 10px; overflow: hidden; background-color: #69798d; color: #fff; }
+.admin-screen #page-new-post .post-card-preview-image { position: relative; display: flex; align-items: stretch; min-height: 120px; aspect-ratio: 2.15 / 1; padding: 10px; overflow: hidden; background-color: #69798d; color: #fff; }
 .admin-screen #page-new-post .post-card-preview-image.is-empty { background: linear-gradient(135deg, #71839b, #34465f); }
 .admin-screen #page-new-post .post-card-preview-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .admin-screen #page-new-post .post-card-preview-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 17, 26, .04) 20%, rgba(10, 17, 26, .72) 100%); }
-.admin-screen #page-new-post .post-card-preview-content { position: relative; z-index: 1; width: 100%; }
+.admin-screen #page-new-post .post-card-preview-content { position: relative; z-index: 1; display: flex; width: 100%; height: 100%; flex-direction: column; }
 .admin-screen #page-new-post .post-card-preview-content strong { display: -webkit-box; overflow: hidden; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.15; text-shadow: 0 1px 3px rgba(0,0,0,.35); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-.admin-screen #page-new-post .post-card-preview-content > div { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; color: rgba(255,255,255,.95); font-size: 9px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.admin-screen #page-new-post .post-card-preview-content > div { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; color: rgba(255,255,255,.95); font-size: 9px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 
 /* Редактор абзацев по предоставленному макету */
 .admin-screen #page-new-post .block-card[data-type="paragraph"] { padding: 14px 16px 16px; border-radius: 6px; }
@@ -2195,6 +2196,8 @@
   .admin-screen .entity-page-heading { align-items: stretch; }
   .admin-screen .settings-page-heading .btn,
   .admin-screen .entity-page-heading .btn { width: 100%; min-height: 42px; }
+  .admin-screen #page-portfolio .entity-page-heading { align-items: flex-start; }
+  .admin-screen #page-portfolio .entity-page-heading .btn { align-self: flex-end; width: auto; }
   .admin-screen .post-row { grid-template-columns: 42px minmax(0, 1fr); gap: 8px 10px; padding: 11px; }
   .admin-screen .post-row .thumb-mini { width: 42px; height: 42px; }
   .admin-screen .post-row .info { min-width: 0; }
