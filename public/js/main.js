@@ -129,9 +129,11 @@ async function loadTeaserPosts() {
       return;
     }
     teaserGrid.innerHTML = posts
-      .map(
-        (post, i) => `
+      .map((post, i) => {
+        const image = post.previewImage || post.blocks?.find((block) => block.type === 'image' && block.src)?.src;
+        return `
       <a class="home-insight-card reveal" href="/blog/${encodeURIComponent(post.slug)}" style="--delay:${i * 0.12}s">
+        ${image ? `<div class="home-insight-image"><img src="${escapeHtml(image)}" alt="" loading="lazy"></div>` : ''}
         <div class="home-insight-meta">
           <span>${formatDate(post.created_at)}</span>
           <span class="home-insight-arrow" aria-hidden="true">↗</span>
@@ -140,8 +142,8 @@ async function loadTeaserPosts() {
           <h3>${escapeHtml(post.title)}</h3>
           <p>${escapeHtml(post.excerpt)}</p>
         </div>
-      </a>`
-      )
+      </a>`;
+      })
       .join('');
 
     teaserGrid.querySelectorAll('.reveal').forEach((el) => {

@@ -2239,6 +2239,26 @@
   .admin-screen .stat-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Удобная работа с редактором на узком экране */
+@media (max-width: 600px) {
+  .admin-screen #page-new-post .rte-toolbar { display: flex; flex-wrap: wrap; align-items: center; }
+  .admin-screen #page-new-post .rte-tool-group { flex-wrap: wrap; }
+  .admin-screen #page-new-post .rte-toolbar .admin-select.is-compact { flex: 0 1 142px; }
+  .admin-screen #page-new-post .rte-toolbar .admin-select.is-compact,
+  .admin-screen #page-new-post .rte-toolbar .admin-select.is-compact .admin-select-trigger { max-width: 100%; }
+  .admin-screen #page-new-post .editor-add-blocks { display: flex; flex-wrap: wrap; }
+  .admin-screen #page-new-post .editor-add-blocks .btn { min-height: 40px; }
+  .admin-screen #page-new-post .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .admin-screen #page-new-post .form-actions .btn { min-height: 42px; }
+}
+@media (max-width: 380px) {
+  .admin-screen #page-new-post .block-card[data-type="paragraph"] { padding: 12px; }
+  .admin-screen #page-new-post .rte-toolbar { gap: 2px; padding-right: 2px; padding-left: 2px; }
+  .admin-screen #page-new-post .rte-toolbar .admin-select.is-compact { flex-basis: 118px; min-width: 0; }
+  .admin-screen #page-new-post .rte-toolbar .admin-select.is-compact .admin-select-trigger { width: 100%; min-width: 0; }
+  .admin-screen #page-new-post .form-actions .btn { flex: 1 1 100%; }
+}
+
 /* Надёжная блокировка фона при открытом мобильном меню */
 @media (max-width: 900px) {
   html.admin-menu-open { overflow: hidden; overscroll-behavior: none; }
