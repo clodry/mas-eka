@@ -1982,6 +1982,9 @@
 .admin-screen .editor-publication-actions .btn-ghost { border: 1px solid #dfe2e4; background: #fff; }
 .admin-screen .editor-publication-actions .btn-ghost:hover { border-color: #c9d8ed; background: #f8fbff; }
 .admin-screen .editor-inspector-card .post-autosave-status { display: block; margin-top: 10px; text-align: left; }
+.admin-screen #page-new-post .editor-publication-panel { margin-top: 16px; }
+.admin-screen #page-new-post .editor-publication-panel .editor-publication-actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+.admin-screen #page-new-post .editor-publication-panel .editor-publication-actions .btn { width: auto; }
 .admin-screen .editor-add-blocks { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
 .admin-screen .editor-add-blocks .btn { min-height: 36px; padding: 8px 11px; font-size: 12px; }
 .admin-screen .post-editor-main > label { margin-bottom: 14px; }
@@ -2250,6 +2253,8 @@
   .admin-screen #page-new-post .editor-add-blocks .btn { min-height: 40px; }
   .admin-screen #page-new-post .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   .admin-screen #page-new-post .form-actions .btn { min-height: 42px; }
+  .admin-screen #page-new-post .editor-publication-panel .editor-publication-actions { align-items: stretch; flex-direction: column; }
+  .admin-screen #page-new-post .editor-publication-panel .editor-publication-actions .btn { width: 100%; min-height: 42px; }
 }
 @media (max-width: 380px) {
   .admin-screen #page-new-post .block-card[data-type="paragraph"] { padding: 12px; }
@@ -2268,4 +2273,11 @@
   .admin-screen .dash-sidebar-close svg { width: 20px; height: 20px; }
   .admin-screen .dash-nav { overscroll-behavior: contain; touch-action: pan-y; }
   .admin-screen .dash-sidebar-backdrop { touch-action: none; }
+}
+
+/* Текстовые поля не растягиваются мышью: длинный текст прокручивается внутри. */
+.admin-screen textarea,
+.admin-screen .block-paragraph-text {
+  resize: none;
+  overflow-y: auto;
 }

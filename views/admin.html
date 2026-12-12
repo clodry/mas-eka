@@ -180,17 +180,6 @@
 
                 <aside class="post-editor-inspector">
                   <section class="editor-inspector-card">
-                    <h2 class="editor-section-heading">Публикация</h2>
-                    <div class="editor-publication-actions">
-                      <button type="submit" name="statusAction" value="published" class="btn btn-primary">Опубликовать</button>
-                      <button type="submit" name="statusAction" value="draft" class="btn btn-ghost">Сохранить черновик</button>
-                      <button type="button" id="openScheduleModalBtn" class="btn btn-ghost">Отложенная публикация</button>
-                      <button type="button" id="previewPostBtn" class="btn btn-ghost">Превью поста</button>
-                    </div>
-                    <span id="postAutosaveStatus" class="post-autosave-status" role="status" aria-live="polite" hidden></span>
-                  </section>
-
-                  <section class="editor-inspector-card">
                     <h2 class="editor-section-heading">Параметры и обложка</h2>
                     <label>Теги (через запятую)
                       <input type="text" name="tags" list="tagSuggestions" maxlength="200" placeholder="Архитектура, Городская среда, Планирование">
@@ -227,6 +216,17 @@
                   </section>
                 </aside>
               </div>
+
+              <section class="editor-inspector-card editor-publication-panel">
+                <h2 class="editor-section-heading">Публикация</h2>
+                <div class="editor-publication-actions">
+                  <button type="submit" name="statusAction" value="published" class="btn btn-primary">Опубликовать</button>
+                  <button type="submit" name="statusAction" value="draft" class="btn btn-ghost">Сохранить черновик</button>
+                  <button type="button" id="openScheduleModalBtn" class="btn btn-ghost">Отложенная публикация</button>
+                  <button type="button" id="previewPostBtn" class="btn btn-ghost">Превью поста</button>
+                </div>
+                <span id="postAutosaveStatus" class="post-autosave-status" role="status" aria-live="polite" hidden></span>
+              </section>
             </form>
           </div>
         </section>
