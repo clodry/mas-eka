@@ -108,6 +108,27 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
+let adminToastTimer = null;
+let adminToast;
+function showAdminToast(message) {
+  if (!adminToast) {
+    adminToast = document.createElement('div');
+    adminToast.className = 'admin-toast';
+    adminToast.setAttribute('role', 'alert');
+    adminToast.setAttribute('aria-live', 'assertive');
+    adminToast.innerHTML = '<span class="admin-toast-message"></span><button type="button" class="admin-toast-close" aria-label="Закрыть уведомление">×</button>';
+    document.body.appendChild(adminToast);
+    adminToast.querySelector('.admin-toast-close').addEventListener('click', () => {
+      adminToast.hidden = true;
+      clearTimeout(adminToastTimer);
+    });
+  }
+  adminToast.querySelector('.admin-toast-message').textContent = message;
+  adminToast.hidden = false;
+  clearTimeout(adminToastTimer);
+  adminToastTimer = setTimeout(() => { adminToast.hidden = true; }, 7000);
+}
+
 
 // Replaces the browser's native select popup with a menu matching the admin UI.
 // The original select stays in the form as the source of truth for values.
@@ -1590,6 +1611,7 @@ async function savePost(status, { autosave = false, version = draftChangeVersion
     const missingSeo = seoFields.find(([name]) => !String(postForm.elements[name].value || '').trim());
     if (missingSeo) {
       const message = `Заполните поле «${missingSeo[1]}» в разделе «SEO страницы», чтобы опубликовать пост.`;
+      showAdminToast(message);
       if (status === 'scheduled') {
         scheduleModalError.textContent = message;
         scheduleModalError.hidden = false;

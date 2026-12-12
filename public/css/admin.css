@@ -111,6 +111,43 @@
   border-radius: 10px;
 }
 
+.admin-toast[hidden] { display: none; }
+.admin-toast {
+  position: fixed;
+  z-index: 5000;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  display: flex;
+  width: min(440px, calc(100vw - 36px));
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 16px 16px 18px;
+  border: 1px solid #e8b4ad;
+  border-left: 4px solid #d94433;
+  border-radius: 10px;
+  background: #fff;
+  color: #333840;
+  box-shadow: 0 12px 36px rgba(20, 28, 40, .16);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.admin-toast-message { flex: 1 1 auto; }
+.admin-toast-close {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #69717d;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.admin-toast-close:hover { background: #f2f4f6; color: #20242a; }
+
 .success-msg {
   background: rgba(51, 209, 96, 0.08);
   border: 1px solid var(--accent);
