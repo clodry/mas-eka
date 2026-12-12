@@ -773,13 +773,15 @@ router.get('/author/:slug', asyncHandler(async (req, res) => {
           (p) => `
     <article class="post-card">
       <a href="/blog/${escapeHtml(p.slug)}" class="post-link">
-        <div class="thumb">${p.previewImage ? `<img src="${escapeHtml(p.previewImage)}" alt="" style="width:100%;height:100%;object-fit:cover">` : ''}</div>
-        <div class="body">
-          <span class="date">${formatDateRu(p.publishedAt)}</span>
-          <h3>${escapeHtml(p.title)}</h3>
-          <p>${escapeHtml(p.excerpt)}</p>
-          <span class="read-more">Читать далее →</span>
+        <div class="post-cover">
+          <div class="post-cover-media">${p.previewImage ? `<img src="${escapeHtml(p.previewImage)}" alt="" loading="lazy">` : ''}</div>
+          <div class="post-cover-shade"></div>
+          <div class="post-cover-content post-cover-title-wrap">
+            <h3>${escapeHtml(p.title)}</h3>
+            <div class="post-cover-meta"><span>${escapeHtml(author.name)}${author.role ? ` — ${escapeHtml(author.role)}` : ''}</span><span>${p.readingMinutes} мин</span></div>
+          </div>
         </div>
+        ${p.excerpt ? `<p class="post-card-excerpt">${escapeHtml(p.excerpt)}</p>` : ''}
       </a>
     </article>`
         )
@@ -887,6 +889,7 @@ ${analyticsHeadHtml}
 </footer>
 
 <script src="/js/main.js"></script>
+<script>window.fitCardTitles?.(document);</script>
 </body>
 </html>`);
 }));

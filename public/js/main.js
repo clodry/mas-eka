@@ -146,9 +146,12 @@ async function loadTeaserPosts() {
             <div class="post-cover-meta"><span>${escapeHtml(author)}</span><span>${post.readingMinutes || 1} мин</span></div>
           </div>
         </div>
+        ${post.excerpt ? `<p class="home-insight-excerpt">${escapeHtml(post.excerpt)}</p>` : ''}
       </a>`;
       })
       .join('');
+
+    scheduleCardTitleFit(teaserGrid);
 
     teaserGrid.querySelectorAll('.reveal').forEach((el) => {
       if (revealObserver) revealObserver.observe(el);
@@ -164,6 +167,37 @@ function escapeHtml(str) {
   div.textContent = str;
   return div.innerHTML;
 }
+
+function fitCardTitles(root = document) {
+  root.querySelectorAll('.post-cover-content h3, .post-cover-title').forEach((title) => {
+    title.style.fontSize = '';
+    title.style.maxHeight = '';
+    const baseSize = parseFloat(getComputedStyle(title).fontSize) || 20;
+    const content = title.parentElement;
+    const meta = content?.querySelector('.post-cover-meta');
+    if (!content || !meta || !content.clientHeight) return;
+    const styles = getComputedStyle(content);
+    const available = content.clientHeight
+      - parseFloat(styles.paddingTop || 0)
+      - parseFloat(styles.paddingBottom || 0)
+      - meta.offsetHeight
+      - parseFloat(styles.gap || 0);
+    if (available <= 0) return;
+    title.style.maxHeight = `${available}px`;
+    title.style.overflow = 'hidden';
+    for (let size = baseSize; title.scrollHeight > title.clientHeight + 1 && size > 8; size -= 0.5) {
+      title.style.fontSize = `${size - 0.5}px`;
+    }
+  });
+}
+
+function scheduleCardTitleFit(root = document) {
+  requestAnimationFrame(() => fitCardTitles(root));
+}
+
+window.fitCardTitles = fitCardTitles;
+window.addEventListener('resize', () => scheduleCardTitleFit());
+document.fonts?.ready?.then(() => scheduleCardTitleFit());
 
 // Открывает фотографии статей и проектов поверх страницы.
 const imageLightbox = document.createElement('div');

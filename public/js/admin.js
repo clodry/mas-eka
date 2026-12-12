@@ -451,7 +451,32 @@ function renderPostCardPreview(imageUrl) {
         <div><span>${escapeHtml(author)}</span><span>${minutes} мин</span></div>
       </div>
     </div>`;
+  requestAnimationFrame(fitPostCardPreviewTitle);
 }
+
+function fitPostCardPreviewTitle() {
+  const titleNode = postCardPreview?.querySelector('.post-card-preview-content strong');
+  if (!titleNode) return;
+  titleNode.style.fontSize = '';
+  titleNode.style.maxHeight = '';
+  const baseSize = parseFloat(getComputedStyle(titleNode).fontSize) || 15;
+  const content = titleNode.parentElement;
+  const meta = content.querySelector(':scope > div');
+  const styles = getComputedStyle(content);
+  const available = content.clientHeight
+    - parseFloat(styles.paddingTop || 0)
+    - parseFloat(styles.paddingBottom || 0)
+    - (meta?.offsetHeight || 0)
+    - parseFloat(styles.gap || 0);
+  if (available <= 0) return;
+  titleNode.style.maxHeight = `${available}px`;
+  titleNode.style.overflow = 'hidden';
+  for (let size = baseSize; titleNode.scrollHeight > titleNode.clientHeight + 1 && size > 6; size -= 0.5) {
+    titleNode.style.fontSize = `${size - 0.5}px`;
+  }
+}
+
+window.addEventListener('resize', () => requestAnimationFrame(fitPostCardPreviewTitle));
 
 function setPreviewFromBlock(blockId) {
   previewState = { mode: 'block', blockId, file: null, existingSrc: null };

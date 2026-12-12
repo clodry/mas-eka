@@ -133,10 +133,13 @@ function renderGrid(posts) {
             <div class="post-cover-meta"><span>${escapeHtml(author)}</span><span>${post.readingMinutes || 1} мин</span></div>
           </div>
         </div>
+        ${post.excerpt ? `<p class="post-card-excerpt">${escapeHtml(post.excerpt)}</p>` : ''}
       </a>
     </article>`;
     })
     .join('');
+
+  window.fitCardTitles?.(blogGrid);
 
   document.querySelectorAll('.post-link').forEach((link) => {
     link.addEventListener('click', (e) => {
