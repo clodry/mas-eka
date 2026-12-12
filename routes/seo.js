@@ -492,17 +492,18 @@ ${authorRow ? `<meta property="article:author" content="${escapeHtml(absoluteUrl
 <meta name="twitter:image" content="${escapeHtml(ogImage)}">
 <link rel="icon" href="/images/brand/favicon-96x96.png">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/home.css">
 ${verificationMetaHtml}
 ${analyticsHeadHtml}
 <style>${inlineStyles}</style>
 ${fontFacesCss ? `<style>${fontFacesCss}</style>` : ''}
 <script nonce="${res.locals.cspNonce}" type="application/ld+json">${jsonLdForHtml(jsonLd)}</script>
 </head>
-<body>
+<body class="home-page content-page">
 
 <header class="navbar">
-  <div class="wrap">
-    <a href="/" class="brand" aria-label="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА» — на главную">
+  <div class="wrap home-wrap">
+    <a href="/" class="brand home-brand" aria-label="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА» — на главную">
       <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»" width="89" height="34">
       <span class="brand-tagline">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</span>
     </a>
@@ -641,16 +642,17 @@ router.get('/portfolio/:slug', asyncHandler(async (req, res) => {
 <meta name="twitter:image" content="${escapeHtml(ogImage)}">
 <link rel="icon" href="/images/brand/favicon-96x96.png">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/home.css">
 ${verificationMetaHtml}
 ${analyticsHeadHtml}
 <style>${inlineStyles}</style>
 <script nonce="${res.locals.cspNonce}" type="application/ld+json">${jsonLdForHtml(jsonLd)}</script>
 </head>
-<body>
+<body class="home-page content-page">
 
 <header class="navbar">
-  <div class="wrap">
-    <a href="/" class="brand" aria-label="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА» — на главную">
+  <div class="wrap home-wrap">
+    <a href="/" class="brand home-brand" aria-label="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА» — на главную">
       <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»" width="89" height="34">
       <span class="brand-tagline">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</span>
     </a>
@@ -805,16 +807,17 @@ router.get('/author/:slug', asyncHandler(async (req, res) => {
 <meta property="og:locale" content="ru_RU">
 <link rel="icon" href="/images/brand/favicon-96x96.png">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/home.css">
 ${verificationMetaHtml}
 ${analyticsHeadHtml}
 <style>${inlineStyles}</style>
 <script nonce="${res.locals.cspNonce}" type="application/ld+json">${jsonLdForHtml(jsonLd)}</script>
 </head>
-<body>
+<body class="home-page content-page">
 
 <header class="navbar">
-  <div class="wrap">
-    <a href="/" class="brand" aria-label="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА» — на главную">
+  <div class="wrap home-wrap">
+    <a href="/" class="brand home-brand" aria-label="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА» — на главную">
       <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»" width="89" height="34">
       <span class="brand-tagline">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</span>
     </a>
