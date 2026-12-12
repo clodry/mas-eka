@@ -131,16 +131,18 @@ async function loadTeaserPosts() {
     teaserGrid.innerHTML = posts
       .map((post, i) => {
         const image = post.previewImage || post.blocks?.find((block) => block.type === 'image' && block.src)?.src;
+        const author = post.author
+          ? `${post.author.name}${post.author.role ? ` — ${post.author.role}` : ''}`
+          : 'Мастерская ЕКА';
         return `
       <a class="home-insight-card reveal" href="/blog/${encodeURIComponent(post.slug)}" style="--delay:${i * 0.12}s">
-        ${image ? `<div class="home-insight-image"><img src="${escapeHtml(image)}" alt="" loading="lazy"></div>` : ''}
-        <div class="home-insight-meta">
-          <span>${formatDate(post.publishedAt || post.created_at)} · ${post.readingMinutes || 1} мин</span>
-          <span class="home-insight-arrow" aria-hidden="true">↗</span>
-        </div>
-        <div>
-          <h3>${escapeHtml(post.title)}</h3>
-          <p>${escapeHtml(post.excerpt)}</p>
+        <div class="post-cover">
+          <div class="post-cover-media">${image ? `<img src="${escapeHtml(image)}" alt="" loading="lazy">` : placeholderThumb(i)}</div>
+          <div class="post-cover-shade"></div>
+          <div class="post-cover-content">
+            <h3>${escapeHtml(post.title)}</h3>
+            <div class="post-cover-meta"><span>${escapeHtml(author)}</span><span>${post.readingMinutes || 1} мин</span></div>
+          </div>
         </div>
       </a>`;
       })

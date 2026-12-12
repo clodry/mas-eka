@@ -553,6 +553,43 @@ h2.section-title {
 .post-card p { color: var(--text-muted); font-size: 15.5px; margin: 0 0 16px; }
 .post-card .read-more { font-size: 14px; font-weight: 600; color: var(--accent); }
 
+/* Компактная карточка статьи повторяет превью редактора: фото, заголовок, автор и время чтения. */
+.post-cover {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 170px;
+  aspect-ratio: 2.15 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, #71839b, #1d2b3c);
+  color: #fff;
+  isolation: isolate;
+}
+.post-cover-media { position: absolute; z-index: -2; inset: 0; overflow: hidden; background: linear-gradient(145deg, #71839b, #1d2b3c); }
+.post-cover-media > img,
+.post-cover-media > svg { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 450ms ease; }
+.post-cover-media > svg { background: #eaf1fb; }
+.post-cover-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(10,17,26,.05) 15%, rgba(10,17,26,.78) 100%); }
+.post-cover-content { display: flex; width: 100%; min-width: 0; flex-direction: column; justify-content: space-between; gap: 16px; padding: 13px 14px 12px; }
+.post-cover-title,
+.post-cover-content h3 { display: -webkit-box; overflow: hidden; margin: 0; color: #fff; font: 700 clamp(15px, 1.6vw, 20px)/1.18 var(--font-display, Inter, sans-serif); text-shadow: 0 1px 3px rgba(0,0,0,.4); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.post-cover-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; color: rgba(255,255,255,.96); font-size: 10px; font-weight: 600; line-height: 1.2; text-shadow: 0 1px 3px rgba(0,0,0,.65); }
+.post-cover-meta span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-cover-meta span:last-child { flex: 0 0 auto; white-space: nowrap; }
+.post-card:hover .post-cover-media > img,
+.post-card:hover .post-cover-media > svg,
+.home-insight-card:hover .post-cover-media > img,
+.home-insight-card:hover .post-cover-media > svg { transform: scale(1.035); }
+.post-card:hover .post-cover-content h3 { color: #fff; }
+.post-card .post-link { display: block; height: 100%; color: inherit; }
+.post-card .post-cover { height: 100%; }
+@media (max-width: 600px) {
+  .post-cover { min-height: 160px; }
+  .post-cover-content { padding: 12px; }
+  .post-cover-meta { font-size: 9px; }
+}
+
 .section-cta { margin-top: 64px; }
 
 /* ===== Появление при скролле ===== */

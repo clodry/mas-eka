@@ -117,21 +117,25 @@ function renderGrid(posts) {
     return;
   }
   blogGrid.innerHTML = posts
-    .map(
-      (post, i) => `
+    .map((post, i) => {
+      const image = post.previewImage || post.blocks?.find((block) => block.type === 'image' && block.src)?.src;
+      const author = post.author
+        ? `${post.author.name}${post.author.role ? ` — ${post.author.role}` : ''}`
+        : 'Мастерская ЕКА';
+      return `
     <article class="post-card reveal" style="--delay:${(i % 3) * 0.12}s" data-slug="${escapeHtml(post.slug)}">
       <a href="${postUrl(post.slug)}" class="post-link" data-slug="${escapeHtml(post.slug)}">
-        <div class="thumb">${post.previewImage ? `<img src="${post.previewImage}" alt="" style="width:100%;height:100%;object-fit:cover">` : placeholderThumb(i)}</div>
-        <div class="body">
-          <div class="post-card-meta"><span class="date">${formatDate(post.publishedAt || post.created_at)}</span><span class="reading-time">${post.readingMinutes || 1} мин</span></div>
-          <h3>${escapeHtml(post.title)}</h3>
-          <p>${escapeHtml(post.excerpt)}</p>
-          ${Array.isArray(post.tags) && post.tags.length ? `<div class="card-tags">${post.tags.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>` : ''}
-          <span class="read-more">Читать далее →</span>
+        <div class="post-cover">
+          <div class="post-cover-media">${image ? `<img src="${escapeHtml(image)}" alt="" loading="lazy">` : placeholderThumb(i)}</div>
+          <div class="post-cover-shade"></div>
+          <div class="post-cover-content">
+            <h3>${escapeHtml(post.title)}</h3>
+            <div class="post-cover-meta"><span>${escapeHtml(author)}</span><span>${post.readingMinutes || 1} мин</span></div>
+          </div>
         </div>
       </a>
-    </article>`
-    )
+    </article>`;
+    })
     .join('');
 
   document.querySelectorAll('.post-link').forEach((link) => {
