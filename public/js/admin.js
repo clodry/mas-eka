@@ -409,13 +409,10 @@ function renderPostCardPreview(imageUrl) {
   if (!postCardPreview) return;
   const title = postForm.elements.title.value.trim() || 'Заголовок статьи';
   const author = authorSelect.selectedOptions[0]?.textContent.trim() || 'Автор статьи';
-  const text = blocksState
-    .filter((block) => block.type === 'paragraph')
-    .map((block) => {
-      const node = document.createElement('div');
-      node.innerHTML = block.html || '';
-      return node.textContent || '';
-    })
+  // Читаем каждый редакторский блок из DOM: так в превью попадает актуальный
+  // текст всех абзацев, включая тот, который редактируется прямо сейчас.
+  const text = Array.from(blocksEditor.querySelectorAll('.rte-editable'))
+    .map((editor) => editor.innerText || editor.textContent || '')
     .join(' ');
   const words = text.trim()
     ? text.trim().split(/\s+/).reduce((total, word) => {
@@ -690,6 +687,7 @@ function wireBlockEvents() {
       if (b) b.html = el.innerHTML;
       updateRteToolbarState(el.dataset.id);
       renderPostCardPreview(activePreviewCardUrl);
+      scheduleDraftAutosave();
     });
   });
 
@@ -1582,6 +1580,30 @@ async function runDraftAutosave() {
 
 async function savePost(status, { autosave = false, version = draftChangeVersion } = {}) {
   if (!autosave) formError.hidden = true;
+
+  if (!autosave && ['published', 'scheduled'].includes(status)) {
+    const seoFields = [
+      ['seoTitle', 'Title'],
+      ['seoDescription', 'Description'],
+      ['h1', 'H1']
+    ];
+    const missingSeo = seoFields.find(([name]) => !String(postForm.elements[name].value || '').trim());
+    if (missingSeo) {
+      const message = `Заполните поле «${missingSeo[1]}» в разделе «SEO страницы», чтобы опубликовать пост.`;
+      if (status === 'scheduled') {
+        scheduleModalError.textContent = message;
+        scheduleModalError.hidden = false;
+        scheduleModalError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        formError.textContent = message;
+        formError.hidden = false;
+        const field = postForm.elements[missingSeo[0]];
+        field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        field.focus({ preventScroll: true });
+      }
+      return false;
+    }
+  }
 
   if (!autosave && ['published', 'scheduled'].includes(status) && !activePreviewCardUrl) {
     formError.textContent = 'Для публикации выберите обложку или отметьте фото в статье как превью.';

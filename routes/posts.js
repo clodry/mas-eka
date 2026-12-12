@@ -423,6 +423,9 @@ router.post('/', requireAuth, upload.any(), validateUploadedFiles('image'), asyn
 
   const statusFields = buildStatusFields(req.body, null);
   if (statusFields.error) return res.status(400).json({ error: statusFields.error });
+  if (['published', 'scheduled'].includes(statusFields.status) && (!seoTitle || !seoDescription || !h1)) {
+    return res.status(400).json({ error: 'Заполните SEO Title, Description и H1 перед публикацией' });
+  }
   if (['published', 'scheduled'].includes(statusFields.status) && !previewImage) {
     return res.status(400).json({ error: 'Выберите обложку или отметьте фото статьи как превью перед публикацией' });
   }
@@ -475,6 +478,10 @@ router.put('/:id', requireAuth, upload.any(), validateUploadedFiles('image'), as
   const previewImage = resolvePreviewImage({ files: req.files, body: req.body, idToSrc, finalBlocks: blocks });
   const statusFields = buildStatusFields(req.body, existing);
   if (statusFields.error) return res.status(400).json({ error: statusFields.error });
+  const { seoTitle, seoDescription, h1 } = buildSeoFields(req.body);
+  if (['published', 'scheduled'].includes(statusFields.status) && (!seoTitle || !seoDescription || !h1)) {
+    return res.status(400).json({ error: 'Заполните SEO Title, Description и H1 перед публикацией' });
+  }
   if (['published', 'scheduled'].includes(statusFields.status) && !previewImage) {
     return res.status(400).json({ error: 'Выберите обложку или отметьте фото статьи как превью перед публикацией' });
   }
@@ -505,8 +512,6 @@ router.put('/:id', requireAuth, upload.any(), validateUploadedFiles('image'), as
   try { oldFonts = JSON.parse(existing.custom_fonts || '[]'); } catch (e) { oldFonts = []; }
   const newFontFamilies = new Set(customFonts.map((f) => f.family));
   oldFonts.filter((f) => !newFontFamilies.has(f.family)).forEach((f) => removeUploadedFile(f.url));
-
-  const { seoTitle, seoDescription, h1 } = buildSeoFields(req.body);
 
   let authorId = existing.author_id;
   if (req.body.authorId !== undefined) {
