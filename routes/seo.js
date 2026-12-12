@@ -6,6 +6,7 @@ const { all, get, getSiteContent, incrementAnalyticsCounter, effectivePostStatus
 const { getSiteUrl, absoluteUrl } = require('../utils/siteUrl');
 const asyncHandler = require('../utils/asyncHandler');
 const { IS_PRODUCTION } = require('../utils/config');
+const estimateReadingMinutes = require('../utils/readingTime');
 
 const router = express.Router();
 
@@ -104,12 +105,14 @@ function parsePostCustomFonts(row) {
 }
 
 function serializePostRow(row) {
+  const blocks = parsePostBlocks(row);
   return {
     id: row.id,
     title: row.title,
     slug: row.slug,
     excerpt: row.excerpt,
-    blocks: parsePostBlocks(row),
+    blocks,
+    readingMinutes: estimateReadingMinutes(blocks),
     tags: parsePostTags(row),
     previewImage: row.preview_image,
     seoTitle: row.seo_title || '',
@@ -435,6 +438,7 @@ router.get('/blog/:slug', asyncHandler(async (req, res) => {
     description: seoDescriptionRaw,
     datePublished: post.publishedAt,
     dateModified: post.updated_at,
+    timeRequired: `PT${post.readingMinutes}M`,
     image: ogImage,
     author: authorRow
       ? { '@type': 'Person', name: authorRow.name, url: authorUrl, ...(authorRow.role ? { jobTitle: authorRow.role } : {}) }
@@ -523,7 +527,7 @@ ${fontFacesCss ? `<style>${fontFacesCss}</style>` : ''}
     <div class="wrap">
       <a href="/blog" id="backToList" class="back-link">← Все статьи</a>
       <article id="postContent">
-        <span class="date">${formatDateRu(post.publishedAt)}</span>
+        <div class="post-meta"><span class="date">${formatDateRu(post.publishedAt)}</span><span class="reading-time">${post.readingMinutes} мин чтения</span></div>
         <h1>${h1}</h1>
         ${authorHtml}
         ${tagsHtml}

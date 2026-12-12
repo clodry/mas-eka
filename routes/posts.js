@@ -7,6 +7,7 @@ const { all, get, run, firstImageSrc, generateUniquePostId, getPostViewCounts, e
 const requireAuth = require('../middleware/requireAuth');
 const asyncHandler = require('../utils/asyncHandler');
 const slugify = require('../utils/slugify');
+const estimateReadingMinutes = require('../utils/readingTime');
 const {
   ensureUploadDirs,
   imageStorage,
@@ -182,6 +183,7 @@ function serializePost(row, viewCount, authorRow) {
     slug: row.slug,
     excerpt: row.excerpt,
     blocks,
+    readingMinutes: estimateReadingMinutes(blocks),
     tags,
     customFonts,
     previewImage: row.preview_image,

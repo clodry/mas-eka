@@ -152,18 +152,18 @@
               <div class="post-editor-layout">
                 <div class="post-editor-main">
                   <label>Заголовок
-                    <input type="text" name="title" required maxlength="180" placeholder="Например: Как формируется концепция общественного пространства">
+                    <input type="text" name="title" required maxlength="180" placeholder="Напр.: Концепция набережной">
                   </label>
                   <label>
                     Адрес страницы (ЧПУ)
                     <div class="slug-field">
                       <span class="slug-prefix" id="slugPrefix">/blog/</span>
-                      <input type="text" name="slug" id="slugInput" maxlength="200" placeholder="kontseptsiya-obshchestvennogo-prostranstva">
+                      <input type="text" name="slug" id="slugInput" maxlength="200" placeholder="proekt-naberezhnoy">
                     </div>
                     <span class="blocks-hint">Формируется автоматически из заголовка. Можно изменить вручную — сохранятся только латиница, цифры и дефис.</span>
                   </label>
                   <label>Анонс (кратко для карточки блога)
-                    <textarea name="excerpt" rows="2" required maxlength="240" placeholder="Кратко о теме статьи и её пользе для читателя"></textarea>
+                    <textarea name="excerpt" rows="2" required maxlength="240" placeholder="Кратко о теме и пользе статьи"></textarea>
                   </label>
                   <div class="blocks-field">
                     <div class="blocks-field-head">
@@ -182,7 +182,7 @@
                   <section class="editor-inspector-card">
                     <h2 class="editor-section-heading">Параметры и обложка</h2>
                     <label>Теги (через запятую)
-                      <input type="text" name="tags" list="tagSuggestions" maxlength="200" placeholder="Архитектура, Городская среда, Планирование">
+                      <input type="text" name="tags" list="tagSuggestions" maxlength="200" placeholder="Архитектура, Среда, Планирование">
                       <datalist id="tagSuggestions"></datalist>
                     </label>
                     <div class="author-field">
@@ -205,13 +205,13 @@
                   <section class="editor-inspector-card">
                     <h2 class="editor-section-heading">SEO страницы</h2>
                     <label>Title
-                      <input type="text" name="seoTitle" maxlength="70" placeholder="Если не заполнено — используется заголовок статьи">
+                      <input type="text" name="seoTitle" maxlength="70" placeholder="Заголовок для поиска">
                     </label>
                     <label>Description
-                      <textarea name="seoDescription" rows="2" maxlength="200" placeholder="Если не заполнено — используется анонс статьи"></textarea>
+                      <textarea name="seoDescription" rows="2" maxlength="200" placeholder="Краткое описание для поиска"></textarea>
                     </label>
                     <label>H1
-                      <input type="text" name="h1" maxlength="150" placeholder="Если не заполнено — используется заголовок статьи">
+                      <input type="text" name="h1" maxlength="150" placeholder="Заголовок страницы">
                     </label>
                   </section>
                 </aside>
@@ -255,10 +255,10 @@
                 </div>
               </label>
               <label>Роль / квалификация
-                <input type="text" name="role" maxlength="120" placeholder="Например: Архитектор, градостроитель">
+                <input type="text" name="role" maxlength="120" placeholder="Архитектор, урбанист">
               </label>
               <label>О себе (для мини-профиля)
-                <textarea name="bio" rows="3" maxlength="600" placeholder="Специализация, подход к проектированию, профессиональный опыт"></textarea>
+                <textarea name="bio" rows="3" maxlength="600" placeholder="Специализация и опыт автора"></textarea>
               </label>
               <label>Ссылка-подтверждение (соцсеть, профиль на профильном ресурсе)
                 <input type="url" name="socialUrl" maxlength="300" placeholder="https://профиль-архитектора.рф">
@@ -296,18 +296,18 @@
               <div class="project-editor-layout">
                 <div class="project-editor-main">
               <label>Название проекта
-                <input type="text" name="title" id="projectTitleInput" required maxlength="180" placeholder="Например: Общественный центр у набережной">
+                <input type="text" name="title" id="projectTitleInput" required maxlength="180" placeholder="Напр.: Общественный центр">
               </label>
               <label>
                 Адрес страницы (ЧПУ)
                 <div class="slug-field">
                   <span class="slug-prefix">/portfolio/</span>
-                  <input type="text" name="slug" id="projectSlugInput" maxlength="200" placeholder="obshchestvennyy-tsentr-u-naberezhnoy">
+                  <input type="text" name="slug" id="projectSlugInput" maxlength="200" placeholder="obshchestvennyy-tsentr">
                 </div>
                 <span class="blocks-hint">Формируется автоматически из названия. Можно изменить вручную.</span>
               </label>
               <label>Анонс (кратко для карточки)
-                <textarea name="excerpt" rows="2" required maxlength="240" placeholder="Кратко о замысле, контексте и решении проекта"></textarea>
+                <textarea name="excerpt" rows="2" required maxlength="240" placeholder="Замысел и решение проекта"></textarea>
               </label>
               <div class="form-grid-3">
                 <label>Категория
@@ -321,7 +321,7 @@
                 </label>
               </div>
               <label>Теги (через запятую)
-                <input type="text" name="tags" list="projectTagSuggestions" maxlength="200" placeholder="Архитектура, Интерьер, Городская среда">
+                <input type="text" name="tags" list="projectTagSuggestions" maxlength="200" placeholder="Архитектура, Интерьер, Среда">
                 <datalist id="projectTagSuggestions"></datalist>
               </label>
               <label>Описание проекта
@@ -358,13 +358,13 @@
                   <div class="project-inspector-card">
                     <h2 class="editor-section-heading">SEO страницы</h2>
                     <label>Title
-                      <input type="text" name="seoTitle" maxlength="70" placeholder="Если не заполнено — используется название проекта">
+                      <input type="text" name="seoTitle" maxlength="70" placeholder="Заголовок для поиска">
                     </label>
                     <label>Description
-                      <textarea name="seoDescription" rows="3" maxlength="200" placeholder="Если не заполнено — используется анонс"></textarea>
+                      <textarea name="seoDescription" rows="3" maxlength="200" placeholder="Краткое описание для поиска"></textarea>
                     </label>
                     <label>H1
-                      <input type="text" name="h1" maxlength="150" placeholder="Если не заполнено — используется название проекта">
+                      <input type="text" name="h1" maxlength="150" placeholder="Заголовок страницы">
                     </label>
                   </div>
                 </aside>
@@ -482,11 +482,11 @@
               <div class="form-grid-2">
                 <label>
                   Яндекс.Вебмастер — подтверждение прав
-                  <input type="text" name="analyticsYandexVerification" maxlength="200" placeholder="Только код из мета-тега, например: a1b2c3d4e5f6g7h8">
+                  <input type="text" name="analyticsYandexVerification" maxlength="200" placeholder="Код подтверждения Яндекса">
                 </label>
                 <label>
                   Google Search Console — подтверждение прав
-                  <input type="text" name="analyticsGoogleVerification" maxlength="200" placeholder="Только код из мета-тега">
+                  <input type="text" name="analyticsGoogleVerification" maxlength="200" placeholder="Код подтверждения Google">
                 </label>
               </div>
               <span class="blocks-hint">В Яндекс.Вебмастере/Google Search Console выберите способ подтверждения «HTML-тег» и скопируйте сюда только значение атрибута content из выданного мета-тега (не весь тег) — он подставится в &lt;head&gt; всех страниц автоматически.</span>

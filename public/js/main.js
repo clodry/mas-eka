@@ -135,7 +135,7 @@ async function loadTeaserPosts() {
       <a class="home-insight-card reveal" href="/blog/${encodeURIComponent(post.slug)}" style="--delay:${i * 0.12}s">
         ${image ? `<div class="home-insight-image"><img src="${escapeHtml(image)}" alt="" loading="lazy"></div>` : ''}
         <div class="home-insight-meta">
-          <span>${formatDate(post.created_at)}</span>
+          <span>${formatDate(post.publishedAt || post.created_at)} · ${post.readingMinutes || 1} мин</span>
           <span class="home-insight-arrow" aria-hidden="true">↗</span>
         </div>
         <div>

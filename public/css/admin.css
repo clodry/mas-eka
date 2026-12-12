@@ -2232,6 +2232,8 @@
   .admin-screen .status-filter-trigger { max-width: 100%; }
   .admin-screen input:not([type="checkbox"]):not([type="radio"]),
   .admin-screen textarea { font-size: 16px; }
+  .admin-screen input::placeholder,
+  .admin-screen textarea::placeholder { font-size: 13px; letter-spacing: -.015em; }
   .admin-screen .rte-toolbar { row-gap: 5px; }
   .admin-screen .rte-toolbar .admin-select.is-compact { max-width: 100%; }
   .admin-screen .post-card-preview-image { min-height: 126px; }

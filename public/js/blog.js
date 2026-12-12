@@ -123,7 +123,7 @@ function renderGrid(posts) {
       <a href="${postUrl(post.slug)}" class="post-link" data-slug="${escapeHtml(post.slug)}">
         <div class="thumb">${post.previewImage ? `<img src="${post.previewImage}" alt="" style="width:100%;height:100%;object-fit:cover">` : placeholderThumb(i)}</div>
         <div class="body">
-          <span class="date">${formatDate(post.publishedAt || post.created_at)}</span>
+          <div class="post-card-meta"><span class="date">${formatDate(post.publishedAt || post.created_at)}</span><span class="reading-time">${post.readingMinutes || 1} мин</span></div>
           <h3>${escapeHtml(post.title)}</h3>
           <p>${escapeHtml(post.excerpt)}</p>
           ${Array.isArray(post.tags) && post.tags.length ? `<div class="card-tags">${post.tags.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>` : ''}
@@ -184,7 +184,7 @@ function showPost(post, pushState) {
       </a>`
     : '';
   postContent.innerHTML = `
-    <span class="date">${formatDate(post.publishedAt || post.created_at)}</span>
+    <div class="post-meta"><span class="date">${formatDate(post.publishedAt || post.created_at)}</span><span class="reading-time">${post.readingMinutes || 1} мин чтения</span></div>
     <h1>${escapeHtml(post.title)}</h1>
     ${authorHtml}
     ${tagsHtml}

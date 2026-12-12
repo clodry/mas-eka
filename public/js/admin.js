@@ -667,7 +667,7 @@ function renderBlocks() {
                 ${hasImage ? 'Заменить фото' : 'Выбрать фото'}
                 <input type="file" accept="image/*" class="block-image-file" data-id="${block.id}">
               </label>
-              <input type="text" class="block-image-caption" data-id="${block.id}" placeholder="Например: Вид на площадь со стороны главного входа" value="${escapeHtml(block.caption)}">
+              <input type="text" class="block-image-caption" data-id="${block.id}" placeholder="Подпись к фото" value="${escapeHtml(block.caption)}">
               <button type="button" class="btn-mini set-preview-btn ${isPreview ? 'is-active' : ''}" data-id="${block.id}" ${hasImage ? '' : 'disabled'}>
                 ${isPreview ? 'Это превью карточки' : 'Добавить как превью'}
               </button>
