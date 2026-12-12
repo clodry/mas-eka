@@ -213,9 +213,11 @@ function renderDescriptionHtml(text) {
     .join('');
 }
 
-function renderGalleryHtml(gallery) {
+function renderGalleryHtml(gallery, coverImage) {
   if (!Array.isArray(gallery) || !gallery.length) return '';
-  return `<div class="project-gallery">${gallery
+  const additionalImages = gallery.filter((src) => src !== coverImage);
+  if (!additionalImages.length) return '';
+  return `<div class="project-gallery">${additionalImages
     .map((src) => `<figure class="post-figure"><img src="${escapeHtml(src)}" alt=""></figure>`)
     .join('')}</div>`;
 }
@@ -679,7 +681,7 @@ ${analyticsHeadHtml}
         ${renderProjectMetaHtml(project)}
         ${project.coverImage ? `<figure class="post-figure project-cover"><img src="${escapeHtml(project.coverImage)}" alt=""></figure>` : ''}
         <div class="content">${renderDescriptionHtml(project.description)}</div>
-        ${renderGalleryHtml(project.gallery)}
+        ${renderGalleryHtml(project.gallery, project.coverImage)}
       </article>
     </div>
   </div>

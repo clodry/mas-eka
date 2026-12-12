@@ -350,7 +350,7 @@ async function loadAuthorsForSelect() {
 let blocksState = [];
 
 // ===== Состояние превью карточки =====
-// mode: 'auto' (первое фото статьи), 'own' (загружено отдельно), 'block' (скопировано с фото из статьи)
+// mode: 'auto' (обложка не выбрана), 'own' (отдельное фото), 'block' (фото из статьи выбрано обложкой)
 let previewState = { mode: 'auto', file: null, existingSrc: null, blockId: null };
 let activePreviewCardUrl = null;
 
@@ -377,10 +377,6 @@ function renderPreviewBox() {
       previewState = { mode: 'auto', file: null, existingSrc: null, blockId: null };
     }
   }
-  if (!url && previewState.mode === 'auto') {
-    url = blocksState.find((block) => block.type === 'image' && block.previewUrl)?.previewUrl || null;
-  }
-
   activePreviewCardUrl = url;
   const controlImageUrl = previewState.mode === 'own' || previewState.mode === 'block' ? url : null;
   const coverStatus = !controlImageUrl
@@ -1587,6 +1583,13 @@ async function runDraftAutosave() {
 async function savePost(status, { autosave = false, version = draftChangeVersion } = {}) {
   if (!autosave) formError.hidden = true;
 
+  if (!autosave && ['published', 'scheduled'].includes(status) && !activePreviewCardUrl) {
+    formError.textContent = 'Для публикации выберите обложку или отметьте фото в статье как превью.';
+    formError.hidden = false;
+    previewBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
+
   const id = postForm.elements.id.value;
   const formData = new FormData();
   formData.append('title', postForm.elements.title.value);
@@ -1921,12 +1924,16 @@ let projectGalleryState = { keptUrls: [], newFiles: [] };
 let portfolioAdminState = [];
 
 function renderProjectCoverBox() {
-  const url = projectCoverState.file ? URL.createObjectURL(projectCoverState.file) : projectCoverState.existingSrc;
+  const explicitUrl = projectCoverState.file ? URL.createObjectURL(projectCoverState.file) : projectCoverState.existingSrc;
+  const firstGalleryFile = projectGalleryState.newFiles[0];
+  const galleryUrl = projectGalleryState.keptUrls[0] || (firstGalleryFile ? URL.createObjectURL(firstGalleryFile) : null);
+  const isAutomaticCover = !explicitUrl && !!galleryUrl;
+  const url = explicitUrl || galleryUrl;
 
   if (!url) {
     projectCoverBox.innerHTML = `
       <div class="preview-box-empty">
-        <span>Обложка не выбрана</span>
+        <span>Если обложку не выбрать, возьмётся первое фото проекта.</span>
         <label class="file-label">
           Выбрать фото
           <input type="file" accept="image/*" id="projectCoverFileInput">
@@ -1937,11 +1944,12 @@ function renderProjectCoverBox() {
       <div class="preview-box-filled">
         <div class="preview-thumb"><img src="${url}" alt=""></div>
         <div class="preview-actions">
+          ${isAutomaticCover ? '<span class="blocks-hint">Обложка из первого фото проекта</span>' : ''}
           <label class="file-label">
-            Заменить фото
+            ${isAutomaticCover ? 'Выбрать обложку' : 'Заменить фото'}
             <input type="file" accept="image/*" id="projectCoverFileInput">
           </label>
-          <button type="button" id="clearProjectCoverBtn" class="icon-btn" title="Убрать фото">Убрать фото</button>
+          ${isAutomaticCover ? '' : '<button type="button" id="clearProjectCoverBtn" class="icon-btn" title="Убрать фото">Убрать фото</button>'}
         </div>
       </div>`;
   }
@@ -1952,6 +1960,7 @@ function renderProjectCoverBox() {
       const file = fileInput.files[0];
       if (!file) return;
       projectCoverState = { file, existingSrc: null };
+      projectCoverRemoved = false;
       renderProjectCoverBox();
     });
   }
@@ -1999,6 +2008,7 @@ function renderProjectGalleryBox() {
       renderProjectGalleryBox();
     });
   });
+  renderProjectCoverBox();
 }
 
 projectGalleryFileInput.addEventListener('change', () => {
@@ -2030,6 +2040,7 @@ function renderPortfolioTable(projects) {
       </div>
       <div class="actions">
         <a href="/portfolio/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener" class="btn-mini">Открыть ↗</a>
+        <button class="featured-toggle btn-mini${p.featured ? ' is-active' : ''}" data-id="${p.id}" data-featured="${p.featured ? 'true' : 'false'}" aria-pressed="${p.featured ? 'true' : 'false'}">${p.featured ? 'Убрать из избранного' : 'Добавить в избранное'}</button>
         <button class="edit-btn" data-id="${p.id}">Редактировать</button>
         <button class="delete-btn" data-id="${p.id}">Удалить</button>
       </div>
@@ -2043,6 +2054,28 @@ function renderPortfolioTable(projects) {
   portfolioAdminList.querySelectorAll('.delete-btn').forEach((btn) => {
     btn.addEventListener('click', () => deleteProject(btn.dataset.id));
   });
+  portfolioAdminList.querySelectorAll('.featured-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => toggleProjectFeatured(btn));
+  });
+}
+
+async function toggleProjectFeatured(button) {
+  const nextFeatured = button.dataset.featured !== 'true';
+  button.disabled = true;
+  try {
+    const res = await fetch(`/api/portfolio/${button.dataset.id}/featured`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ featured: nextFeatured })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Не удалось изменить избранное');
+    await loadPortfolio();
+  } catch (error) {
+    projectFormError.textContent = error.message || 'Ошибка соединения с сервером';
+    projectFormError.hidden = false;
+    button.disabled = false;
+  }
 }
 
 async function loadPortfolio() {
@@ -2097,7 +2130,7 @@ function startEditProject(id) {
   projectForm.elements.seoDescription.value = project.seoDescription || '';
   projectForm.elements.h1.value = project.h1 || '';
 
-  projectCoverState = { file: null, existingSrc: project.coverImage };
+  projectCoverState = { file: null, existingSrc: project.explicitCoverImage };
   projectCoverRemoved = false;
   projectGalleryState = { keptUrls: [...(project.gallery || [])], newFiles: [] };
   renderProjectCoverBox();

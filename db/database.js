@@ -252,10 +252,12 @@ async function initDb() {
       seo_description TEXT,
       h1 TEXT,
       status TEXT NOT NULL DEFAULT 'published',
+      is_featured BOOLEAN NOT NULL DEFAULT false,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
   `);
+  await exec(`ALTER TABLE portfolio_projects ADD COLUMN IF NOT EXISTS is_featured BOOLEAN NOT NULL DEFAULT false`);
 
   // Только агрегированная статистика по дням: никакой истории действий,
   // cookie или идентификаторов посетителей.

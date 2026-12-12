@@ -94,7 +94,11 @@ function serializeProject(row) {
     location: row.location || '',
     year: row.year || '',
     tags,
-    coverImage: row.cover_image,
+    coverImage: row.cover_image || gallery[0] || null,
+    // Ранние версии сохраняли автоматическую обложку в cover_image. Если
+    // путь уже входит в галерею, считаем его автоматическим первым фото.
+    explicitCoverImage: row.cover_image && !gallery.includes(row.cover_image) ? row.cover_image : null,
+    featured: Boolean(row.is_featured),
     gallery,
     seoTitle: row.seo_title || '',
     seoDescription: row.seo_description || '',
@@ -109,10 +113,12 @@ function serializeProject(row) {
 router.get('/', asyncHandler(async (req, res) => {
   const limit = parseInt(req.query.limit, 10);
   const tagFilter = typeof req.query.tag === 'string' ? req.query.tag.trim().toLowerCase() : null;
+  const featuredOnly = req.query.featured === '1' || req.query.featured === 'true';
   const admin = isAdminRequest(req);
 
   let rows = await all('SELECT * FROM portfolio_projects ORDER BY created_at DESC');
   if (!admin) rows = rows.filter((row) => row.status === 'published');
+  if (featuredOnly) rows = rows.filter((row) => row.is_featured);
 
   let projects = rows.map(serializeProject);
 
@@ -171,8 +177,8 @@ router.post('/', requireAuth, uploadFields, validateUploadedFiles('image'), asyn
   const coverFile = files.cover && files.cover[0];
   const galleryFiles = files.gallery || [];
 
-  const coverImage = coverFile ? `/uploads/${coverFile.filename}` : null;
   const gallery = galleryFiles.map((f) => `/uploads/${f.filename}`);
+  const coverImage = coverFile ? `/uploads/${coverFile.filename}` : null;
 
   const status = PROJECT_STATUSES.includes(req.body.status) ? req.body.status : 'published';
   const tags = parseTags(req.body.tags);
@@ -213,15 +219,6 @@ router.put('/:id', requireAuth, uploadFields, validateUploadedFiles('image'), as
   const coverFile = files.cover && files.cover[0];
   const newGalleryFiles = files.gallery || [];
 
-  let coverImage = existing.cover_image;
-  if (coverFile) {
-    if (existing.cover_image) removeUploadedFile(existing.cover_image);
-    coverImage = `/uploads/${coverFile.filename}`;
-  } else if (req.body.removeCover === '1') {
-    if (existing.cover_image) removeUploadedFile(existing.cover_image);
-    coverImage = null;
-  }
-
   // Галерея: то, что клиент прислал в galleryKept (уже сохранённые фото,
   // которые оставили как есть) + свежезагруженные файлы. Всё, что было в
   // старой галерее, но не попало ни туда, ни туда — файл удаляем с диска.
@@ -232,8 +229,17 @@ router.put('/:id', requireAuth, uploadFields, validateUploadedFiles('image'), as
   let oldGallery = [];
   try { oldGallery = JSON.parse(existing.gallery || '[]'); } catch (e) { oldGallery = []; }
   const keptSet = new Set(keptGallery);
-  oldGallery.filter((src) => !keptSet.has(src)).forEach(removeUploadedFile);
+  const existingCoverWasGalleryPhoto = !!existing.cover_image && oldGallery.includes(existing.cover_image);
+  let coverImage = coverFile ? `/uploads/${coverFile.filename}` : existing.cover_image;
+  if (!coverFile && (req.body.removeCover === '1' || (existingCoverWasGalleryPhoto && !keptSet.has(existing.cover_image)))) {
+    coverImage = null;
+  }
+  if (!coverImage) coverImage = gallery[0] || null;
 
+  const filesToRemove = new Set(oldGallery.filter((src) => !keptSet.has(src) && src !== coverImage));
+  if (existing.cover_image && existing.cover_image !== coverImage && !gallery.includes(existing.cover_image)) {
+    filesToRemove.add(existing.cover_image);
+  }
   const title = String(req.body.title || '').trim() || existing.title;
   const excerpt = String(req.body.excerpt || '').trim() || existing.excerpt;
   const description = req.body.description === undefined ? String(existing.description || '') : String(req.body.description);
@@ -270,6 +276,18 @@ router.put('/:id', requireAuth, uploadFields, validateUploadedFiles('image'), as
     req.params.id
   );
 
+  filesToRemove.forEach(removeUploadedFile);
+
+  const updated = await get('SELECT * FROM portfolio_projects WHERE id = ?', req.params.id);
+  res.json(serializeProject(updated));
+}));
+
+// PATCH /api/portfolio/:id/featured — добавить проект в избранное или убрать.
+router.patch('/:id/featured', requireAuth, asyncHandler(async (req, res) => {
+  const project = await get('SELECT id FROM portfolio_projects WHERE id = ?', req.params.id);
+  if (!project) return res.status(404).json({ error: 'Проект не найден' });
+  const featured = req.body.featured === true || req.body.featured === 'true';
+  await run('UPDATE portfolio_projects SET is_featured = ?, updated_at = ? WHERE id = ?', featured, new Date().toISOString(), req.params.id);
   const updated = await get('SELECT * FROM portfolio_projects WHERE id = ?', req.params.id);
   res.json(serializeProject(updated));
 }));
@@ -279,10 +297,9 @@ router.delete('/:id', requireAuth, asyncHandler(async (req, res) => {
   const existing = await get('SELECT * FROM portfolio_projects WHERE id = ?', req.params.id);
   if (!existing) return res.status(404).json({ error: 'Проект не найден' });
 
-  if (existing.cover_image) removeUploadedFile(existing.cover_image);
   let gallery = [];
   try { gallery = JSON.parse(existing.gallery || '[]'); } catch (e) { gallery = []; }
-  gallery.forEach(removeUploadedFile);
+  new Set([existing.cover_image, ...gallery].filter(Boolean)).forEach(removeUploadedFile);
 
   await run('DELETE FROM portfolio_projects WHERE id = ?', req.params.id);
   res.json({ ok: true });

@@ -2111,6 +2111,8 @@
 .admin-screen #page-portfolio > .entity-page-heading { order: 0; }
 .admin-screen #page-portfolio > .admin-list { order: 1; position: static; width: 100%; margin: 0; }
 .admin-screen #page-portfolio > .admin-panel { order: 2; width: 100%; margin: 0; }
+.admin-screen #page-portfolio #projectForm > .form-actions { display: flex; justify-content: flex-end; }
+.admin-screen #page-portfolio #projectForm > .form-actions > .btn { width: auto; min-width: 150px; }
 
 /* Превью статьи в панели обложки */
 .admin-screen #page-new-post .editor-inspector-card .preview-field { margin-top: 16px; }

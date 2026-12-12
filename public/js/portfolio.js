@@ -159,9 +159,11 @@ function renderDescription(text) {
     .join('');
 }
 
-function renderGallery(gallery) {
+function renderGallery(gallery, coverImage) {
   if (!Array.isArray(gallery) || !gallery.length) return '';
-  return `<div class="project-gallery">${gallery
+  const additionalImages = gallery.filter((src) => src !== coverImage);
+  if (!additionalImages.length) return '';
+  return `<div class="project-gallery">${additionalImages
     .map((src) => `<figure class="post-figure"><img src="${src}" alt=""></figure>`)
     .join('')}</div>`;
 }
@@ -177,7 +179,7 @@ function showProject(project, pushState) {
     ${renderMeta(project)}
     ${project.coverImage ? `<figure class="post-figure project-cover"><img src="${project.coverImage}" alt=""></figure>` : ''}
     <div class="content">${renderDescription(project.description)}</div>
-    ${renderGallery(project.gallery)}
+    ${renderGallery(project.gallery, project.coverImage)}
   `;
   portfolioList.classList.add('hidden');
   projectView.classList.add('active');

@@ -3,7 +3,7 @@ const multer = require('multer');
 const path = require('path');
 const sanitizeHtml = require('sanitize-html');
 
-const { all, get, run, firstImageSrc, generateUniquePostId, getPostViewCounts, effectivePostStatus } = require('../db/database');
+const { all, get, run, generateUniquePostId, getPostViewCounts, effectivePostStatus } = require('../db/database');
 const requireAuth = require('../middleware/requireAuth');
 const asyncHandler = require('../utils/asyncHandler');
 const slugify = require('../utils/slugify');
@@ -314,7 +314,7 @@ function buildBlocks(rawBlocksJson, files) {
 // 1) отдельно загруженное фото превью (поле previewUpload)
 // 2) уже сохранённое ранее отдельное фото превью (previewExistingSrc, при редактировании)
 // 3) фото из статьи, отмеченное кнопкой «Добавить как превью» (previewId -> idToSrc)
-// 4) авто: первое фото в статье
+// Обложка должна быть выбрана отдельно или явно отмечена среди фото статьи.
 function resolvePreviewImage({ files, body, idToSrc, finalBlocks }) {
   const previewFile = (files || []).find((f) => f.fieldname === 'previewUpload');
   if (previewFile) return `/uploads/${previewFile.filename}`;
@@ -323,7 +323,7 @@ function resolvePreviewImage({ files, body, idToSrc, finalBlocks }) {
 
   if (body.previewId && idToSrc[body.previewId]) return idToSrc[body.previewId];
 
-  return firstImageSrc(finalBlocks);
+  return null;
 }
 
 // POST /api/posts/upload-font — загрузить файл шрифта (только админ),
@@ -423,6 +423,9 @@ router.post('/', requireAuth, upload.any(), validateUploadedFiles('image'), asyn
 
   const statusFields = buildStatusFields(req.body, null);
   if (statusFields.error) return res.status(400).json({ error: statusFields.error });
+  if (['published', 'scheduled'].includes(statusFields.status) && !previewImage) {
+    return res.status(400).json({ error: 'Выберите обложку или отметьте фото статьи как превью перед публикацией' });
+  }
 
   const authorId = String(req.body.authorId || '').trim() || null;
   if (authorId && !(await get('SELECT 1 FROM authors WHERE id = ?', authorId))) {
@@ -470,6 +473,11 @@ router.put('/:id', requireAuth, upload.any(), validateUploadedFiles('image'), as
   }
 
   const previewImage = resolvePreviewImage({ files: req.files, body: req.body, idToSrc, finalBlocks: blocks });
+  const statusFields = buildStatusFields(req.body, existing);
+  if (statusFields.error) return res.status(400).json({ error: statusFields.error });
+  if (['published', 'scheduled'].includes(statusFields.status) && !previewImage) {
+    return res.status(400).json({ error: 'Выберите обложку или отметьте фото статьи как превью перед публикацией' });
+  }
 
   // Удаляем файлы старых изображений статьи, которых больше нет в новом наборе блоков
   let oldBlocks = [];
@@ -499,9 +507,6 @@ router.put('/:id', requireAuth, upload.any(), validateUploadedFiles('image'), as
   oldFonts.filter((f) => !newFontFamilies.has(f.family)).forEach((f) => removeUploadedFile(f.url));
 
   const { seoTitle, seoDescription, h1 } = buildSeoFields(req.body);
-
-  const statusFields = buildStatusFields(req.body, existing);
-  if (statusFields.error) return res.status(400).json({ error: statusFields.error });
 
   let authorId = existing.author_id;
   if (req.body.authorId !== undefined) {

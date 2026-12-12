@@ -163,6 +163,64 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
+// Открывает фотографии статей и проектов поверх страницы.
+const imageLightbox = document.createElement('div');
+imageLightbox.className = 'image-lightbox';
+imageLightbox.hidden = true;
+imageLightbox.setAttribute('role', 'dialog');
+imageLightbox.setAttribute('aria-modal', 'true');
+imageLightbox.setAttribute('aria-label', 'Просмотр фотографии');
+imageLightbox.innerHTML = `
+  <div class="image-lightbox-backdrop"></div>
+  <div class="image-lightbox-panel">
+    <button class="image-lightbox-close" type="button" aria-label="Закрыть фото">×</button>
+    <img class="image-lightbox-image" alt="">
+    <p class="image-lightbox-caption" hidden></p>
+  </div>`;
+document.body.append(imageLightbox);
+
+const imageLightboxImage = imageLightbox.querySelector('.image-lightbox-image');
+const imageLightboxCaption = imageLightbox.querySelector('.image-lightbox-caption');
+const imageLightboxClose = imageLightbox.querySelector('.image-lightbox-close');
+let imageLightboxTrigger = null;
+
+function closeImageLightbox() {
+  if (imageLightbox.hidden) return;
+  imageLightbox.hidden = true;
+  document.documentElement.classList.remove('image-lightbox-open');
+  document.body.classList.remove('image-lightbox-open');
+  imageLightboxImage.removeAttribute('src');
+  imageLightboxTrigger?.focus();
+  imageLightboxTrigger = null;
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  const photo = target.closest('.post-full .post-figure img');
+  if (photo) {
+    event.preventDefault();
+    imageLightboxTrigger = photo;
+    imageLightboxImage.src = photo.currentSrc || photo.src;
+    imageLightboxImage.alt = photo.alt || '';
+    const caption = photo.alt || photo.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || '';
+    imageLightboxCaption.textContent = caption;
+    imageLightboxCaption.hidden = !caption;
+    imageLightbox.hidden = false;
+    document.documentElement.classList.add('image-lightbox-open');
+    document.body.classList.add('image-lightbox-open');
+    imageLightboxClose.focus();
+    return;
+  }
+  if (target === imageLightbox || target.classList.contains('image-lightbox-backdrop') || target.closest('.image-lightbox-close')) {
+    closeImageLightbox();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeImageLightbox();
+});
+
 loadTeaserPosts();
 
 // Избранные проекты главной: берём только опубликованные карточки из портфолио.
@@ -171,11 +229,11 @@ const portfolioTeaserGrid = document.getElementById('portfolioTeaserGrid');
 async function loadTeaserProjects() {
   if (!portfolioTeaserGrid) return;
   try {
-    const res = await fetch('/api/portfolio?limit=4');
+    const res = await fetch('/api/portfolio?featured=1&limit=4');
     if (!res.ok) throw new Error('Не удалось загрузить проекты');
     const projects = await res.json();
     if (!Array.isArray(projects) || projects.length === 0) {
-      portfolioTeaserGrid.innerHTML = '<p class="home-empty-state">Опубликованные проекты скоро появятся в этом разделе.</p>';
+      portfolioTeaserGrid.innerHTML = '<p class="home-empty-state">Пока нет избранных проектов.</p>';
       return;
     }
     portfolioTeaserGrid.innerHTML = projects.map((project, i) => `
