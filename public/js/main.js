@@ -125,7 +125,7 @@ async function loadTeaserPosts() {
     const res = await fetch('/api/posts?limit=3');
     const posts = await res.json();
     if (!Array.isArray(posts) || posts.length === 0) {
-      teaserGrid.innerHTML = '<p style="color:var(--text-muted)">Пока нет опубликованных статей — загляните позже.</p>';
+      teaserGrid.innerHTML = '<p class="home-empty-state"><span>Пока нет опубликованных статей — загляните позже.</span></p>';
       return;
     }
     teaserGrid.classList.toggle('is-single', posts.length === 1);

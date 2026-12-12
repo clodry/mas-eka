@@ -229,7 +229,8 @@
 .home-page #blog-teaser { border-top: 0; }
 .home-blog .home-section-head { margin-bottom: 42px; }
 .home-insights-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.home-insights-grid > .home-empty-state { grid-column: 1 / -1; text-align: center; }
+.home-insights-grid > .home-empty-state { grid-column: 1 / -1; display: flex; justify-content: center; text-align: center; }
+.home-insights-grid > .home-empty-state span { max-width: 100%; }
 .home-insights-grid.is-single > .home-insight-card { grid-column: 2; }
 .home-insights-grid.is-double { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .home-insight-card {
