@@ -421,7 +421,12 @@ function renderPostCardPreview(imageUrl) {
       return node.textContent || '';
     })
     .join(' ');
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const words = text.trim()
+    ? text.trim().split(/\s+/).reduce((total, word) => {
+      const characters = Array.from(word).length;
+      return total + (characters > 40 ? Math.ceil(characters / 6) : 1);
+    }, 0)
+    : 0;
   const minutes = Math.max(1, Math.ceil(words / 180));
   postCardPreview.innerHTML = `
     <div class="post-card-preview-image${imageUrl ? '' : ' is-empty'}">
