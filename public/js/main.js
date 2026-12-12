@@ -128,6 +128,8 @@ async function loadTeaserPosts() {
       teaserGrid.innerHTML = '<p style="color:var(--text-muted)">Пока нет опубликованных статей — загляните позже.</p>';
       return;
     }
+    teaserGrid.classList.toggle('is-single', posts.length === 1);
+    teaserGrid.classList.toggle('is-double', posts.length === 2);
     teaserGrid.innerHTML = posts
       .map((post, i) => {
         const image = post.previewImage || post.blocks?.find((block) => block.type === 'image' && block.src)?.src;
@@ -236,6 +238,7 @@ async function loadTeaserProjects() {
       portfolioTeaserGrid.innerHTML = '<p class="home-empty-state">Пока нет избранных проектов.</p>';
       return;
     }
+    portfolioTeaserGrid.classList.toggle('is-single', projects.length === 1);
     portfolioTeaserGrid.innerHTML = projects.map((project, i) => `
       <a class="home-project-card reveal" href="/portfolio/${encodeURIComponent(project.slug)}" style="--delay:${i * 0.08}s">
         ${project.coverImage ? `<img src="${escapeHtml(project.coverImage)}" alt="" loading="lazy">` : ''}

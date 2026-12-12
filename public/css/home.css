@@ -200,6 +200,7 @@
 .home-projects .home-section-label { color: #a6aeb8; }
 .home-projects .home-section-title { color: #fff; }
 .home-projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.home-projects-grid.is-single > .home-project-card { grid-column: 1 / -1; justify-self: center; width: calc((100% - 14px) / 2); }
 .home-project-card {
   position: relative;
   display: flex;
@@ -228,6 +229,9 @@
 .home-page #blog-teaser { border-top: 0; }
 .home-blog .home-section-head { margin-bottom: 42px; }
 .home-insights-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.home-insights-grid > .home-empty-state { grid-column: 1 / -1; text-align: center; }
+.home-insights-grid.is-single > .home-insight-card { grid-column: 2; }
+.home-insights-grid.is-double { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .home-insight-card {
   display: block;
   min-width: 0;
@@ -334,11 +338,13 @@
   .home-process-step strong { font-size: 12px; }
   .home-services-grid,
   .home-insights-grid { grid-template-columns: 1fr; gap: 10px; }
+  .home-insights-grid.is-single > .home-insight-card { grid-column: auto; }
   .home-service-card { min-height: 190px; padding: 20px; }
   .home-service-card h3 { margin-top: 28px; font-size: 21px; }
   .home-projects-panel { margin: 0 10px; padding: 54px 0 48px; border-radius: 18px; }
   .home-projects .home-section-head { margin-bottom: 28px; }
   .home-projects-grid { grid-template-columns: 1fr; gap: 10px; }
+  .home-projects-grid.is-single > .home-project-card { grid-column: auto; width: 100%; }
   .home-project-card { min-height: 300px; padding: 20px; }
   .home-insight-card .post-cover { min-height: 160px; aspect-ratio: 2.15 / 1; }
   .home-section-cta { margin-top: 24px; }
