@@ -1903,10 +1903,6 @@
 .dashboard-quick-link:hover .quick-link-arrow { transform: translateX(2px); }
 .admin-screen .dash-header-post-btn { min-height: 36px; padding: 0 14px; border: 1px solid #1964b6; border-radius: 6px; background: #1964b6; color: #fff; font: 500 12px var(--font-body); white-space: nowrap; cursor: pointer; }
 .admin-screen .dash-header-post-btn:hover { border-color: #144f98; background: #144f98; }
-.admin-screen .dash-sidebar-footer .dash-side-link:first-child { border: 1px solid #d8e0e9; background: #fff; color: #34445a; }
-.admin-screen .dash-sidebar-footer .dash-side-link:first-child:hover { border-color: #b7c8dc; background: #f7faff; color: #174f91; }
-.admin-screen .dash-sidebar-footer #logoutBtn { color: #737b86; }
-.admin-screen .dash-sidebar-footer #logoutBtn:hover { background: #fff5f4; color: #b42318; }
 .admin-screen .admin-panel,
 .admin-screen .admin-list { border-radius: 10px; }
 
