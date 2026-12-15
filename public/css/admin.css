@@ -1240,6 +1240,8 @@
 .post-row .thumb-mini img { width: 100%; height: 100%; object-fit: cover; }
 .post-row .info h3 { font-size: 15px; margin: 0 0 4px; font-family: var(--font-display); font-weight: 600; }
 .post-row .info .date { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); }
+.post-row-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; min-height: 22px; }
+.post-row-meta .post-views-badge { margin: 0; font-family: var(--font-body); font-size: 11px; }
 .post-row .actions { display: flex; gap: 8px; }
 .post-row .actions button {
   font-family: var(--font-body);
@@ -2019,7 +2021,7 @@
 .admin-screen .editor-publication-actions .btn-ghost { border: 1px solid #dfe2e4; background: #fff; }
 .admin-screen .editor-publication-actions .btn-ghost:hover { border-color: #c9d8ed; background: #f8fbff; }
 .admin-screen .editor-inspector-card .post-autosave-status { display: block; margin-top: 10px; text-align: left; }
-.admin-screen #page-new-post .editor-publication-panel { margin-top: 16px; }
+.admin-screen #page-new-post .editor-publication-panel { margin-top: 0; }
 .admin-screen #page-new-post .editor-publication-panel .editor-publication-actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
 .admin-screen #page-new-post .editor-publication-panel .editor-publication-actions .btn { width: auto; }
 .admin-screen .editor-add-blocks { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }

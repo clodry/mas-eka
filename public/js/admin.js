@@ -1166,10 +1166,12 @@ function renderPostsTable(posts) {
       <div class="thumb-mini">${post.previewImage ? `<img src="${post.previewImage}" alt="">` : ''}</div>
       <div class="info">
         <h3>${escapeHtml(post.title)}</h3>
-        <span class="date">${formatDate(post.publishedAt || post.created_at)}</span>
-        ${statusBadgeHtml(post)}
+        <div class="post-row-meta">
+          <span class="date">${formatDate(post.publishedAt || post.created_at)}</span>
+          ${statusBadgeHtml(post)}
+          <span class="post-views-badge">Просмотров: ${post.views || 0}</span>
+        </div>
         ${post.author ? `<span class="post-author-mini">${post.author.photo ? `<img src="${post.author.photo}" alt="">` : ''}${escapeHtml(post.author.name)}</span>` : ''}
-        <span class="post-views-badge">Просмотров: ${post.views || 0}</span>
         ${Array.isArray(post.tags) && post.tags.length ? `<div class="card-tags">${post.tags.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>` : ''}
       </div>
       <div class="actions">
