@@ -130,7 +130,7 @@ function renderGrid(posts) {
           <div class="post-cover-shade"></div>
           <div class="post-cover-content">
             <h3>${escapeHtml(post.title)}</h3>
-            <div class="post-cover-meta"><span>${escapeHtml(author)}</span><span>${post.readingMinutes || 1} мин</span></div>
+            <div class="post-cover-meta"><span>${escapeHtml(author)}</span><span>${window.formatReadingTime?.(post.readingMinutes) || '1 мин'}</span></div>
           </div>
         </div>
         ${post.excerpt ? `<p class="post-card-excerpt">${escapeHtml(post.excerpt)}</p>` : ''}
@@ -191,7 +191,7 @@ function showPost(post, pushState) {
       </a>`
     : '';
   postContent.innerHTML = `
-    <div class="post-meta"><span class="date">${formatDate(post.publishedAt || post.created_at)}</span><span class="reading-time">${post.readingMinutes || 1} мин чтения</span></div>
+    <div class="post-meta"><span class="date">${formatDate(post.publishedAt || post.created_at)}</span><span class="reading-time">${window.formatReadingTime?.(post.readingMinutes) || '1 мин'} чтения</span></div>
     <h1>${escapeHtml(post.title)}</h1>
     ${authorHtml}
     ${tagsHtml}

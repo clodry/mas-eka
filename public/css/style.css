@@ -595,7 +595,8 @@ h2.section-title {
 .post-card:hover .post-cover-content h3 { color: #fff; }
 .post-card .post-link { display: flex; height: 100%; flex-direction: column; color: inherit; }
 .post-card .post-cover { height: auto; flex: 0 0 auto; }
-.post-card-excerpt { display: -webkit-box; overflow: hidden; margin: 12px 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.post-card .post-card-excerpt,
+.home-insight-card .post-card-excerpt { display: -webkit-box; overflow: hidden; margin: 12px 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 @media (max-width: 600px) {
   .post-cover { min-height: 160px; }
   .post-cover-content { padding: 12px; }

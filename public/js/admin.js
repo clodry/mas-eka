@@ -441,7 +441,7 @@ function renderPostCardPreview(imageUrl) {
       return total + (characters > 40 ? Math.ceil(characters / 6) : 1);
     }, 0)
     : 0;
-  const minutes = Math.max(1, Math.ceil(words / 180));
+  const minutes = Math.max(1, Math.ceil(words / 150));
   postCardPreview.innerHTML = `
     <div class="post-card-preview-image${imageUrl ? '' : ' is-empty'}">
       ${imageUrl ? `<img class="post-card-preview-photo" src="${escapeHtml(imageUrl)}" alt="">` : ''}
@@ -1169,10 +1169,7 @@ function renderPostsTable(posts) {
         <span class="date">${formatDate(post.publishedAt || post.created_at)}</span>
         ${statusBadgeHtml(post)}
         ${post.author ? `<span class="post-author-mini">${post.author.photo ? `<img src="${post.author.photo}" alt="">` : ''}${escapeHtml(post.author.name)}</span>` : ''}
-        <span class="post-views-badge" title="Просмотров">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg>
-          ${post.views || 0}
-        </span>
+        <span class="post-views-badge">Просмотров: ${post.views || 0}</span>
         ${Array.isArray(post.tags) && post.tags.length ? `<div class="card-tags">${post.tags.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>` : ''}
       </div>
       <div class="actions">

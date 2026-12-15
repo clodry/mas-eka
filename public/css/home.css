@@ -241,10 +241,6 @@
 }
 .home-insight-card:hover { transform: translateY(-2px); }
 .home-insight-card .post-cover { min-height: 170px; aspect-ratio: 2.15 / 1; border-radius: 13px; }
-.home-insight-card .post-cover-content { padding: 18px; }
-.home-insight-card .post-cover-content h3 { font-size: clamp(18px, 2vw, 23px); }
-.home-insight-card .post-cover-meta { font-size: 11px; }
-.home-insight-excerpt { display: -webkit-box; overflow: hidden; margin: 12px 0 0; color: var(--home-muted); font-size: 14px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .home-empty-state { margin: 0; color: var(--home-muted); font-size: 14px; }
 
 /* Подвал */

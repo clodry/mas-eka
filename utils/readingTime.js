@@ -1,10 +1,12 @@
 function estimateReadingMinutes(blocks) {
   const text = (Array.isArray(blocks) ? blocks : [])
     .map((block) => {
-      if (!block || (block.type !== 'paragraph' && block.type !== 'image')) return '';
+      if (!block || typeof block !== 'object') return '';
+      // Считаем текст любого блока, который содержит HTML или обычный текст;
+      // у изображения в оценку входит только подпись.
       const raw = block.type === 'image'
         ? block.caption || ''
-        : (block.html || block.text || '');
+        : (block.html ?? block.text ?? block.caption ?? block.content ?? '');
       return String(raw)
         .replace(/<\/(?:p|div|li|h[1-6]|blockquote)>/gi, ' ')
         .replace(/<br\s*\/?>/gi, ' ')
@@ -26,7 +28,9 @@ function estimateReadingMinutes(blocks) {
     // считаться одним словом. Приблизительно оцениваем её блоками по 6 знаков.
     return total + (characters > 40 ? Math.ceil(characters / 6) : 1);
   }, 0);
-  return Math.max(1, Math.ceil(wordCount / 180));
+  // Для тематических статей берём умеренный темп чтения, чтобы оценка не
+  // занижалась на плотном архитектурном тексте.
+  return Math.max(1, Math.ceil(wordCount / 150));
 }
 
 module.exports = estimateReadingMinutes;

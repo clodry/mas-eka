@@ -143,10 +143,10 @@ async function loadTeaserPosts() {
           <div class="post-cover-shade"></div>
           <div class="post-cover-content">
             <h3>${escapeHtml(post.title)}</h3>
-            <div class="post-cover-meta"><span>${escapeHtml(author)}</span><span>${post.readingMinutes || 1} мин</span></div>
+            <div class="post-cover-meta"><span>${escapeHtml(author)}</span><span>${formatReadingTime(post.readingMinutes)}</span></div>
           </div>
         </div>
-        ${post.excerpt ? `<p class="home-insight-excerpt">${escapeHtml(post.excerpt)}</p>` : ''}
+        ${post.excerpt ? `<p class="post-card-excerpt">${escapeHtml(post.excerpt)}</p>` : ''}
       </a>`;
       })
       .join('');
@@ -167,6 +167,13 @@ function escapeHtml(str) {
   div.textContent = str;
   return div.innerHTML;
 }
+
+function formatReadingTime(value) {
+  const minutes = Math.max(1, Number.parseInt(value, 10) || 1);
+  return `${minutes} мин`;
+}
+
+window.formatReadingTime = formatReadingTime;
 
 function fitCardTitles(root = document) {
   root.querySelectorAll('.post-cover-content h3, .post-cover-title').forEach((title) => {
