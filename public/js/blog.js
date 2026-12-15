@@ -112,6 +112,8 @@ async function loadPosts() {
 }
 
 function renderGrid(posts) {
+  blogGrid.classList.toggle('is-single', posts.length === 1);
+  blogGrid.classList.toggle('is-double', posts.length === 2);
   if (!posts.length) {
     blogGrid.innerHTML = '<p style="color:var(--text-muted)">Пока нет опубликованных статей.</p>';
     return;

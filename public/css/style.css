@@ -499,9 +499,11 @@ h2.section-title {
 /* ===== Карточки статей ===== */
 .blog-teaser-grid, .blog-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 3vw, 40px);
 }
+.blog-grid.is-single > .post-card { grid-column: 2; }
+.blog-grid.is-double { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .post-card {
   background: transparent;
   border: none;
@@ -593,10 +595,10 @@ h2.section-title {
 .home-insight-card:hover .post-cover-media > img,
 .home-insight-card:hover .post-cover-media > svg { transform: scale(1.035); }
 .post-card:hover .post-cover-content h3 { color: #fff; }
-.post-card .post-link { display: flex; height: 100%; flex-direction: column; color: inherit; }
+.post-card .post-link { display: flex; min-width: 0; height: 100%; flex-direction: column; color: inherit; }
 .post-card .post-cover { height: auto; flex: 0 0 auto; }
 .post-card .post-card-excerpt,
-.home-insight-card .post-card-excerpt { display: -webkit-box; overflow: hidden; margin: 12px 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.home-insight-card .post-card-excerpt { display: -webkit-box; width: 100%; min-width: 0; overflow: hidden; overflow-wrap: anywhere; margin: 12px 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 @media (max-width: 600px) {
   .post-cover { min-height: 160px; }
   .post-cover-content { padding: 12px; }
@@ -707,6 +709,7 @@ footer {
 /* ===== Адаптив ===== */
 @media (max-width: 1100px) {
   .blog-teaser-grid, .blog-grid { grid-template-columns: repeat(2, 1fr); }
+  .blog-grid.is-single > .post-card { grid-column: 2; }
 }
 
 @media (max-width: 900px) {
@@ -718,6 +721,7 @@ footer {
 
   .about-grid { grid-template-columns: 1fr; }
   .blog-teaser-grid, .blog-grid { grid-template-columns: 1fr; }
+  .blog-grid.is-single > .post-card { grid-column: auto; }
   .value-row { grid-template-columns: 1fr; gap: 8px; }
   .footer-grid { grid-template-columns: 1fr; gap: 40px; }
   .section-head { margin-bottom: 48px; }
