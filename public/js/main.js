@@ -202,6 +202,12 @@ function scheduleCardTitleFit(root = document) {
   requestAnimationFrame(() => fitCardTitles(root));
 }
 
+// Clear IDs and consent state from the previous visitor-level analytics version.
+try {
+  localStorage.removeItem('eka_analytics_session_v1');
+  localStorage.removeItem('eka_analytics_consent_v1');
+} catch (_) {}
+
 window.fitCardTitles = fitCardTitles;
 window.addEventListener('resize', () => scheduleCardTitleFit());
 document.fonts?.ready?.then(() => scheduleCardTitleFit());

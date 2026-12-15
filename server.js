@@ -16,8 +16,8 @@ const siteContentRouter = require('./routes/siteContent');
 const seoRouter = require('./routes/seo');
 const analyticsRouter = require('./routes/analytics');
 const verifyOrigin = require('./middleware/verifyOrigin');
-const { isTrackablePagePath } = require('./utils/analytics');
 const { IS_PRODUCTION, COOKIE_SECURE, SESSION_COOKIE_NAME } = require('./utils/config');
+const { isTrackablePagePath } = require('./utils/analytics');
 const { getAllowedOrigins } = require('./utils/originAllowlist');
 
 const PgSession = require('connect-pg-simple')(session);
@@ -131,26 +131,26 @@ app.use(
   })
 );
 
-// Изменяющие данные запросы принимаем только со своих же страниц.
-app.use(verifyOrigin);
-
-// Дневная статистика агрегирована и не содержит историю по посетителям.
+// Clear the legacy analytics cookie used by an earlier implementation.
 app.use((req, res, next) => {
-  if (req.method !== 'GET' || !isTrackablePagePath(req.path)) return next();
-
-  // Удаляем прежнюю аналитику cookie у тех, кто посещал сайт раньше.
   if (/(^|;\s*)eka_vid=/.test(req.headers.cookie || '')) {
     res.clearCookie('eka_vid', { path: '/', httpOnly: true, sameSite: 'lax', secure: COOKIE_SECURE });
   }
+  next();
+});
 
+// Изменяющие данные запросы принимаем только со своих же страниц.
+app.use(verifyOrigin);
+
+// Ведём только дневные суммы обращений к публичным страницам.
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || !isTrackablePagePath(req.path)) return next();
   res.on('finish', () => {
-    const delivered = (res.statusCode >= 200 && res.statusCode < 300) || res.statusCode === 304;
-    if (!delivered) return;
+    if (res.statusCode < 200 || res.statusCode >= 400) return;
     incrementAnalyticsCounter({ kind: 'visit' }).catch((e) => {
       console.error(IS_PRODUCTION ? 'Ошибка обновления статистики посещений.' : `analytics track error: ${e.message}`);
     });
   });
-
   next();
 });
 

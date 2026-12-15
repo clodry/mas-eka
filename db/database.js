@@ -271,6 +271,9 @@ async function initDb() {
     );
   `);
 
+  // Удаляем временную таблицу с хэшами ID сеансов из предыдущей версии аналитики.
+  await exec(`DROP TABLE IF EXISTS analytics_dedupe`);
+
   // Переносим старую статистику в суточные суммы и удаляем журнал,
   // содержавший постоянные visitor_id и точное время каждого просмотра.
   const legacyAnalytics = await get(`SELECT to_regclass('analytics_events') AS table_name`);
@@ -463,8 +466,7 @@ async function saveSiteContent(partialOrFull) {
 
 // ===== Трекер посещений =====
 
-// Увеличивает только дневной агрегат; не сохраняет путь, время запроса,
-// IP-адрес или идентификатор посетителя.
+// Увеличивает только дневной агрегат без идентификатора посетителя.
 async function incrementAnalyticsCounter({ kind, postId = '' }) {
   if (!['visit', 'post_view'].includes(kind)) throw new Error('Unknown analytics counter');
   const day = new Date().toISOString().slice(0, 10);
@@ -475,6 +477,7 @@ async function incrementAnalyticsCounter({ kind, postId = '' }) {
     day, kind, key
   );
 }
+
 
 // Сводная статистика для карточек и мини-графика в разделе «Посты» админки.
 async function getAnalyticsSummary() {

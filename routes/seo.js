@@ -404,9 +404,6 @@ router.get('/blog/:slug', asyncHandler(async (req, res) => {
   const post = serializePostRow(row);
   const authorRow = await getAuthorRow(row.author_id);
 
-  // Прямой заход на страницу поста (переход по ссылке, обновление страницы,
-  // поисковик) — считаем просмотром поста. Переходы по клику внутри блога
-  // (без перезагрузки) считаются отдельно на клиенте через /api/analytics/view.
   try {
     await incrementAnalyticsCounter({ kind: 'post_view', postId: row.id });
   } catch (e) {

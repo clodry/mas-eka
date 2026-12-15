@@ -208,19 +208,15 @@ function showPost(post, pushState) {
   }
 }
 
-// Переход по клику на карточку поста происходит без перезагрузки страницы,
-// поэтому серверный счётчик просмотров (см. /blog/:slug) его не видит —
-// отмечаем такой просмотр отдельным запросом. Заходы напрямую по ссылке
-// или обновление страницы уже учтены на сервере, здесь не дублируются.
+// Переход внутри блога засчитывается как агрегированный просмотр поста.
 function trackPostView(slug) {
-  try {
-    fetch('/api/analytics/view', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug }),
-      keepalive: true
-    }).catch(() => {});
-  } catch (e) {}
+  fetch('/api/analytics/view', {
+    method: 'POST',
+    credentials: 'same-origin',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ slug })
+  }).catch(() => {});
 }
 
 function showList() {
