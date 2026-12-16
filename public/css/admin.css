@@ -711,8 +711,6 @@
 .admin-select.is-compact .admin-select-menu { min-width: 128px; }
 
 /* Строка автора в списке постов/авторов */
-.post-author-mini { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-faint); margin-left: 8px; }
-.post-author-mini img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
 
 /* ===== Форма «Настройки сайта» ===== */
 .settings-subhead {

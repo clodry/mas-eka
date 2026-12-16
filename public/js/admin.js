@@ -1068,7 +1068,6 @@ function renderPostsTable(posts) {
           <span class="date">${formatDate(post.publishedAt || post.created_at)}</span>
           ${statusBadgeHtml(post)}
         </div>
-        ${post.author ? `<span class="post-author-mini">${post.author.photo ? `<img src="${post.author.photo}" alt="">` : ''}${escapeHtml(post.author.name)}</span>` : ''}
         ${Array.isArray(post.tags) && post.tags.length ? `<div class="card-tags">${post.tags.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>` : ''}
       </div>
       <div class="actions">
