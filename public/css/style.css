@@ -698,14 +698,6 @@ footer {
 .legal-content ul { padding-left: 24px; }
 .legal-content li + li { margin-top: 10px; }
 .legal-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.legal-content .legal-note {
-  margin-top: 44px;
-  padding: 18px 20px;
-  border-left: 2px solid var(--accent);
-  background: var(--bg-panel);
-  color: var(--text-muted);
-}
-
 /* ===== Адаптив ===== */
 @media (max-width: 1100px) {
   .blog-teaser-grid, .blog-grid { grid-template-columns: repeat(2, 1fr); }
