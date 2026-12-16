@@ -2,10 +2,9 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 
-const { all, get, getSiteContent, incrementAnalyticsCounter, effectivePostStatus } = require('../db/database');
+const { all, get, getSiteContent, effectivePostStatus } = require('../db/database');
 const { getSiteUrl, absoluteUrl } = require('../utils/siteUrl');
 const asyncHandler = require('../utils/asyncHandler');
-const { IS_PRODUCTION } = require('../utils/config');
 const estimateReadingMinutes = require('../utils/readingTime');
 
 const router = express.Router();
@@ -164,13 +163,6 @@ function renderVerificationMetaHtml(content) {
   return tags.join('\n');
 }
 
-// Оставлено пустым для совместимости с шаблонами и старой конфигурацией.
-function renderAnalyticsHeadHtml(content) {
-  // Внешние аналитические счётчики отключены: статистика считается локально
-  // и хранится только в виде дневных агрегатов.
-  return '';
-}
-
 function parseJsonArray(raw) {
   try {
     const v = JSON.parse(raw || '[]');
@@ -292,7 +284,6 @@ router.get('/', asyncHandler(async (req, res) => {
     FOOTER_EMAIL: escapeHtml(content.contacts.email),
     COPYRIGHT_YEAR: String(new Date().getFullYear()),
     VERIFICATION_META_HTML: renderVerificationMetaHtml(content),
-    ANALYTICS_HEAD_HTML: renderAnalyticsHeadHtml(content)
   });
 }));
 
@@ -328,7 +319,6 @@ router.get('/blog', asyncHandler(async (req, res) => {
     FOOTER_EMAIL: escapeHtml(content.contacts.email),
     COPYRIGHT_YEAR: String(new Date().getFullYear()),
     VERIFICATION_META_HTML: renderVerificationMetaHtml(content),
-    ANALYTICS_HEAD_HTML: renderAnalyticsHeadHtml(content)
   });
 }));
 
@@ -357,7 +347,6 @@ router.get('/portfolio', asyncHandler(async (req, res) => {
     FOOTER_EMAIL: escapeHtml(content.contacts.email),
     COPYRIGHT_YEAR: String(new Date().getFullYear()),
     VERIFICATION_META_HTML: renderVerificationMetaHtml(content),
-    ANALYTICS_HEAD_HTML: renderAnalyticsHeadHtml(content)
   });
 }));
 
@@ -450,16 +439,9 @@ router.get('/blog/:slug', asyncHandler(async (req, res) => {
   const post = serializePostRow(row);
   const authorRow = await getAuthorRow(row.author_id);
 
-  try {
-    await incrementAnalyticsCounter({ kind: 'post_view', postId: row.id });
-  } catch (e) {
-    console.error(IS_PRODUCTION ? 'Ошибка обновления статистики просмотров.' : `analytics track error: ${e.message}`);
-  }
-
   const content = await getSiteContent();
   const blogH1 = escapeHtml(content.seo.blog.h1);
   const verificationMetaHtml = renderVerificationMetaHtml(content);
-  const analyticsHeadHtml = renderAnalyticsHeadHtml(content);
   const pageUrl = absoluteUrl(req, `/blog/${post.slug}`);
   const ogImage = absoluteUrl(req, post.previewImage || DEFAULT_OG_IMAGE);
   // SEO title/description/H1 — необязательные переопределения из админки;
@@ -537,7 +519,6 @@ ${authorRow ? `<meta property="article:author" content="${escapeHtml(absoluteUrl
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/home.css">
 ${verificationMetaHtml}
-${analyticsHeadHtml}
 <style>${inlineStyles}</style>
 ${fontFacesCss ? `<style>${fontFacesCss}</style>` : ''}
 <script nonce="${res.locals.cspNonce}" type="application/ld+json">${jsonLdForHtml(jsonLd)}</script>
@@ -604,7 +585,6 @@ router.get('/portfolio/:slug', asyncHandler(async (req, res) => {
   const content = await getSiteContent();
   const portfolioH1 = escapeHtml(content.seo.portfolio.h1);
   const verificationMetaHtml = renderVerificationMetaHtml(content);
-  const analyticsHeadHtml = renderAnalyticsHeadHtml(content);
   const pageUrl = absoluteUrl(req, `/portfolio/${project.slug}`);
   const ogImage = absoluteUrl(req, project.coverImage || DEFAULT_OG_IMAGE);
 
@@ -656,7 +636,6 @@ router.get('/portfolio/:slug', asyncHandler(async (req, res) => {
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/home.css">
 ${verificationMetaHtml}
-${analyticsHeadHtml}
 <style>${inlineStyles}</style>
 <script nonce="${res.locals.cspNonce}" type="application/ld+json">${jsonLdForHtml(jsonLd)}</script>
 </head>
@@ -724,7 +703,6 @@ router.get('/author/:slug', asyncHandler(async (req, res) => {
 
   const content = await getSiteContent();
   const verificationMetaHtml = renderVerificationMetaHtml(content);
-  const analyticsHeadHtml = renderAnalyticsHeadHtml(content);
   const pageUrl = absoluteUrl(req, `/author/${author.slug}`);
   const title = escapeHtml(`${author.name}${author.role ? ` — ${author.role}` : ''}`);
   const descriptionRaw = author.bio
@@ -792,7 +770,6 @@ router.get('/author/:slug', asyncHandler(async (req, res) => {
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/home.css">
 ${verificationMetaHtml}
-${analyticsHeadHtml}
 <style>${inlineStyles}</style>
 <script nonce="${res.locals.cspNonce}" type="application/ld+json">${jsonLdForHtml(jsonLd)}</script>
 </head>

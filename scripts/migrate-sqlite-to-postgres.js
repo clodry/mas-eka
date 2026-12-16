@@ -83,17 +83,6 @@ async function main() {
   }
   console.log(`Посты: перенесено ${postsCopied} из ${posts.length}`);
 
-  const events = sqlite.prepare('SELECT * FROM analytics_events').all();
-  let eventsCopied = 0;
-  for (const ev of events) {
-    const res = await pool.query(
-      `INSERT INTO analytics_events (type, post_id, path, visitor_id, created_at) VALUES ($1,$2,$3,$4,$5)`,
-      [ev.type, ev.post_id, ev.path, ev.visitor_id, ev.created_at]
-    );
-    eventsCopied += res.rowCount;
-  }
-  console.log(`События аналитики: перенесено ${eventsCopied} из ${events.length}`);
-
   const siteContent = sqlite.prepare('SELECT * FROM site_content WHERE id = 1').get();
   if (siteContent) {
     await pool.query(

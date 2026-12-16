@@ -1,5 +1,5 @@
 // Общие настройки окружения, нужные сразу в нескольких местах (server.js,
-// routes/auth.js, utils/analytics.js) — чтобы флаги cookie и имя сессионной
+// routes/auth.js) — чтобы флаги cookie и имя сессионной
 // cookie не расходились между модулями.
 require('dotenv').config();
 

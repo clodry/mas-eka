@@ -7,17 +7,15 @@ const express = require('express');
 const session = require('express-session');
 const multer = require('multer');
 
-const { initDb, incrementAnalyticsCounter, pool } = require('./db/database');
+const { initDb, pool } = require('./db/database');
 const authRouter = require('./routes/auth');
 const postsRouter = require('./routes/posts');
 const authorsRouter = require('./routes/authors');
 const portfolioRouter = require('./routes/portfolio');
 const siteContentRouter = require('./routes/siteContent');
 const seoRouter = require('./routes/seo');
-const analyticsRouter = require('./routes/analytics');
 const verifyOrigin = require('./middleware/verifyOrigin');
 const { IS_PRODUCTION, COOKIE_SECURE, SESSION_COOKIE_NAME } = require('./utils/config');
-const { isTrackablePagePath } = require('./utils/analytics');
 const { getAllowedOrigins } = require('./utils/originAllowlist');
 
 const PgSession = require('connect-pg-simple')(session);
@@ -142,18 +140,6 @@ app.use((req, res, next) => {
 // Изменяющие данные запросы принимаем только со своих же страниц.
 app.use(verifyOrigin);
 
-// Ведём только дневные суммы обращений к публичным страницам.
-app.use((req, res, next) => {
-  if (req.method !== 'GET' || !isTrackablePagePath(req.path)) return next();
-  res.on('finish', () => {
-    if (res.statusCode < 200 || res.statusCode >= 400) return;
-    incrementAnalyticsCounter({ kind: 'visit' }).catch((e) => {
-      console.error(IS_PRODUCTION ? 'Ошибка обновления статистики посещений.' : `analytics track error: ${e.message}`);
-    });
-  });
-  next();
-});
-
 app.use(seoRouter);
 
 // Адрес панели зависит от серверного SESSION_SECRET; публичный /admin всегда 404.
@@ -225,7 +211,6 @@ app.use('/api/posts', postsRouter);
 app.use('/api/authors', authorsRouter);
 app.use('/api/portfolio', portfolioRouter);
 app.use('/api/site-content', siteContentRouter);
-app.use('/api/analytics', analyticsRouter);
 
 // Обработка ошибок. Наружу отдаём только те сообщения, которые предназначены
 // пользователю (ошибки загрузки файлов, некорректный запрос); всё остальное —

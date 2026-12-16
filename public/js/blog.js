@@ -204,19 +204,7 @@ function showPost(post, pushState) {
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (pushState) {
     history.pushState({}, '', postUrl(post.slug));
-    trackPostView(post.slug);
   }
-}
-
-// Переход внутри блога засчитывается как агрегированный просмотр поста.
-function trackPostView(slug) {
-  fetch('/api/analytics/view', {
-    method: 'POST',
-    credentials: 'same-origin',
-    keepalive: true,
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ slug })
-  }).catch(() => {});
 }
 
 function showList() {

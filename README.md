@@ -13,7 +13,7 @@
 - `middleware/` — `requireAuth.js` (защита CRUD-эндпоинтов), `rateLimit.js`
   (ограничение попыток входа), `verifyOrigin.js` (защита от CSRF)
 - `utils/` — общие помощники: `uploads.js` (безопасные имена и пути файлов),
-  `config.js` (флаги окружения), `slugify.js`, `siteUrl.js`, `analytics.js`
+  `config.js` (флаги окружения), `slugify.js`, `siteUrl.js`
 - `views/` — разметка админ-панели (`admin.html`, `admin-login.html`). Лежит
   отдельно от `public/` намеренно: файлы из `public/` express отдаёт статикой
   кому угодно, а панель должна открываться только по сессии

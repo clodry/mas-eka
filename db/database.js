@@ -259,48 +259,10 @@ async function initDb() {
   `);
   await exec(`ALTER TABLE portfolio_projects ADD COLUMN IF NOT EXISTS is_featured BOOLEAN NOT NULL DEFAULT false`);
 
-  // Только агрегированная статистика по дням: никакой истории действий,
-  // cookie или идентификаторов посетителей.
-  await exec(`
-    CREATE TABLE IF NOT EXISTS analytics_daily (
-      day DATE NOT NULL,
-      kind TEXT NOT NULL,
-      post_id TEXT NOT NULL DEFAULT '',
-      views BIGINT NOT NULL DEFAULT 0,
-      PRIMARY KEY (day, kind, post_id)
-    );
-  `);
-
-  // Удаляем временную таблицу с хэшами ID сеансов из предыдущей версии аналитики.
+  // Счётчики просмотров удалены: удаляем их старые таблицы с накопленными данными.
   await exec(`DROP TABLE IF EXISTS analytics_dedupe`);
-
-  // Переносим старую статистику в суточные суммы и удаляем журнал,
-  // содержавший постоянные visitor_id и точное время каждого просмотра.
-  const legacyAnalytics = await get(`SELECT to_regclass('analytics_events') AS table_name`);
-  if (legacyAnalytics && legacyAnalytics.table_name) {
-    const client = await pool.connect();
-    try {
-      await client.query('BEGIN');
-      await client.query(`
-        INSERT INTO analytics_daily (day, kind, post_id, views)
-        SELECT (created_at::timestamptz AT TIME ZONE 'UTC')::date,
-               CASE WHEN type = 'post_view' THEN 'post_view' ELSE 'visit' END,
-               CASE WHEN type = 'post_view' THEN COALESCE(post_id, '') ELSE '' END,
-               COUNT(*)
-        FROM analytics_events
-        GROUP BY 1, 2, 3
-        ON CONFLICT (day, kind, post_id)
-        DO UPDATE SET views = analytics_daily.views + EXCLUDED.views
-      `);
-      await client.query('DROP TABLE analytics_events');
-      await client.query('COMMIT');
-    } catch (error) {
-      await client.query('ROLLBACK');
-      throw error;
-    } finally {
-      client.release();
-    }
-  }
+  await exec(`DROP TABLE IF EXISTS analytics_events`);
+  await exec(`DROP TABLE IF EXISTS analytics_daily`);
 
   const siteContentRow = await get('SELECT id FROM site_content WHERE id = 1');
   if (!siteContentRow) {
@@ -464,67 +426,6 @@ async function saveSiteContent(partialOrFull) {
   return merged;
 }
 
-// ===== Трекер посещений =====
-
-// Увеличивает только дневной агрегат без идентификатора посетителя.
-async function incrementAnalyticsCounter({ kind, postId = '' }) {
-  if (!['visit', 'post_view'].includes(kind)) throw new Error('Unknown analytics counter');
-  const day = new Date().toISOString().slice(0, 10);
-  const key = kind === 'post_view' ? String(postId || '') : '';
-  await run(
-    `INSERT INTO analytics_daily (day, kind, post_id, views) VALUES (?, ?, ?, 1)
-     ON CONFLICT (day, kind, post_id) DO UPDATE SET views = analytics_daily.views + 1`,
-    day, kind, key
-  );
-}
-
-
-// Сводная статистика для карточек и мини-графика в разделе «Посты» админки.
-async function getAnalyticsSummary() {
-  const totalVisits = (await get(`SELECT COALESCE(SUM(views), 0) c FROM analytics_daily WHERE kind = 'visit'`)).c;
-  const totalPostViews = (await get(`SELECT COALESCE(SUM(views), 0) c FROM analytics_daily WHERE kind = 'post_view'`)).c;
-  const today = new Date().toISOString().slice(0, 10);
-  const visitsToday = (
-    await get(`SELECT COALESCE(SUM(views), 0) c FROM analytics_daily WHERE kind = 'visit' AND day = ?`, today)
-  ).c;
-
-  const last7Days = [];
-  for (let i = 6; i >= 0; i--) {
-    const from = new Date();
-    from.setUTCHours(0, 0, 0, 0);
-    from.setUTCDate(from.getUTCDate() - i);
-    const date = from.toISOString().slice(0, 10);
-    const row = await get(
-      `SELECT COALESCE(SUM(views), 0) c FROM analytics_daily WHERE kind = 'visit' AND day = ?`,
-      date
-    );
-    last7Days.push({ date, visits: row.c });
-  }
-
-  const topPostsRaw = await all(
-    `SELECT post_id, SUM(views) as views FROM analytics_daily
-     WHERE kind = 'post_view' AND post_id <> ''
-     GROUP BY post_id ORDER BY views DESC LIMIT 5`
-  );
-  const topPosts = [];
-  for (const r of topPostsRaw) {
-    const post = await get('SELECT title, slug FROM posts WHERE id = ?', r.post_id);
-    if (post) topPosts.push({ postId: r.post_id, views: r.views, title: post.title, slug: post.slug });
-  }
-
-  return { totalVisits, totalPostViews, visitsToday, last7Days, topPosts };
-}
-
-// Карта { postId: количество просмотров } — подмешивается к списку постов в админке.
-async function getPostViewCounts() {
-  const rows = await all(
-    `SELECT post_id, SUM(views) as views FROM analytics_daily WHERE kind = 'post_view' AND post_id <> '' GROUP BY post_id`
-  );
-  const map = {};
-  rows.forEach((r) => { map[r.post_id] = r.views; });
-  return map;
-}
-
 module.exports = {
   pool,
   all,
@@ -540,8 +441,5 @@ module.exports = {
   generateUniqueProjectId,
   effectivePostStatus,
   isPostPublic,
-  DEFAULT_SITE_CONTENT,
-  incrementAnalyticsCounter,
-  getAnalyticsSummary,
-  getPostViewCounts
+  DEFAULT_SITE_CONTENT
 };

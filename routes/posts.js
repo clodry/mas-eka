@@ -3,7 +3,7 @@ const multer = require('multer');
 const path = require('path');
 const sanitizeHtml = require('sanitize-html');
 
-const { all, get, run, generateUniquePostId, getPostViewCounts, effectivePostStatus } = require('../db/database');
+const { all, get, run, generateUniquePostId, effectivePostStatus } = require('../db/database');
 const requireAuth = require('../middleware/requireAuth');
 const asyncHandler = require('../utils/asyncHandler');
 const slugify = require('../utils/slugify');
@@ -169,7 +169,7 @@ async function getAuthorRow(authorId) {
 // authorRow — уже заранее загруженная строка автора (или null), а не id:
 // так при сериализации списка постов можно один раз загрузить всех авторов
 // пачкой, а не делать по отдельному запросу на каждый пост (N+1).
-function serializePost(row, viewCount, authorRow) {
+function serializePost(row, authorRow) {
   if (!row) return row;
   let blocks = [];
   try { blocks = JSON.parse(row.content_blocks || '[]'); } catch (e) { blocks = []; }
@@ -190,7 +190,6 @@ function serializePost(row, viewCount, authorRow) {
     seoTitle: row.seo_title || '',
     seoDescription: row.seo_description || '',
     h1: row.h1 || '',
-    views: viewCount || 0,
     status: row.status || 'published',
     effectiveStatus: effectivePostStatus(row),
     publishedAt: row.published_at || null,
@@ -353,11 +352,11 @@ router.get('/', asyncHandler(async (req, res) => {
   let rows = await all('SELECT * FROM posts ORDER BY COALESCE(published_at, created_at) DESC');
   if (!admin) rows = rows.filter((row) => effectivePostStatus(row) === 'published');
 
-  const [viewCounts, authors] = await Promise.all([getPostViewCounts(), all('SELECT * FROM authors')]);
+  const authors = await all('SELECT * FROM authors');
   const authorsById = {};
   authors.forEach((a) => { authorsById[a.id] = a; });
 
-  let posts = rows.map((row) => serializePost(row, viewCounts[row.id], authorsById[row.author_id]));
+  let posts = rows.map((row) => serializePost(row, authorsById[row.author_id]));
 
   if (tagFilter) {
     posts = posts.filter((p) => p.tags.some((t) => t.toLowerCase() === tagFilter));
@@ -393,8 +392,8 @@ router.get('/:slug', asyncHandler(async (req, res) => {
   if (effectivePostStatus(post) !== 'published' && !isAdminRequest(req)) {
     return res.status(404).json({ error: 'Пост не найден' });
   }
-  const [viewCounts, authorRow] = await Promise.all([getPostViewCounts(), getAuthorRow(post.author_id)]);
-  res.json(serializePost(post, viewCounts[post.id], authorRow));
+  const authorRow = await getAuthorRow(post.author_id);
+  res.json(serializePost(post, authorRow));
 }));
 
 // POST /api/posts — создать пост (только админ)
@@ -450,7 +449,7 @@ router.post('/', requireAuth, upload.any(), validateUploadedFiles('image'), asyn
 
   const post = await get('SELECT * FROM posts WHERE id = ?', id);
   const authorRow = await getAuthorRow(post.author_id);
-  res.status(201).json(serializePost(post, 0, authorRow));
+  res.status(201).json(serializePost(post, authorRow));
 }));
 
 // PUT /api/posts/:id — редактировать пост (только админ)
@@ -550,7 +549,7 @@ router.put('/:id', requireAuth, upload.any(), validateUploadedFiles('image'), as
 
   const updated = await get('SELECT * FROM posts WHERE id = ?', req.params.id);
   const authorRow = await getAuthorRow(updated.author_id);
-  res.json(serializePost(updated, 0, authorRow));
+  res.json(serializePost(updated, authorRow));
 }));
 
 // DELETE /api/posts/:id — удалить пост (только админ)

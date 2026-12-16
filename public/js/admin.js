@@ -42,9 +42,6 @@ const addParagraphBtn = document.getElementById('addParagraphBtn');
 const addImageBtn = document.getElementById('addImageBtn');
 const previewBox = document.getElementById('previewBox');
 const postCardPreview = document.getElementById('postCardPreview');
-const statCards = document.getElementById('statCards');
-const analyticsChart = document.getElementById('analyticsChart');
-const analyticsTopPosts = document.getElementById('analyticsTopPosts');
 const postSearch = document.getElementById('postSearch');
 const postStatusFilter = document.getElementById('postStatusFilter');
 const postStatusDropdown = document.getElementById('postStatusDropdown');
@@ -1039,105 +1036,6 @@ logoutBtn.addEventListener('click', async () => {
 });
 
 // ===== Список постов =====
-// analytics — сводка трекера посещений (см. loadAnalytics), необязательна:
-// пока она не загрузилась, карточки 2 и 3 показывают прочерк.
-function renderStats(posts, analytics) {
-  const total = posts.length;
-  const latest = posts[0] ? formatDate(posts[0].created_at) : '—';
-
-  const totalVisits = analytics ? analytics.totalVisits : null;
-  const totalPostViews = analytics ? analytics.totalPostViews : null;
-  const visitsToday = analytics ? analytics.visitsToday : null;
-
-  const cards = [
-    { label: 'Всего постов', value: total, foot: 'Опубликовано на сайте' },
-    {
-      label: 'Просмотры страниц',
-      value: totalVisits === null ? '—' : totalVisits,
-      foot: visitsToday === null ? 'Всего просмотров' : `Сегодня: ${visitsToday}`
-    },
-    {
-      label: 'Просмотры постов',
-      value: totalPostViews === null ? '—' : totalPostViews,
-      foot: 'Суммарно по всем постам'
-    },
-    { label: 'Последний пост', value: latest, foot: total ? 'Дата публикации' : 'Постов пока нет' }
-  ];
-
-  statCards.innerHTML = cards
-    .map(
-      (c) => `
-    <div class="stat-card">
-      <div class="stat-card-top">
-        <div class="stat-card-label">${c.label}</div>
-        <div class="stat-card-value">${c.value}</div>
-      </div>
-      <div class="stat-card-foot"><span>${c.foot}</span></div>
-    </div>`
-    )
-    .join('');
-}
-
-// Загружает сводку трекера посещений и перерисовывает карточки 2-3,
-// мини-график за 7 дней и список популярных постов. Не блокирует
-// остальную панель — если запрос не удался, просто оставляем прочерки.
-async function loadAnalytics(posts) {
-  try {
-    const res = await fetch('/api/analytics/summary');
-    if (!res.ok) throw new Error('analytics request failed');
-    const analytics = await res.json();
-    renderStats(posts, analytics);
-    const todayViews = document.getElementById('dashboardTodayViews');
-    if (todayViews) todayViews.textContent = typeof analytics.visitsToday === 'number' && Number.isFinite(analytics.visitsToday)
-      ? analytics.visitsToday.toLocaleString('ru-RU')
-      : '—';
-    renderAnalyticsChart(analytics.last7Days || []);
-    renderAnalyticsTopPosts(analytics.topPosts || []);
-  } catch (err) {
-    renderAnalyticsChart([]);
-    analyticsTopPosts.innerHTML = '<p class="muted">Не удалось загрузить статистику.</p>';
-  }
-}
-
-function weekdayShort(dateStr) {
-  return new Date(`${dateStr}T00:00:00`).toLocaleDateString('ru-RU', { weekday: 'short' });
-}
-
-function renderAnalyticsChart(days) {
-  if (!days.length) {
-    analyticsChart.innerHTML = '<p class="muted">Пока нет данных о просмотрах.</p>';
-    return;
-  }
-  const max = Math.max(1, ...days.map((d) => d.visits));
-  analyticsChart.innerHTML = days
-    .map((d) => {
-      const heightPct = Math.round((d.visits / max) * 100);
-      return `
-      <div class="analytics-bar-col" title="${formatDate(d.date)}: ${d.visits}">
-        <div class="analytics-bar-value">${d.visits}</div>
-        <div class="analytics-bar" style="--bar-height:${Math.max(heightPct, d.visits ? 6 : 2)}%"></div>
-        <div class="analytics-bar-label">${weekdayShort(d.date)}</div>
-      </div>`;
-    })
-    .join('');
-}
-
-function renderAnalyticsTopPosts(topPosts) {
-  if (!topPosts.length) {
-    analyticsTopPosts.innerHTML = '<p class="muted">Пока нет просмотров постов.</p>';
-    return;
-  }
-  analyticsTopPosts.innerHTML = topPosts
-    .map(
-      (p, i) => `
-    <div class="analytics-top-row">
-      <span class="analytics-top-rank">${i + 1}</span>
-      <span class="analytics-top-title">${escapeHtml(p.title)}</span>
-      <span class="analytics-top-views">${p.views}</span>
-    </div>`
-    )
-    .join('');
-}
 
 const STATUS_LABELS = { published: 'Опубликовано', draft: 'Черновик', scheduled: 'Отложено' };
 
@@ -1169,7 +1067,6 @@ function renderPostsTable(posts) {
         <div class="post-row-meta">
           <span class="date">${formatDate(post.publishedAt || post.created_at)}</span>
           ${statusBadgeHtml(post)}
-          <span class="post-views-badge">Просмотров: ${post.views || 0}</span>
         </div>
         ${post.author ? `<span class="post-author-mini">${post.author.photo ? `<img src="${post.author.photo}" alt="">` : ''}${escapeHtml(post.author.name)}</span>` : ''}
         ${Array.isArray(post.tags) && post.tags.length ? `<div class="card-tags">${post.tags.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>` : ''}
@@ -1282,8 +1179,6 @@ async function loadPosts() {
     const res = await fetch('/api/posts');
     const posts = await res.json();
     window.__allPosts = posts;
-    renderStats(posts, null);
-    loadAnalytics(posts);
     if (!posts.length) {
       postsList.innerHTML = '<p class="admin-state-message">Пока нет постов. Создайте первую запись в разделе «Новый пост».</p>';
       return;
@@ -1865,7 +1760,7 @@ function renderAuthorsTable(authors) {
       <div class="info">
         <h3>${escapeHtml(a.name)}</h3>
         <span class="date">${a.role ? escapeHtml(a.role) : '/author/' + escapeHtml(a.slug)}</span>
-        <span class="post-views-badge" title="Опубликованных статей">${a.postCount || 0} статей</span>
+        <span class="post-count-badge" title="Опубликованных статей">${a.postCount || 0} статей</span>
       </div>
       <div class="actions">
         <a href="/author/${encodeURIComponent(a.slug)}" target="_blank" rel="noopener" class="btn-mini">Профиль ↗</a>
