@@ -86,11 +86,34 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-bottom">
-      <span>© 2026 Мастерская ЕКА</span>
-      <a href="/">На главную</a>
+<footer class="home-footer" id="contact-footer">
+  <div class="wrap home-wrap">
+    <div class="home-footer-main">
+      <div class="home-footer-brand">
+        <a href="/" class="brand home-brand" aria-label="Мастерская ЕКА — на главную">
+          <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="ЕКА" width="89" height="34">
+          <span class="brand-tagline">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</span>
+        </a>
+        <p>{{FOOTER_TAGLINE}}</p>
+      </div>
+      <div class="home-footer-column">
+        <h3>Контакты</h3>
+        <a href="tel:{{FOOTER_PHONE_HREF}}">{{FOOTER_PHONE}}</a>
+        <a href="mailto:{{FOOTER_EMAIL}}">{{FOOTER_EMAIL}}</a>
+      </div>
+      <div class="home-footer-column">
+        <h3>Разделы</h3>
+        <a href="/">Главная</a>
+        <a href="/#about">О нас</a>
+        <a href="/portfolio">Портфолио</a>
+        <a href="/blog">Блог</a>
+      </div>
+    </div>
+    <div class="home-footer-legal">
+      <span>© {{COPYRIGHT_YEAR}} Мастерская ЕКА</span>
+      <span>ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
+      <span class="home-footer-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
+      <a href="/privacy">Политика обработки персональных данных</a>
     </div>
   </div>
 </footer>

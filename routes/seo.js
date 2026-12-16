@@ -227,6 +227,45 @@ function renderProjectMetaHtml(project) {
   return items.length ? `<div class="project-meta">${items.map((i) => `<span>${escapeHtml(i)}</span>`).join('')}</div>` : '';
 }
 
+function renderSiteFooter(content) {
+  const phone = escapeHtml(content.contacts.phone);
+  const phoneHref = escapeHtml(content.contacts.phone.replace(/[^\d+]/g, ''));
+  const email = escapeHtml(content.contacts.email);
+  const tagline = escapeHtml(content.contacts.tagline);
+  const year = new Date().getFullYear();
+  return `<footer class="home-footer" id="contact-footer">
+  <div class="wrap home-wrap">
+    <div class="home-footer-main">
+      <div class="home-footer-brand">
+        <a href="/" class="brand home-brand" aria-label="Мастерская ЕКА — на главную">
+          <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="ЕКА" width="89" height="34">
+          <span class="brand-tagline">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</span>
+        </a>
+        <p>${tagline}</p>
+      </div>
+      <div class="home-footer-column">
+        <h3>Контакты</h3>
+        <a href="tel:${phoneHref}">${phone}</a>
+        <a href="mailto:${email}">${email}</a>
+      </div>
+      <div class="home-footer-column">
+        <h3>Разделы</h3>
+        <a href="/">Главная</a>
+        <a href="/#about">О нас</a>
+        <a href="/portfolio">Портфолио</a>
+        <a href="/blog">Блог</a>
+      </div>
+    </div>
+    <div class="home-footer-legal">
+      <span>© ${year} Мастерская ЕКА</span>
+      <span>ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
+      <span class="home-footer-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
+      <a href="/privacy">Политика обработки персональных данных</a>
+    </div>
+  </div>
+</footer>`;
+}
+
 // Главная страница — контент (герой/о нас/контакты) подтягивается из
 // site_content в БД (редактируется в админке), плюс абсолютные canonical/og:*
 router.get('/', asyncHandler(async (req, res) => {
@@ -257,9 +296,16 @@ router.get('/', asyncHandler(async (req, res) => {
   });
 }));
 
-router.get('/privacy', (req, res) => {
-  renderStaticTemplate(req, res, path.join(__dirname, '../public/privacy.html'));
-});
+router.get('/privacy', asyncHandler(async (req, res) => {
+  const content = await getSiteContent();
+  renderStaticTemplate(req, res, path.join(__dirname, '../public/privacy.html'), {
+    FOOTER_TAGLINE: escapeHtml(content.contacts.tagline),
+    FOOTER_PHONE: escapeHtml(content.contacts.phone),
+    FOOTER_PHONE_HREF: escapeHtml(content.contacts.phone.replace(/[^\d+]/g, '')),
+    FOOTER_EMAIL: escapeHtml(content.contacts.email),
+    COPYRIGHT_YEAR: String(new Date().getFullYear())
+  });
+}));
 
 // Старый адрес /index.html постоянно перенаправляем на чистый '/'
 router.get('/index.html', (req, res) => res.redirect(301, '/'));
@@ -537,38 +583,7 @@ ${fontFacesCss ? `<style>${fontFacesCss}</style>` : ''}
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
-          <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="ЕКА" width="89" height="34">
-          <div class="brand-name">${SITE_NAME}</div>
-        </div>
-        <p class="brand-descriptor">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</p>
-        <p>${escapeHtml(content.contacts.tagline)}</p>
-      </div>
-      <div class="footer-col">
-        <h4>Контакты</h4>
-        <a href="tel:${escapeHtml(content.contacts.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(content.contacts.phone)}</a>
-        <a href="mailto:${escapeHtml(content.contacts.email)}">${escapeHtml(content.contacts.email)}</a>
-      </div>
-      <div class="footer-col">
-        <h4>Разделы</h4>
-        <a href="/">Главная</a>
-        <a href="/portfolio">Портфолио</a>
-        <a href="/blog">Блог</a>
-        <a href="/#about">О нас</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© ${new Date().getFullYear()} ${SITE_NAME}</span>
-      <span style="color:var(--text-faint)">ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
-      <span class="footer-legal-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
-      <a href="/privacy">Политика обработки персональных данных</a>
-    </div>
-  </div>
-</footer>
+${renderSiteFooter(content)}
 
 <script src="/js/main.js"></script>
 <script src="/js/blog.js"></script>
@@ -686,38 +701,7 @@ ${analyticsHeadHtml}
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
-          <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="ЕКА" width="89" height="34">
-          <div class="brand-name">${SITE_NAME}</div>
-        </div>
-        <p class="brand-descriptor">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</p>
-        <p>${escapeHtml(content.contacts.tagline)}</p>
-      </div>
-      <div class="footer-col">
-        <h4>Контакты</h4>
-        <a href="tel:${escapeHtml(content.contacts.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(content.contacts.phone)}</a>
-        <a href="mailto:${escapeHtml(content.contacts.email)}">${escapeHtml(content.contacts.email)}</a>
-      </div>
-      <div class="footer-col">
-        <h4>Разделы</h4>
-        <a href="/">Главная</a>
-        <a href="/portfolio">Портфолио</a>
-        <a href="/blog">Блог</a>
-        <a href="/#about">О нас</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© ${new Date().getFullYear()} ${SITE_NAME}</span>
-      <span style="color:var(--text-faint)">ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
-      <span class="footer-legal-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
-      <a href="/privacy">Политика обработки персональных данных</a>
-    </div>
-  </div>
-</footer>
+${renderSiteFooter(content)}
 
 <script src="/js/main.js"></script>
 <script src="/js/portfolio.js"></script>
@@ -852,38 +836,7 @@ ${analyticsHeadHtml}
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
-          <img class="brand-logo" src="/images/brand/logo-mark-blue.png" alt="ЕКА" width="89" height="34">
-          <div class="brand-name">${SITE_NAME}</div>
-        </div>
-        <p class="brand-descriptor">Мастерская пространственного планирования, дизайна и архитектуры «ЕКА»</p>
-        <p>${escapeHtml(content.contacts.tagline)}</p>
-      </div>
-      <div class="footer-col">
-        <h4>Контакты</h4>
-        <a href="tel:${escapeHtml(content.contacts.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(content.contacts.phone)}</a>
-        <a href="mailto:${escapeHtml(content.contacts.email)}">${escapeHtml(content.contacts.email)}</a>
-      </div>
-      <div class="footer-col">
-        <h4>Разделы</h4>
-        <a href="/">Главная</a>
-        <a href="/portfolio">Портфолио</a>
-        <a href="/blog">Блог</a>
-        <a href="/#about">О нас</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© ${new Date().getFullYear()} ${SITE_NAME}</span>
-      <span style="color:var(--text-faint)">ООО «МППДА "ЕКА"» · ИНН 6449109445 · ОГРН 1246400012726</span>
-      <span class="footer-legal-address">Юридический адрес: 413090, Саратовская область, Марксовский район, г. Маркс, ул. Счастливая, д. 15</span>
-      <a href="/privacy">Политика обработки персональных данных</a>
-    </div>
-  </div>
-</footer>
+${renderSiteFooter(content)}
 
 <script src="/js/main.js"></script>
 <script>window.fitCardTitles?.(document);</script>
