@@ -346,8 +346,8 @@
   .home-project-card { min-height: 300px; padding: 20px; }
   .home-insight-card .post-cover { min-height: 160px; aspect-ratio: 2.15 / 1; }
   .home-section-cta { margin-top: 24px; }
-  .home-footer { padding: 32px 0 20px; border-radius: 18px 18px 0 0; }
-  .home-footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 36px; padding-bottom: 30px; }
+  .home-footer { padding: 20px 0 20px; border-radius: 18px 18px 0 0; }
+  .home-footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 18px; padding-bottom: 30px; }
   .home-footer-brand { grid-column: 1 / -1; }
   .home-footer-legal { align-items: flex-start; flex-direction: column; font-size: 10.5px; }
 }
