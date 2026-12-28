@@ -81,7 +81,7 @@ async function loadPosts() {
   const serverRendered = pathSlug && document.getElementById('postView')?.classList.contains('active');
 
   try {
-    const res = await fetch('/api/posts');
+    const res = await fetch('/api/posts', { cache: 'no-store' });
     allPosts = await res.json();
 
     if (serverRendered) {

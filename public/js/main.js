@@ -122,7 +122,7 @@ function placeholderThumb(seed) {
 async function loadTeaserPosts() {
   if (!teaserGrid) return;
   try {
-    const res = await fetch('/api/posts?limit=3');
+    const res = await fetch('/api/posts?limit=3', { cache: 'no-store' });
     const posts = await res.json();
     if (!Array.isArray(posts) || posts.length === 0) {
       teaserGrid.innerHTML = '<p class="home-empty-state"><span>Пока нет опубликованных статей — загляните позже.</span></p>';
