@@ -1175,7 +1175,7 @@ document.addEventListener('keydown', (event) => {
 async function loadPosts() {
   postsList.innerHTML = '<p class="admin-state-message" role="status">Загрузка постов…</p>';
   try {
-    const res = await fetch('/api/posts');
+    const res = await fetch('/api/posts?includeUnpublished=1');
     const posts = await res.json();
     window.__allPosts = posts;
     if (!posts.length) {

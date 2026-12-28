@@ -353,7 +353,8 @@ router.get('/', asyncHandler(async (req, res) => {
   const admin = isAdminRequest(req);
 
   let rows = await all('SELECT * FROM posts ORDER BY COALESCE(published_at, created_at) DESC');
-  if (!admin) rows = rows.filter((row) => effectivePostStatus(row) === 'published');
+  const includeUnpublished = admin && req.query.includeUnpublished === '1';
+  if (!includeUnpublished) rows = rows.filter((row) => effectivePostStatus(row) === 'published');
 
   const authors = await all('SELECT * FROM authors');
   const authorsById = {};
