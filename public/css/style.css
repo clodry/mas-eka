@@ -503,6 +503,7 @@ h2.section-title {
   gap: clamp(24px, 3vw, 40px);
 }
 .blog-grid.is-single > .post-card { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
+.blog-grid > .blog-empty-state { grid-column: 1 / -1; margin: 0; color: var(--text-muted); text-align: center; }
 .blog-grid.is-double { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .post-card {
   background: transparent;
