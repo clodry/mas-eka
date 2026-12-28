@@ -808,7 +808,7 @@ ${verificationMetaHtml}
   <section>
     <div class="wrap">
       <p class="author-posts-head">Статьи автора</p>
-      <div class="blog-grid${posts.length === 1 ? ' is-single' : ''}">${postsHtml}</div>
+      <div class="blog-grid author-posts-grid${posts.length === 1 ? ' is-single' : ''}">${postsHtml}</div>
     </div>
   </section>
 </main>
