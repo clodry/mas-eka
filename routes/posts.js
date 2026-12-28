@@ -345,6 +345,9 @@ router.post('/upload-font', requireAuth, uploadFont.single('font'), validateUplo
 // админу — вообще все, включая черновики, чтобы панель показывала полный
 // список с реальными статусами.
 router.get('/', asyncHandler(async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
   const limit = parseInt(req.query.limit, 10);
   const tagFilter = typeof req.query.tag === 'string' ? req.query.tag.trim().toLowerCase() : null;
   const admin = isAdminRequest(req);
