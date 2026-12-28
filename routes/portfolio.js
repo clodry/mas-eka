@@ -181,6 +181,12 @@ router.post('/', requireAuth, uploadFields, validateUploadedFiles('image'), asyn
   const coverImage = coverFile ? `/uploads/${coverFile.filename}` : null;
 
   const status = PROJECT_STATUSES.includes(req.body.status) ? req.body.status : 'published';
+  const seoTitle = String(req.body.seoTitle || '').trim();
+  const seoDescription = String(req.body.seoDescription || '').trim();
+  const h1 = String(req.body.h1 || '').trim();
+  if (status === 'published' && (!seoTitle || !seoDescription || !h1)) {
+    return res.status(400).json({ error: 'Чтобы опубликовать проект, заполните SEO Title, Description и H1.' });
+  }
   const tags = parseTags(req.body.tags);
 
   const isTaken = async (s) => !!(await get('SELECT 1 FROM portfolio_projects WHERE slug = ?', s));
@@ -200,9 +206,9 @@ router.post('/', requireAuth, uploadFields, validateUploadedFiles('image'), asyn
     JSON.stringify(tags),
     coverImage,
     JSON.stringify(gallery),
-    String(req.body.seoTitle || '').trim().slice(0, 70) || null,
-    String(req.body.seoDescription || '').trim().slice(0, 200) || null,
-    String(req.body.h1 || '').trim().slice(0, 150) || null,
+    seoTitle.slice(0, 70) || null,
+    seoDescription.slice(0, 200) || null,
+    h1.slice(0, 150) || null,
     status, now, now
   );
 
@@ -247,6 +253,12 @@ router.put('/:id', requireAuth, uploadFields, validateUploadedFiles('image'), as
     return res.status(400).json({ error: 'Проверьте длину заголовка, анонса и описания проекта' });
   }
   const status = PROJECT_STATUSES.includes(req.body.status) ? req.body.status : existing.status;
+  const seoTitle = req.body.seoTitle !== undefined ? String(req.body.seoTitle).trim() : String(existing.seo_title || '').trim();
+  const seoDescription = req.body.seoDescription !== undefined ? String(req.body.seoDescription).trim() : String(existing.seo_description || '').trim();
+  const h1 = req.body.h1 !== undefined ? String(req.body.h1).trim() : String(existing.h1 || '').trim();
+  if (status === 'published' && (!seoTitle || !seoDescription || !h1)) {
+    return res.status(400).json({ error: 'Чтобы опубликовать проект, заполните SEO Title, Description и H1.' });
+  }
   const tags = req.body.tags !== undefined ? parseTags(req.body.tags) : JSON.parse(existing.tags || '[]');
 
   const isTaken = async (s) => !!(await get('SELECT 1 FROM portfolio_projects WHERE slug = ? AND id != ?', s, req.params.id));
@@ -268,9 +280,9 @@ router.put('/:id', requireAuth, uploadFields, validateUploadedFiles('image'), as
     JSON.stringify(tags),
     coverImage,
     JSON.stringify(gallery),
-    req.body.seoTitle !== undefined ? (String(req.body.seoTitle).trim().slice(0, 70) || null) : existing.seo_title,
-    req.body.seoDescription !== undefined ? (String(req.body.seoDescription).trim().slice(0, 200) || null) : existing.seo_description,
-    req.body.h1 !== undefined ? (String(req.body.h1).trim().slice(0, 150) || null) : existing.h1,
+    seoTitle.slice(0, 70) || null,
+    seoDescription.slice(0, 200) || null,
+    h1.slice(0, 150) || null,
     status,
     new Date().toISOString(),
     req.params.id
