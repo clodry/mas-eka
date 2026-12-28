@@ -745,7 +745,7 @@ router.get('/author/:slug', asyncHandler(async (req, res) => {
     </article>`
         )
         .join('')
-    : '<p style="color:var(--text-muted)">У этого автора пока нет опубликованных статей.</p>';
+    : '<p class="author-posts-empty">У этого автора пока нет опубликованных статей.</p>';
 
   const blogCss = fs.readFileSync(path.join(__dirname, '../public/blog.html'), 'utf8');
   const styleMatch = blogCss.match(/<style>([\s\S]*?)<\/style>/);
