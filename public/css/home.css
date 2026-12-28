@@ -397,9 +397,8 @@
 .content-page .author-hero-photo { width: 112px; height: 112px; border: 1px solid var(--home-line); }
 .content-page .author-hero h1 { font-size: clamp(32px, 4.5vw, 54px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
 .content-page .author-bio { max-width: 62ch; color: var(--home-muted); font-size: 16px; line-height: 1.7; }
-.content-page .author-posts-head { color: var(--home-faint); font-size: 12px; letter-spacing: .08em; }
+.content-page .author-posts-head { color: var(--home-faint); font-size: 12px; letter-spacing: .08em; text-align: center; }
 .content-page .author-posts-empty { grid-column: 1 / -1; margin: 0; color: var(--home-muted); text-align: center; }
-.content-page .author-posts-head:has(+ .author-posts-grid.is-single) { width: min(100%, 560px); margin-right: auto; margin-left: auto; }
 .content-page .author-posts-grid.is-single > .post-card { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
 .content-page .author-posts-grid:not(.is-single) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .content-page .legal-hero { padding: 158px 0 40px; }
