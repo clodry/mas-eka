@@ -111,6 +111,8 @@ async function loadProjects() {
 }
 
 function renderGrid(projects) {
+  portfolioGrid.classList.toggle('is-single', projects.length === 1);
+  portfolioGrid.classList.toggle('is-double', projects.length === 2);
   if (!projects.length) {
     portfolioGrid.innerHTML = '<p style="color:var(--text-muted)">Пока нет опубликованных проектов.</p>';
     return;
